@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PASSEI.Pessoal — Plataforma de Estudos para Concursos</title>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+    .fade-in { animation: fadeIn 0.18s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-500/25">
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY MOBILE                                                        -->
+  <!-- ===================================================================== -->
+  <div id="mobile-overlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SIDEBAR ESTILO ESTUDEI (FUNDO ESCURO #0f172a + DESTAQUE ESMERALDA)    -->
+  <!-- ===================================================================== -->
+  <aside id="sidebar" class="fixed top-0 left-0 z-50 h-screen w-64 bg-[#0f172a] text-slate-200 border-r border-slate-800/80 flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0">
+    <!-- Marca -->
+    <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800/80 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-base tracking-tight text-white block leading-none">PASSEI<span class="text-emerald-400">.Pessoal</span></span>
+          <span class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">Alto Rendimento</span>
+        </div>
+      </div>
+      <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-800">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- SELETOR DE FOCO / PLANO ATIVO (IGUAL AO ESTUDEI) -->
+    <div class="p-3 border-b border-slate-800/80 relative shrink-0">
+      <button onclick="togglePlanDropdown()" class="w-full p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 flex items-center justify-between gap-2 text-left transition-colors">
+        <div class="min-w-0">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-400 block">Foco Ativo</span>
+          <span id="sidebar-plan-name" class="text-xs font-bold text-white truncate block">PMPE — Soldado (2026)</span>
+        </div>
+        <i data-lucide="chevrons-up-down" class="w-4 h-4 text-slate-400 shrink-0"></i>
+      </button>
+
+      <!-- Dropdown de Troca de Plano -->
+      <div id="plan-dropdown" class="hidden absolute left-3 right-3 top-[74px] z-50 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl p-1.5 space-y-1 fade-in">
+        <div id="plan-dropdown-list" class="max-h-56 overflow-y-auto space-y-1"></div>
+        <div class="pt-1 mt-1 border-t border-slate-800">
+          <button onclick="openNewPlanModal()" class="w-full px-2.5 py-2 rounded-lg text-xs font-semibold text-emerald-400 hover:bg-emerald-500/10 flex items-center gap-2 transition-colors">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Criar Novo Plano</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegação Principal -->
+    <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-1">
+      <button onclick="navigate('home')" data-nav="home" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="home" class="w-4 h-4"></i>
+        <span>Home</span>
+      </button>
+      <button onclick="navigate('planning')" data-nav="planning" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        <span>Planejamento</span>
+      </button>
+      <button onclick="navigate('subjects')" data-nav="subjects" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+        <span>Disciplinas & Edital</span>
+      </button>
+      <button onclick="navigate('reviews')" data-nav="reviews" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+        <span>Revisões</span>
+        <span id="nav-review-badge" class="hidden ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500 text-white">0</span>
+      </button>
+      <button onclick="navigate('simulados')" data-nav="simulados" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="file-check-2" class="w-4 h-4"></i>
+        <span>Simulados</span>
+      </button>
+      <button onclick="navigate('history')" data-nav="history" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="history" class="w-4 h-4"></i>
+        <span>Histórico</span>
+      </button>
+      <button onclick="navigate('stats')" data-nav="stats" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+        <span>Estatísticas</span>
+      </button>
+
+      <div class="pt-3 mt-3 border-t border-slate-800/80">
+        <button onclick="navigate('settings')" data-nav="settings" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Configurações & Planos</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Rodapé Sidebar -->
+    <div class="p-3 border-t border-slate-800/80 shrink-0 space-y-2.5">
+      <!-- Card de Conta Google & Status de Sincronização (Firebase) -->
+      <div id="sidebar-auth-box" class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/70">
+        <!-- Preenchido dinamicamente via Firebase Auth -->
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+            Modo Offline / Local
+          </span>
+        </div>
+        <button onclick="window.firebaseBridge?.signInWithGoogle()" class="w-full py-2 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs flex items-center justify-center gap-2 transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+          <span>Entrar com Google</span>
+        </button>
+      </div>
+
+      <button onclick="openStudyModal()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        <span>Adicionar Estudo</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- WRAPPER PRINCIPAL                                                     -->
+  <!-- ===================================================================== -->
+  <div class="lg:ml-64 min-h-screen flex flex-col">
+    <!-- Topbar -->
+    <header class="sticky top-0 z-30 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 lg:px-8 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="min-w-0">
+          <h1 id="page-title" class="text-base sm:text-lg font-bold tracking-tight truncate">Home</h1>
+          <p id="page-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate hidden sm:block">Painel de desempenho</p>
+        </div>
+      </div>
+
+      <!-- Ações do Header (Cronômetro + Adicionar Estudo + Tema) -->
+      <div class="flex items-center gap-2">
+        <!-- Indicador Compacto de Sincronização -->
+        <div id="topbar-sync-badge" class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+          <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span>Offline / Local</span>
+        </div>
+
+        <button onclick="openFocusOverlay()" id="header-timer-btn" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors">
+          <i data-lucide="timer" class="w-4 h-4 text-emerald-500"></i>
+          <span id="header-timer-label" class="font-mono">Iniciar Estudo</span>
+        </button>
+
+        <button onclick="openStudyModal()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm shadow-emerald-500/20 transition-all active:scale-95">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Adicionar Estudo</span>
+        </button>
+
+        <button onclick="toggleTheme()" title="Alternar Tema Claro/Escuro" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Conteúdo Dinâmico -->
+    <main id="app-content" class="flex-1 p-4 lg:p-7 max-w-7xl w-full mx-auto pb-24"></main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PILL FLUTUANTE DO CRONÔMETRO GLOBAL (QUANDO ATIVO)                    -->
+  <!-- ===================================================================== -->
+  <div id="floating-timer" class="hidden fixed bottom-5 right-5 z-40 bg-slate-900 text-white border border-slate-700 rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3 fade-in">
+    <div class="flex items-center gap-2.5">
+      <span id="float-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <div>
+        <div id="float-subject" class="text-[11px] font-semibold text-slate-300 max-w-[140px] truncate">Disciplina</div>
+        <div id="float-time" class="text-lg font-extrabold font-mono leading-none text-emerald-400">00:00</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 pl-2 border-l border-slate-700">
+      <button onclick="toggleTimerPlayPause()" id="float-play-btn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white" title="Pausar/Retomar">
+        <i data-lucide="pause" class="w-4 h-4"></i>
+      </button>
+      <button onclick="openFocusOverlay()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300" title="Modo Foco Tela Cheia">
+        <i data-lucide="maximize-2" class="w-4 h-4"></i>
+      </button>
+      <button onclick="finishGlobalTimer()" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold">
+        Finalizar
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY TELA CHEIA: MODO FOCO & CRONÔMETRO                            -->
+  <!-- ===================================================================== -->
+  <div id="focus-overlay" class="hidden fixed inset-0 z-50 bg-slate-950 text-white flex-col items-center justify-center p-6 overflow-y-auto">
+    <div class="w-full max-w-xl space-y-6 text-center fade-in">
+      <div class="flex items-center justify-between">
+        <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800">
+          <button onclick="setTimerMode('stopwatch')" id="btn-mode-stopwatch" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold">Cronômetro Livre</button>
+          <button onclick="setTimerMode('pomodoro')" id="btn-mode-pomodoro" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold">Pomodoro</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleAmbientSound()" id="focus-sound-btn" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold flex items-center gap-1.5 text-slate-300 hover:text-white">
+            <i data-lucide="volume-x" class="w-4 h-4"></i>
+            <span>Som Foco</span>
+          </button>
+          <button onclick="closeFocusOverlay()" class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white" title="Minimizar">
+            <i data-lucide="minimize-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seletores de Disciplina e Tópico -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Disciplina</label>
+          <select id="focus-subject" onchange="onFocusSubjectChange()" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white outline-none focus:border-emerald-500"></select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Tópico do Edital</label>
+          <select id="focus-topic" onchange="globalTimer.topicId = this.value" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white outline-none focus:border-emerald-500"></select>
+        </div>
+      </div>
+
+      <!-- Presets Pomodoro -->
+      <div id="pomodoro-presets" class="hidden flex items-center justify-center gap-2">
+        <button onclick="setPomodoroPreset(25, 5)" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-emerald-500">25 / 5 min</button>
+        <button onclick="setPomodoroPreset(50, 10)" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-emerald-500">50 / 10 min</button>
+        <button onclick="setPomodoroPreset(60, 10)" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-emerald-500">60 / 10 min</button>
+      </div>
+
+      <!-- Relógio Gigante -->
+      <div class="py-6">
+        <div id="focus-display" class="text-7xl sm:text-8xl font-extrabold font-mono tracking-tight text-emerald-400">00:00</div>
+        <p class="text-xs text-slate-400 mt-3">Tempo líquido acumulado: <strong id="focus-elapsed" class="text-white">00:00</strong></p>
+      </div>
+
+      <!-- Botões -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button onclick="toggleTimerPlayPause()" id="focus-play-btn" class="px-8 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/25">
+          <i data-lucide="play" class="w-4 h-4"></i>
+          <span>Iniciar</span>
+        </button>
+        <button onclick="finishGlobalTimer()" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center gap-2">
+          <i data-lucide="check-square" class="w-4 h-4"></i>
+          <span>Finalizar e Salvar</span>
+        </button>
+        <button onclick="resetGlobalTimer()" class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white" title="Zerar">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: + ADICIONAR ESTUDO (DETALHADO IGUAL AO ESTUDEI)                -->
+  <!-- ===================================================================== -->
+  <div id="study-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden my-auto fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <i data-lucide="book-plus" class="w-4 h-4"></i>
+          </div>
+          <h2 class="font-bold text-base">Adicionar Registro de Estudo</h2>
+        </div>
+        <button onclick="closeModal('study-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="study-form" onsubmit="handleSaveStudy(event)" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Disciplina *</label>
+            <select id="st-subject" required onchange="populateTopics('st-subject', 'st-topic')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Categoria *</label>
+            <select id="st-category" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Teoria">Teoria</option>
+              <option value="Revisão">Revisão</option>
+              <option value="Questões">Questões</option>
+              <option value="Lei Seca">Lei Seca</option>
+              <option value="Jurisprudência">Jurisprudência</option>
+              <option value="Redação">Redação</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Tópico do Edital</label>
+          <select id="st-topic" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500"></select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Data *</label>
+            <input id="st-date" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Tempo (HH:MM) *</label>
+            <input id="st-time" type="time" value="01:00" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Págs / Aula</label>
+            <input id="st-pages" type="text" placeholder="Ex: 15 págs" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <!-- Questões Certas e Erradas -->
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase">Desempenho em Questões</span>
+            <span id="st-acc-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">--%</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-emerald-600 dark:text-emerald-400 font-semibold mb-1">Questões Certas</label>
+              <input id="st-correct" type="number" min="0" value="0" oninput="updateStudyAccBadge()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs text-rose-600 dark:text-rose-400 font-semibold mb-1">Questões Erradas</label>
+              <input id="st-wrong" type="number" min="0" value="0" oninput="updateStudyAccBadge()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-rose-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkboxes Inteligentes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <input id="st-complete-topic" type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+            <span class="text-xs font-medium">Marcar tópico como concluído</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 cursor-pointer">
+            <input id="st-auto-rev" type="checkbox" checked class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+            <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Programar revisões (1d, 7d, 30d)</span>
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Anotações / Comentários</label>
+          <textarea id="st-notes" rows="2" placeholder="Pontos de atenção, artigos, erros para revisar..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500 resize-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('study-modal')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow-sm">Salvar Estudo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: GERAR / CONFIGURAR CICLO AUTOMÁTICO                            -->
+  <!-- ===================================================================== -->
+  <div id="cycle-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-auto fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="font-bold text-base">Gerar / Configurar Ciclo Automático</h2>
+        <button onclick="closeModal('cycle-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Horas Semanais Disponíveis</label>
+            <input id="cyc-hours" type="number" min="5" max="80" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Duração Média por Sessão</label>
+            <select id="cyc-session-min" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold outline-none">
+              <option value="60">1h00 por sessão</option>
+              <option value="90">1h30 por sessão</option>
+              <option value="120">2h00 por sessão</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold uppercase text-slate-500 mb-3">Peso no Edital & Dificuldade por Disciplina</h3>
+          <div id="cyc-sliders-list" class="space-y-3"></div>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+        <button onclick="closeModal('cycle-modal')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+        <button onclick="applyGeneratedCycle()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Gerar Novo Ciclo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: CRIAR NOVO PLANO DE ESTUDO                                     -->
+  <!-- ===================================================================== -->
+  <div id="new-plan-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="font-bold text-base">Criar Novo Plano de Estudo</h2>
+        <button onclick="closeModal('new-plan-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleCreatePlan(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nome do Concurso / Plano *</label>
+          <input id="np-name" type="text" required placeholder="Ex: PCPE — Agente de Polícia" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Banca</label>
+            <input id="np-org" type="text" placeholder="Ex: Cebraspe" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Data da Prova</label>
+            <input id="np-date" type="date" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Meta Horas/Sem</label>
+            <input id="np-hours" type="number" min="4" value="24" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Meta Questões/Sem</label>
+            <input id="np-questions" type="number" min="10" value="250" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('new-plan-modal')" class="px-4 py-2 rounded-xl text-sm text-slate-500">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Criar Plano</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL GENÉRICO DE CONFIRMAÇÃO                                         -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-sm p-6 shadow-2xl fade-in">
+      <h3 id="confirm-title" class="font-bold text-base mb-2">Confirmar</h3>
+      <p id="confirm-msg" class="text-sm text-slate-500 dark:text-slate-400 mb-6"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('confirm-modal')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+        <button id="confirm-ok" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toast-container" class="fixed top-20 right-5 z-[70] flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT DA APLICAÇÃO                                               -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'passei_pessoal_v2';
+
+    /* =====================================================================
+     * 1. UTILITÁRIOS DE DATA, ID E FORMATAÇÃO
+     * ===================================================================== */
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function getLocalDateStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return '-';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatMinutes(min) {
+      const mTotal = Math.round(Number(min) || 0);
+      const h = Math.floor(mTotal / 60);
+      const m = mTotal % 60;
+      if (h === 0) return `${m}min`;
+      return `${h}h${String(m).padStart(2, '0')}`;
+    }
+
+    function daysUntil(isoDate) {
+      if (!isoDate) return null;
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const target = new Date(isoDate + 'T00:00:00');
+      return Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const cls = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 dark:bg-indigo-600 text-white'
+      }[type] || 'bg-slate-900 text-white';
+      const el = document.createElement('div');
+      el.className = `${cls} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold fade-in`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    let confirmCb = null;
+    function openConfirm(title, msg, cb) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-msg').textContent = msg;
+      confirmCb = cb;
+      openModal('confirm-modal');
+    }
+    document.getElementById('confirm-ok').addEventListener('click', () => {
+      if (confirmCb) confirmCb();
+      closeModal('confirm-modal');
+    });
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    /* =====================================================================
+     * 2. FÁBRICA DE EDITAIS REAIS (PMPE 2026 & CFO PMBA 2024/2025)
+     * ===================================================================== */
+    function makeTopics(prefix, list, completedCount = 0) {
+      return list.map((name, idx) => ({
+        id: `${prefix}_${idx + 1}`,
+        name,
+        completed: idx < completedCount,
+        mastery: idx < completedCount ? (idx % 2 === 0 ? 'easy' : 'medium') : 'medium'
+      }));
+    }
+
+    function buildPMPEPlan(withDemoData = true) {
+      const subjects = [
+        {
+          id: 'pmpe_port', name: 'Língua Portuguesa', badge: 'Bloco I • 10q', color: '#3b82f6', weight: 5, difficulty: 3,
+          topics: makeTopics('pmpe_p', [
+            'Compreensão e interpretação de textos',
+            'Tipologias e gêneros textuais',
+            'Figuras de linguagem',
+            'Relações semânticas entre orações e parágrafos',
+            'Ortografia oficial e acentuação gráfica',
+            'Emprego das classes de palavras',
+            'Emprego da crase',
+            'Sintaxe da oração e do período',
+            'Funções do "que" e do "se"',
+            'Mecanismos de coesão textual e pontuação',
+            'Concordância nominal e verbal',
+            'Regência nominal e verbal',
+            'Colocação pronominal',
+            'Formação e significação das palavras',
+            'Variação linguística'
+          ], withDemoData ? 3 : 0)
+        },
+        {
+          id: 'pmpe_hist', name: 'História de Pernambuco', badge: 'Bloco I • 10q', color: '#f59e0b', weight: 4, difficulty: 3,
+          topics: makeTopics('pmpe_h', [
+            'Ocupação pré-colonial e povos indígenas em PE',
+            'Capitanias Hereditárias e Duarte Coelho',
+            'Economia açucareira e sociedade colonial',
+            'Invasões Holandesas e Insurreição Pernambucana',
+            'Guerra dos Mascates',
+            'Revolução Pernambucana de 1817',
+            'Confederação do Equador (1824)',
+            'Revolução Praieira (1848)',
+            'Abolicionismo e Proclamação da República em PE',
+            'Cangaço, Movimento Operário e Cultura Pernambucana',
+            'Pernambuco na Era Vargas, Ditadura Militar e Redemocratização'
+          ], withDemoData ? 2 : 0)
+        },
+        {
+          id: 'pmpe_rlm', name: 'Raciocínio Lógico', badge: 'Bloco II • 10q', color: '#8b5cf6', weight: 4, difficulty: 4,
+          topics: makeTopics('pmpe_r', [
+            'Estruturas lógicas e proposições',
+            'Conectivos lógicos e tabelas-verdade',
+            'Equivalências lógicas e negação de proposições',
+            'Argumentação lógica e diagramas lógicos',
+            'Teoria dos conjuntos',
+            'Análise combinatória (PFC, permutação, arranjo, combinação)',
+            'Probabilidade',
+            'Sequências lógicas e numéricas',
+            'Razão, proporção, regra de três e porcentagem'
+          ], withDemoData ? 2 : 0)
+        },
+        {
+          id: 'pmpe_info', name: 'Informática', badge: 'Bloco II • 10q', color: '#06b6d4', weight: 3, difficulty: 2,
+          topics: makeTopics('pmpe_i', [
+            'Conceitos de hardware e software',
+            'Sistemas operacionais (Windows e Linux)',
+            'Editores de texto, planilhas e apresentações (MS Office e LibreOffice)',
+            'Redes de computadores, protocolos e Internet',
+            'Correio eletrônico e computação em nuvem',
+            'Segurança da informação (malwares, phishing, backup, firewall, criptografia)'
+          ], withDemoData ? 1 : 0)
+        },
+        {
+          id: 'pmpe_const', name: 'Direito Constitucional', badge: 'Bloco III • 10q', color: '#10b981', weight: 5, difficulty: 3,
+          topics: makeTopics('pmpe_c', [
+            'Princípios Fundamentais (Arts. 1º a 4º)',
+            'Direitos e Deveres Individuais e Coletivos (Art. 5º)',
+            'Direitos Sociais, Nacionalidade e Direitos Políticos (Arts. 6º a 17)',
+            'Organização do Estado e Administração Pública (Arts. 37 a 42)',
+            'Defesa do Estado e das Instituições Democráticas',
+            'Segurança Pública (Art. 144)'
+          ], withDemoData ? 2 : 0)
+        },
+        {
+          id: 'pmpe_dh', name: 'Direitos Humanos e Leg. Extravagante', badge: 'Bloco III • 10q', color: '#ef4444', weight: 5, difficulty: 4,
+          topics: makeTopics('pmpe_d', [
+            'Teoria Geral dos Direitos Humanos e DUDH (1948)',
+            'Convenção Americana sobre Direitos Humanos (Pacto de São José)',
+            'Estatuto dos Policiais Militares de PE (Lei Estadual nº 6.783/1974)',
+            'Lei de Tortura (Lei nº 9.455/1997)',
+            'Lei Maria da Penha (Lei nº 11.340/2006)',
+            'Estatuto da Criança e do Adolescente - ECA (Lei nº 8.069/1990)',
+            'Lei de Drogas (Lei nº 11.343/2006)',
+            'Lei de Abuso de Autoridade (Lei nº 13.869/2019)',
+            'Estatuto do Desarmamento (Lei nº 10.826/2003)',
+            'Lei dos Crimes Hediondos (Lei nº 8.072/1990)',
+            'Crimes Resultantes de Preconceito/Racismo (Lei nº 7.716/1989)'
+          ], withDemoData ? 2 : 0)
+        },
+        {
+          id: 'pmpe_red', name: 'Redação Dissertativa', badge: '40 pts • 15-20 linhas', color: '#ec4899', weight: 4, difficulty: 3,
+          topics: makeTopics('pmpe_red', [
+            'Estrutura dissertativo-argumentativa (15 a 20 linhas)',
+            'Repertório sociocultural e Segurança Pública',
+            'Coesão, coerência e modalidade gramatical',
+            'Prática de temas PMPE'
+          ], withDemoData ? 1 : 0)
+        }
+      ];
+
+      const sessions = withDemoData ? [
+        { id: uid(), subjectId: 'pmpe_port', topicId: 'pmpe_p_1', category: 'Questões', minutes: 90, date: getLocalDateStr(-4), qCorrect: 26, qWrong: 4, pages: '20 págs', notes: 'Ótima bateria AOCP de interpretação.' },
+        { id: uid(), subjectId: 'pmpe_const', topicId: 'pmpe_c_2', category: 'Lei Seca', minutes: 105, date: getLocalDateStr(-3), qCorrect: 22, qWrong: 3, pages: 'Art. 5º', notes: 'Revisar remédios constitucionais.' },
+        { id: uid(), subjectId: 'pmpe_rlm', topicId: 'pmpe_r_2', category: 'Teoria', minutes: 80, date: getLocalDateStr(-2), qCorrect: 12, qWrong: 8, pages: 'Aula 02', notes: 'Praticar mais equivalências da condicional.' },
+        { id: uid(), subjectId: 'pmpe_dh', topicId: 'pmpe_d_3', category: 'Teoria', minutes: 95, date: getLocalDateStr(-1), qCorrect: 18, qWrong: 5, pages: 'Lei 6.783', notes: 'Estatuto PMPE: atenção às transgressões.' },
+        { id: uid(), subjectId: 'pmpe_hist', topicId: 'pmpe_h_4', category: 'Revisão', minutes: 60, date: getLocalDateStr(0), qCorrect: 17, qWrong: 3, pages: 'Resumo', notes: 'Invasões holandesas e Batalha dos Guararapes.' }
+      ] : [];
+
+      const reviews = withDemoData ? [
+        { id: uid(), subjectId: 'pmpe_const', topicId: 'pmpe_c_2', label: '7d', dueDate: getLocalDateStr(-1), completed: false },
+        { id: uid(), subjectId: 'pmpe_dh', topicId: 'pmpe_d_3', label: '1d', dueDate: getLocalDateStr(0), completed: false },
+        { id: uid(), subjectId: 'pmpe_rlm', topicId: 'pmpe_r_2', label: '7d', dueDate: getLocalDateStr(5), completed: false }
+      ] : [];
+
+      const simulados = withDemoData ? [
+        { id: uid(), name: 'Simulado Diagnóstico PMPE #01', date: getLocalDateStr(-12), banca: 'Instituto AOCP', timeStr: '03:40', totalQ: 60, correct: 41, wrong: 17, blank: 2, essayScore: 31, notes: 'Bom em Direito, melhorar RLM.' },
+        { id: uid(), name: 'Simulado PMPE #02 (Foco Bloco III)', date: getLocalDateStr(-4), banca: 'Instituto AOCP', timeStr: '03:25', totalQ: 60, correct: 47, wrong: 12, blank: 1, essayScore: 34, notes: 'Evolução de +6 pontos líquidos!' }
+      ] : [];
+
+      return {
+        id: 'plan_pmpe',
+        name: 'PMPE — Soldado (2026)',
+        org: 'Instituto AOCP',
+        examDate: '2027-02-21',
+        weeklyGoalHours: 24,
+        weeklyGoalQuestions: 250,
+        examInfo: '60 questões (3 blocos de 20) + Redação (40 pts)',
+        subjects,
+        sessions,
+        reviews,
+        simulados,
+        cycleNumber: 1,
+        cycleSessionMinutes: 90,
+        cycleBlocks: generateCycleBlocks(subjects, 24, 90),
+        weeklyGrid: {
+          seg: ['pmpe_port', 'pmpe_const'],
+          ter: ['pmpe_rlm', 'pmpe_dh'],
+          qua: ['pmpe_hist', 'pmpe_info'],
+          qui: ['pmpe_port', 'pmpe_dh'],
+          sex: ['pmpe_rlm', 'pmpe_const'],
+          sab: ['pmpe_red', 'pmpe_hist'],
+          dom: ['pmpe_dh']
+        }
+      };
+    }
+
+    function buildCFOPMBAPlan(withDemoData = true) {
+      const subjects = [
+        {
+          id: 'ba_port', name: 'Língua Portuguesa', badge: '20q • 25%', color: '#3b82f6', weight: 5, difficulty: 3,
+          topics: makeTopics('ba_p', [
+            'Leitura e interpretação de textos verbais e não-verbais',
+            'Tipologia textual e gêneros',
+            'Semântica (sinonímia, antonímia, heteronímia)',
+            'Morfologia (classes de palavras e flexões)',
+            'Palavras de relação (preposições e conjunções)',
+            'Sintaxe da oração e do período (coordenação e subordinação)',
+            'Concordância nominal e verbal',
+            'Regência nominal e verbal e Crase',
+            'Colocação pronominal',
+            'Pontuação e recursos sintático-semânticos',
+            'Acentuação gráfica e ortografia',
+            'Correspondência oficial'
+          ], withDemoData ? 2 : 0)
+        },
+        {
+          id: 'ba_hum', name: 'Ciências Humanas', badge: '20q • 25%', color: '#f59e0b', weight: 5, difficulty: 3,
+          topics: makeTopics('ba_h', [
+            'História do Brasil (Colônia, Império e República)',
+            'História da Bahia (Conjuração Baiana, Independência da Bahia, Revolta dos Malês, Canudos)',
+            'Geografia do Brasil e da Bahia (aspectos físicos, econômicos e urbanização)',
+            'Geopolítica e Atualidades',
+            'Filosofia, Sociologia e Cidadania'
+          ], withDemoData ? 1 : 0)
+        },
+        {
+          id: 'ba_mat', name: 'Matemática', badge: '10q • 12,5%', color: '#8b5cf6', weight: 4, difficulty: 4,
+          topics: makeTopics('ba_m', [
+            'Conjuntos numéricos e operações',
+            'Funções (afim, quadrática, exponencial e logarítmica)',
+            'Progressões (PA e PG)',
+            'Matrizes, determinantes e sistemas lineares',
+            'Análise combinatória e probabilidade',
+            'Geometria plana, espacial e analítica',
+            'Trigonometria',
+            'Matemática financeira (porcentagem e juros)'
+          ], withDemoData ? 1 : 0)
+        },
+        {
+          id: 'ba_ing', name: 'Língua Inglesa', badge: '5q • 6,25%', color: '#06b6d4', weight: 2, difficulty: 3,
+          topics: makeTopics('ba_ing', [
+            'Compreensão de textos verbais e não-verbais',
+            'Substantivos, artigos, pronomes e modificadores',
+            'Tempos verbais e verbos modais',
+            'Preposições e conjunções',
+            'Voz passiva e discurso indireto',
+            'Vocabulário contextual e falsos cognatos'
+          ], 0)
+        },
+        {
+          id: 'ba_info', name: 'Informática', badge: '5q • 6,25%', color: '#64748b', weight: 2, difficulty: 2,
+          topics: makeTopics('ba_inf', [
+            'Conceitos de hardware, software e sistemas operacionais',
+            'Suítes de escritório (Word, Excel, PowerPoint / LibreOffice)',
+            'Redes de computadores, Internet e Intranet',
+            'Segurança da informação e proteção de dados'
+          ], 0)
+        },
+        {
+          id: 'ba_const', name: 'Direito Constitucional', badge: 'Bloco Direito • 20q', color: '#10b981', weight: 4, difficulty: 3,
+          topics: makeTopics('ba_c', [
+            'Princípios Fundamentais e Direitos e Garantias Fundamentais (CF/88)',
+            'Organização do Estado e Administração Pública',
+            'Segurança Pública (Art. 144 CF/88)',
+            'Constituição do Estado da Bahia (Servidores Militares, Poder Executivo, Justiça Militar e Segurança Pública)'
+          ], withDemoData ? 1 : 0)
+        },
+        {
+          id: 'ba_adm', name: 'Dir. Administrativo e Estatuto PMBA', badge: 'Bloco Direito', color: '#14b8a6', weight: 4, difficulty: 4,
+          topics: makeTopics('ba_a', [
+            'Princípios e Poderes da Administração Pública',
+            'Atos Administrativos',
+            'Organização Administrativa e Responsabilidade Civil',
+            'Estatuto dos Policiais Militares da Bahia (Lei Estadual nº 7.990/2001 - Arts. 1º ao 92)'
+          ], withDemoData ? 1 : 0)
+        },
+        {
+          id: 'ba_penal', name: 'Dir. Penal, Proc. Penal e Militar', badge: 'Bloco Direito', color: '#ef4444', weight: 5, difficulty: 4,
+          topics: makeTopics('ba_pen', [
+            'Aplicação da Lei Penal e Teoria do Crime',
+            'Crimes contra a Pessoa, Patrimônio e Administração Pública',
+            'Inquérito Policial, Ação Penal, Prova e Prisões (CPP)',
+            'Direito Penal Militar (CPM) e Processo Penal Militar (CPPM)',
+            'Legislação Especial (Lei de Drogas, Tortura, Preconceito/Racismo)'
+          ], 0)
+        },
+        {
+          id: 'ba_dh', name: 'Direitos Humanos e Igualdade Racial', badge: 'Bloco Direito', color: '#f97316', weight: 3, difficulty: 2,
+          topics: makeTopics('ba_dh', [
+            'Declaração Universal dos Direitos Humanos e Tratados',
+            'Estatuto da Igualdade Racial e Combate à Intolerância Religiosa da Bahia (Lei Estadual nº 13.182/2014)',
+            'Direitos de grupos vulneráveis'
+          ], 0)
+        },
+        {
+          id: 'ba_red', name: 'Redação Dissertativa (UNEB)', badge: 'Redação', color: '#ec4899', weight: 4, difficulty: 3,
+          topics: makeTopics('ba_red', [
+            'Estrutura dissertativo-argumentativa padrão UNEB',
+            'Argumentação, coesão e coerência',
+            'Prática de temas e correção gramatical'
+          ], 0)
+        }
+      ];
+
+      const sessions = withDemoData ? [
+        { id: uid(), subjectId: 'ba_port', topicId: 'ba_p_1', category: 'Questões', minutes: 90, date: getLocalDateStr(-2), qCorrect: 16, qWrong: 4, pages: 'Prova UNEB', notes: 'Textos longos exigem atenção ao comando.' },
+        { id: uid(), subjectId: 'ba_adm', topicId: 'ba_a_4', category: 'Lei Seca', minutes: 75, date: getLocalDateStr(-1), qCorrect: 14, qWrong: 6, pages: 'Lei 7.990', notes: 'Estatuto PMBA: hierarquia e disciplina.' },
+        { id: uid(), subjectId: 'ba_hum', topicId: 'ba_h_2', category: 'Teoria', minutes: 80, date: getLocalDateStr(0), qCorrect: 15, qWrong: 2, pages: 'Hist. BA', notes: 'Independência da Bahia (2 de Julho).' }
+      ] : [];
+
+      const reviews = withDemoData ? [
+        { id: uid(), subjectId: 'ba_adm', topicId: 'ba_a_4', label: '1d', dueDate: getLocalDateStr(0), completed: false }
+      ] : [];
+
+      const simulados = withDemoData ? [
+        { id: uid(), name: 'Simulado CFO PMBA #01 (UNEB)', date: getLocalDateStr(-6), banca: 'CPS/UNEB', timeStr: '04:10', totalQ: 80, correct: 58, wrong: 20, blank: 2, essayScore: 80, notes: 'Atingiu corte (60 pts), focar em Matemática.' }
+      ] : [];
+
+      return {
+        id: 'plan_cfopmba',
+        name: 'CFO PMBA — Oficial (2024/2025)',
+        org: 'CPS/UNEB',
+        examDate: '2027-06-20',
+        weeklyGoalHours: 28,
+        weeklyGoalQuestions: 300,
+        examInfo: '80 questões (100 pts, corte 60) + Redação',
+        subjects,
+        sessions,
+        reviews,
+        simulados,
+        cycleNumber: 1,
+        cycleSessionMinutes: 90,
+        cycleBlocks: generateCycleBlocks(subjects, 28, 90),
+        weeklyGrid: {
+          seg: ['ba_port', 'ba_mat'],
+          ter: ['ba_hum', 'ba_const'],
+          qua: ['ba_adm', 'ba_penal'],
+          qui: ['ba_port', 'ba_ing'],
+          sex: ['ba_hum', 'ba_dh'],
+          sab: ['ba_red', 'ba_info'],
+          dom: ['ba_penal']
+        }
+      };
+    }
+
+    function generateCycleBlocks(subjects, weeklyHours, sessionMin = 90) {
+      if (!subjects.length) return [];
+      const totalScore = subjects.reduce((a, s) => a + (Number(s.weight) + Number(s.difficulty)), 0);
+      const totalMinutes = Math.max(60, Number(weeklyHours) * 60);
+      const groups = {};
+      subjects.forEach(sub => {
+        const score = Number(sub.weight) + Number(sub.difficulty);
+        const subMin = Math.round((score / totalScore) * totalMinutes);
+        const count = Math.max(1, Math.round(subMin / sessionMin));
+        groups[sub.id] = [];
+        for (let i = 0; i < count; i++) {
+          groups[sub.id].push({ id: uid(), subjectId: sub.id, minutes: Number(sessionMin), completed: false });
+        }
+      });
+      const result = [];
+      const keys = Object.keys(groups);
+      let more = true;
+      while (more) {
+        more = false;
+        for (const k of keys) {
+          if (groups[k].length) {
+            result.push(groups[k].shift());
+            more = true;
+          }
+        }
+      }
+      return result;
+    }
+
+    /* =====================================================================
+     * 3. ESTADO GLOBAL & PERSISTÊNCIA
+     * ===================================================================== */
+    function createDefaultState() {
+      return {
+        theme: 'light',
+        activePlanId: 'plan_pmpe',
+        plans: [buildPMPEPlan(true), buildCFOPMBAPlan(true)]
+      };
+    }
+
+    let state = loadState();
+    let currentView = 'home';
+    let planningTab = 'cycle'; // 'cycle' | 'grid'
+    let reviewTab = 'today'; // 'late' | 'today' | 'upcoming' | 'done'
+    let openAccordions = {};
+    let charts = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.plans) && parsed.plans.length) return parsed;
+        }
+      } catch (e) {}
+      return createDefaultState();
+    }
+
+    function saveState() {
+      try {
+        state.updatedAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (window.firebaseBridge) {
+          window.firebaseBridge.scheduleCloudSave(state);
+        }
+      } catch (e) {
+        showToast('Erro ao salvar no navegador.', 'error');
+      }
+    }
+
+    function getPlan() {
+      return state.plans.find(p => p.id === state.activePlanId) || state.plans[0];
+    }
+
+    function getSub(plan, id) {
+      return plan.subjects.find(s => s.id === id) || { name: 'Disciplina', color: '#64748b', topics: [] };
+    }
+
+    function getTop(plan, subId, topId) {
+      const s = getSub(plan, subId);
+      return (s.topics || []).find(t => t.id === topId) || { name: 'Geral / Sem tópico' };
+    }
+
+    /* =====================================================================
+     * 4. TEMA & SELETOR DE FOCO (TROCA DE PLANO)
+     * ===================================================================== */
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+        if (icon) icon.setAttribute('data-lucide', 'sun');
+      } else {
+        html.classList.remove('dark');
+        if (icon) icon.setAttribute('data-lucide', 'moon');
+      }
+      lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+      renderView();
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('mobile-overlay').classList.toggle('hidden', !open);
+    }
+
+    function renderPlanSelector() {
+      const plan = getPlan();
+      document.getElementById('sidebar-plan-name').textContent = plan.name;
+      const list = document.getElementById('plan-dropdown-list');
+      list.innerHTML = state.plans.map(p => `
+        <button onclick="switchPlan('${p.id}')" class="w-full px-2.5 py-2 rounded-lg text-left text-xs flex items-center justify-between gap-2 transition-colors ${p.id === plan.id ? 'bg-emerald-500/15 text-emerald-400 font-bold' : 'text-slate-300 hover:bg-slate-800'}">
+          <div class="min-w-0">
+            <div class="truncate">${p.name}</div>
+            <div class="text-[10px] text-slate-400 truncate">${p.org || 'Concurso'}</div>
+          </div>
+          ${p.id === plan.id ? '<i data-lucide="check" class="w-3.5 h-3.5 shrink-0"></i>' : ''}
+        </button>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function togglePlanDropdown() {
+      document.getElementById('plan-dropdown').classList.toggle('hidden');
+    }
+
+    function switchPlan(planId) {
+      state.activePlanId = planId;
+      openAccordions = {};
+      saveState();
+      document.getElementById('plan-dropdown').classList.add('hidden');
+      renderPlanSelector();
+      syncFocusTimerSelects();
+      showToast(`Foco alterado para: ${getPlan().name}`, 'info');
+      renderView();
+    }
+
+    function openNewPlanModal() {
+      document.getElementById('plan-dropdown').classList.add('hidden');
+      openModal('new-plan-modal');
+    }
+
+    function handleCreatePlan(e) {
+      e.preventDefault();
+      const name = document.getElementById('np-name').value.trim();
+      const org = document.getElementById('np-org').value.trim() || 'Banca';
+      const examDate = document.getElementById('np-date').value || getLocalDateStr(180);
+      const weeklyGoalHours = Number(document.getElementById('np-hours').value) || 24;
+      const weeklyGoalQuestions = Number(document.getElementById('np-questions').value) || 250;
+      const newPlan = {
+        id: 'plan_' + uid(),
+        name, org, examDate, weeklyGoalHours, weeklyGoalQuestions,
+        examInfo: 'Plano personalizado',
+        subjects: [
+          { id: uid(), name: 'Língua Portuguesa', badge: 'Básica', color: '#3b82f6', weight: 4, difficulty: 3, topics: [{ id: uid(), name: 'Interpretação de Textos', completed: false, mastery: 'medium' }] }
+        ],
+        sessions: [], reviews: [], simulados: [],
+        cycleNumber: 1, cycleSessionMinutes: 90, cycleBlocks: [],
+        weeklyGrid: { seg: [], ter: [], qua: [], qui: [], sex: [], sab: [], dom: [] }
+      };
+      newPlan.cycleBlocks = generateCycleBlocks(newPlan.subjects, weeklyGoalHours, 90);
+      state.plans.push(newPlan);
+      state.activePlanId = newPlan.id;
+      saveState();
+      closeModal('new-plan-modal');
+      renderPlanSelector();
+      showToast(`Plano "${name}" criado!`, 'success');
+      navigate('subjects');
+    }
+
+    /* =====================================================================
+     * 5. CRONÔMETRO GLOBAL PERSISTENTE + SOM AMBIENTE (WEB AUDIO API)
+     * ===================================================================== */
+    let globalTimer = {
+      mode: 'stopwatch', // 'stopwatch' | 'pomodoro'
+      running: false,
+      elapsed: 0,
+      pomoMin: 50,
+      remaining: 50 * 60,
+      subjectId: '',
+      topicId: '',
+      interval: null
+    };
+
+    let audioCtx = null, ambientNode = null, ambientOn = false;
+
+    function toggleAmbientSound() {
+      try {
+        if (!ambientOn) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const bufSize = 2 * audioCtx.sampleRate;
+          const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+          const out = buf.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < bufSize; i++) {
+            const w = Math.random() * 2 - 1;
+            out[i] = (last + 0.02 * w) / 1.02;
+            last = out[i];
+            out[i] *= 0.16;
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+          const gain = audioCtx.createGain();
+          gain.gain.value = 0.35;
+          src.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start(0);
+          ambientNode = src;
+          ambientOn = true;
+          showToast('Som ambiente de foco ativado.', 'info');
+        } else {
+          if (ambientNode) ambientNode.stop();
+          if (audioCtx) audioCtx.close();
+          ambientNode = null; audioCtx = null; ambientOn = false;
+        }
+        updateFocusOverlayUI();
+      } catch (e) {}
+    }
+
+    function fmtClock(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return h > 0
+        ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+        : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function syncFocusTimerSelects() {
+      const plan = getPlan();
+      const subSel = document.getElementById('focus-subject');
+      if (!subSel) return;
+      subSel.innerHTML = plan.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      if (!plan.subjects.some(s => s.id === globalTimer.subjectId)) {
+        globalTimer.subjectId = plan.subjects[0]?.id || '';
+      }
+      subSel.value = globalTimer.subjectId;
+      onFocusSubjectChange();
+    }
+
+    function onFocusSubjectChange() {
+      const plan = getPlan();
+      globalTimer.subjectId = document.getElementById('focus-subject').value;
+      const sub = getSub(plan, globalTimer.subjectId);
+      const topSel = document.getElementById('focus-topic');
+      topSel.innerHTML = (sub.topics || []).length
+        ? sub.topics.map(t => `<option value="${t.id}">${t.name}</option>`).join('')
+        : '<option value="">Geral</option>';
+      if (!(sub.topics || []).some(t => t.id === globalTimer.topicId)) {
+        globalTimer.topicId = sub.topics[0]?.id || '';
+      }
+      topSel.value = globalTimer.topicId;
+      updateTimerDisplays();
+    }
+
+    function startStudyFor(subjectId, topicId = '') {
+      globalTimer.subjectId = subjectId;
+      globalTimer.topicId = topicId;
+      openFocusOverlay();
+      if (!globalTimer.running) toggleTimerPlayPause();
+    }
+
+    function openFocusOverlay() {
+      syncFocusTimerSelects();
+      const ov = document.getElementById('focus-overlay');
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+      updateFocusOverlayUI();
+    }
+
+    function closeFocusOverlay() {
+      const ov = document.getElementById('focus-overlay');
+      ov.classList.add('hidden');
+      ov.classList.remove('flex');
+      updateTimerDisplays();
+    }
+
+    function setTimerMode(mode) {
+      globalTimer.mode = mode;
+      globalTimer.remaining = globalTimer.pomoMin * 60;
+      updateFocusOverlayUI();
+      updateTimerDisplays();
+    }
+
+    function setPomodoroPreset(min) {
+      globalTimer.pomoMin = min;
+      globalTimer.remaining = min * 60;
+      updateFocusOverlayUI();
+      updateTimerDisplays();
+    }
+
+    function toggleTimerPlayPause() {
+      if (globalTimer.running) {
+        globalTimer.running = false;
+        clearInterval(globalTimer.interval);
+        globalTimer.interval = null;
+      } else {
+        globalTimer.running = true;
+        globalTimer.interval = setInterval(() => {
+          globalTimer.elapsed++;
+          if (globalTimer.mode === 'pomodoro') {
+            globalTimer.remaining--;
+            if (globalTimer.remaining <= 0) {
+              toggleTimerPlayPause();
+              showToast('Bloco Pomodoro concluído! Faça uma pausa.', 'success');
+            }
+          }
+          updateTimerDisplays();
+        }, 1000);
+      }
+      updateFocusOverlayUI();
+      updateTimerDisplays();
+    }
+
+    function resetGlobalTimer() {
+      if (globalTimer.running) toggleTimerPlayPause();
+      globalTimer.elapsed = 0;
+      globalTimer.remaining = globalTimer.pomoMin * 60;
+      updateTimerDisplays();
+    }
+
+    function finishGlobalTimer() {
+      if (globalTimer.running) toggleTimerPlayPause();
+      const mins = Math.max(1, Math.round(globalTimer.elapsed / 60));
+      const hh = String(Math.floor(mins / 60)).padStart(2, '0');
+      const mm = String(mins % 60).padStart(2, '0');
+      closeFocusOverlay();
+      openStudyModal({
+        subjectId: globalTimer.subjectId,
+        topicId: globalTimer.topicId,
+        time: `${hh}:${mm}`
+      });
+      resetGlobalTimer();
+    }
+
+    function updateFocusOverlayUI() {
+      const sw = document.getElementById('btn-mode-stopwatch');
+      const pm = document.getElementById('btn-mode-pomodoro');
+      const presets = document.getElementById('pomodoro-presets');
+      sw.className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold ${globalTimer.mode === 'stopwatch' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}`;
+      pm.className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold ${globalTimer.mode === 'pomodoro' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}`;
+      presets.classList.toggle('hidden', globalTimer.mode !== 'pomodoro');
+
+      const playBtn = document.getElementById('focus-play-btn');
+      playBtn.innerHTML = globalTimer.running
+        ? '<i data-lucide="pause" class="w-4 h-4"></i><span>Pausar</span>'
+        : `<i data-lucide="play" class="w-4 h-4"></i><span>${globalTimer.elapsed > 0 ? 'Retomar' : 'Iniciar'}</span>`;
+
+      const sndBtn = document.getElementById('focus-sound-btn');
+      sndBtn.innerHTML = ambientOn
+        ? '<i data-lucide="volume-2" class="w-4 h-4 text-emerald-400"></i><span class="text-emerald-400">Som Ativo</span>'
+        : '<i data-lucide="volume-x" class="w-4 h-4"></i><span>Som Foco</span>';
+      lucide.createIcons();
+    }
+
+    function updateTimerDisplays() {
+      const showSec = globalTimer.mode === 'stopwatch' ? globalTimer.elapsed : globalTimer.remaining;
+      const clockStr = fmtClock(showSec);
+      const plan = getPlan();
+      const sub = getSub(plan, globalTimer.subjectId);
+
+      const fDisp = document.getElementById('focus-display');
+      const fElap = document.getElementById('focus-elapsed');
+      if (fDisp) fDisp.textContent = clockStr;
+      if (fElap) fElap.textContent = fmtClock(globalTimer.elapsed);
+
+      const hLbl = document.getElementById('header-timer-label');
+      if (hLbl) hLbl.textContent = (globalTimer.running || globalTimer.elapsed > 0) ? clockStr : 'Iniciar Estudo';
+
+      const pill = document.getElementById('floating-timer');
+      const overlayOpen = !document.getElementById('focus-overlay').classList.contains('hidden');
+      if ((globalTimer.running || globalTimer.elapsed > 0) && !overlayOpen) {
+        pill.classList.remove('hidden');
+        document.getElementById('float-subject').textContent = sub.name;
+        document.getElementById('float-time').textContent = clockStr;
+        document.getElementById('float-dot').className = `w-2.5 h-2.5 rounded-full ${globalTimer.running ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`;
+        document.getElementById('float-play-btn').innerHTML = `<i data-lucide="${globalTimer.running ? 'pause' : 'play'}" class="w-4 h-4"></i>`;
+        lucide.createIcons();
+      } else {
+        pill.classList.add('hidden');
+      }
+    }
+
+    /* =====================================================================
+     * 6. CÁLCULOS ANALÍTICOS DO PLANO ATIVO
+     * ===================================================================== */
+    function computePlanMetrics(plan) {
+      const today = getLocalDateStr(0);
+      const weekAgo = getLocalDateStr(-6);
+
+      let totalMin = 0, weekMin = 0, totalCorrect = 0, totalWrong = 0, weekQuestions = 0;
+      const daysSet = new Set();
+
+      plan.sessions.forEach(s => {
+        totalMin += Number(s.minutes) || 0;
+        const c = Number(s.qCorrect) || 0;
+        const w = Number(s.qWrong) || 0;
+        totalCorrect += c;
+        totalWrong += w;
+        if (s.date >= weekAgo && s.date <= today) {
+          weekMin += Number(s.minutes) || 0;
+          weekQuestions += (c + w);
+        }
+        daysSet.add(s.date);
+      });
+
+      const totalQ = totalCorrect + totalWrong;
+      const accuracy = totalQ > 0 ? Math.round((totalCorrect / totalQ) * 100) : 0;
+      const avgDailyMin = daysSet.size > 0 ? Math.round(totalMin / daysSet.size) : 0;
+
+      // Constância (streak)
+      let streak = 0;
+      let off = daysSet.has(today) ? 0 : -1;
+      while (daysSet.has(getLocalDateStr(off))) { streak++; off--; }
+
+      // Edital
+      let totalTopics = 0, doneTopics = 0;
+      plan.subjects.forEach(sub => {
+        totalTopics += sub.topics.length;
+        doneTopics += sub.topics.filter(t => t.completed).length;
+      });
+      const syllabusPct = totalTopics > 0 ? Math.round((doneTopics / totalTopics) * 100) : 0;
+
+      // Revisões pendentes
+      const dueReviews = plan.reviews.filter(r => !r.completed && r.dueDate <= today);
+
+      return {
+        totalMin, weekMin, avgDailyMin, totalQ, totalCorrect, totalWrong, accuracy,
+        weekQuestions, streak, daysSet, totalTopics, doneTopics, syllabusPct, dueReviews
+      };
+    }
+
+    /* =====================================================================
+     * 7. NAVEGAÇÃO E ROTEAMENTO DE VIEWS
+     * ===================================================================== */
+    const VIEW_INFO = {
+      home: ['Home', 'Painel geral de desempenho, metas e constância'],
+      planning: ['Planejamento', 'Ciclo de estudos automático e grade semanal'],
+      subjects: ['Disciplinas & Edital Verticalizado', 'Controle tópico a tópico do seu concurso'],
+      reviews: ['Revisões Programadas', 'Repetição espaçada (1d / 7d / 15d / 30d)'],
+      simulados: ['Simulados', 'Acompanhe sua evolução e nota de corte'],
+      history: ['Histórico de Estudos', 'Todos os registros detalhados do plano ativo'],
+      stats: ['Estatísticas', 'Análise profunda por disciplina, categoria e dia'],
+      settings: ['Configurações & Planos', 'Gerencie metas, planos, backup JSON e dados']
+    };
+
+    function destroyCharts() {
+      Object.values(charts).forEach(c => { try { c.destroy(); } catch (e) {} });
+      charts = {};
+    }
+
+    function navigate(view) {
+      currentView = view;
+      toggleSidebar(false);
+      document.getElementById('page-title').textContent = VIEW_INFO[view][0];
+      document.getElementById('page-subtitle').textContent = VIEW_INFO[view][1];
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === view;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+          active
+            ? 'bg-emerald-500/15 text-emerald-400 font-semibold border border-emerald-500/20'
+            : 'text-slate-400 hover:text-white hover:bg-slate-800/70'
+        }`;
+      });
+      renderView();
+    }
+
+    function renderView() {
+      destroyCharts();
+      const plan = getPlan();
+      const m = computePlanMetrics(plan);
+
+      const badge = document.getElementById('nav-review-badge');
+      if (m.dueReviews.length > 0) {
+        badge.textContent = m.dueReviews.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const el = document.getElementById('app-content');
+      if (currentView === 'home') renderHome(el, plan, m);
+      else if (currentView === 'planning') renderPlanning(el, plan);
+      else if (currentView === 'subjects') renderSubjects(el, plan);
+      else if (currentView === 'reviews') renderReviews(el, plan);
+      else if (currentView === 'simulados') renderSimulados(el, plan);
+      else if (currentView === 'history') renderHistory(el, plan);
+      else if (currentView === 'stats') renderStats(el, plan);
+      else if (currentView === 'settings') renderSettings(el, plan);
+
+      lucide.createIcons();
+    }
+
+    /* =====================================================================
+     * VIEW 1: HOME (PAINEL ESTILO ESTUDEI)
+     * ===================================================================== */
+    function renderHome(el, plan, m) {
+      const daysLeft = daysUntil(plan.examDate);
+      const weekHoursDone = Number((m.weekMin / 60).toFixed(1));
+      const weekHoursPct = Math.min(100, Math.round((weekHoursDone / Math.max(1, plan.weeklyGoalHours)) * 100));
+      const weekQPct = Math.min(100, Math.round((m.weekQuestions / Math.max(1, plan.weeklyGoalQuestions)) * 100));
+      const nextBlock = (plan.cycleBlocks || []).find(b => !b.completed) || (plan.cycleBlocks || [])[0];
+      const nextSub = nextBlock ? getSub(plan, nextBlock.subjectId) : null;
+
+      // Mini calendário 14 dias
+      let calDots = '';
+      for (let i = -13; i <= 0; i++) {
+        const dStr = getLocalDateStr(i);
+        const studied = m.daysSet.has(dStr);
+        calDots += `<span title="${formatDateBR(dStr)}" class="w-3 h-3 rounded-full ${studied ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'}"></span>`;
+      }
+
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <!-- KPIs Superiores (5 cards responsivos) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <span class="text-[11px] font-semibold uppercase text-slate-400">Tempo Total</span>
+              <div class="text-2xl font-extrabold mt-1">${formatMinutes(m.totalMin)}</div>
+              <p class="text-xs text-slate-500 mt-1">Média: <strong>${formatMinutes(m.avgDailyMin)}/dia</strong></p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <span class="text-[11px] font-semibold uppercase text-slate-400">Desempenho</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-2xl font-extrabold text-emerald-500">${m.accuracy}%</span>
+                <span class="text-xs text-slate-500">${m.totalCorrect}✓ / ${m.totalWrong}✗</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-rose-500/30 overflow-hidden mt-2">
+                <div class="h-full bg-emerald-500" style="width:${m.accuracy}%"></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <span class="text-[11px] font-semibold uppercase text-slate-400">Edital Verticalizado</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-2xl font-extrabold">${m.syllabusPct}%</span>
+                <span class="text-xs text-slate-500">${m.doneTopics}/${m.totalTopics} tópicos</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2">
+                <div class="h-full bg-indigo-500" style="width:${m.syllabusPct}%"></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <span class="text-[11px] font-semibold uppercase text-slate-400">Constância</span>
+              <div class="text-2xl font-extrabold mt-1 flex items-center gap-1.5">
+                <i data-lucide="flame" class="w-5 h-5 text-amber-500"></i>
+                <span>${m.streak} ${m.streak === 1 ? 'dia' : 'dias'}</span>
+              </div>
+              <div class="flex items-center gap-1 mt-2 flex-wrap">${calDots}</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white border border-slate-700 shadow-sm">
+              <span class="text-[11px] font-semibold uppercase text-emerald-400">Contagem Regressiva</span>
+              <div class="text-2xl font-extrabold mt-1">${daysLeft !== null && daysLeft >= 0 ? `${daysLeft} dias` : 'Definir'}</div>
+              <p class="text-[11px] text-slate-300 mt-1 truncate">${plan.org} • ${formatDateBR(plan.examDate)}</p>
+            </div>
+          </div>
+
+          <!-- Metas da Semana (Clicáveis para editar) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div onclick="navigate('settings')" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm cursor-pointer hover:border-emerald-500/50 transition-colors">
+              <div class="flex justify-between text-xs font-bold mb-2">
+                <span>Meta Semanal de Horas</span>
+                <span class="text-emerald-600 dark:text-emerald-400">${weekHoursDone}h / ${plan.weeklyGoalHours}h (${weekHoursPct}%)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full" style="width:${weekHoursPct}%"></div>
+              </div>
+            </div>
+
+            <div onclick="navigate('settings')" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm cursor-pointer hover:border-indigo-500/50 transition-colors">
+              <div class="flex justify-between text-xs font-bold mb-2">
+                <span>Meta Semanal de Questões</span>
+                <span class="text-indigo-600 dark:text-indigo-400">${m.weekQuestions} / ${plan.weeklyGoalQuestions} (${weekQPct}%)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-indigo-500 rounded-full" style="width:${weekQPct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráficos (Barras 14 dias + Rosca por Disciplina) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <h3 class="font-bold text-sm mb-1">Horas de Estudo (Últimos 14 dias)</h3>
+              <p class="text-xs text-slate-500 mb-4">Tempo líquido diário registrado</p>
+              <div class="h-60"><canvas id="chart-home-14d"></canvas></div>
+            </div>
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <h3 class="font-bold text-sm mb-1">Tempo por Disciplina</h3>
+              <p class="text-xs text-slate-500 mb-4">Distribuição acumulada</p>
+              <div class="h-60"><canvas id="chart-home-donut"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Widgets Inferiores: Revisões Pendentes + Próximo do Ciclo -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-sm">Revisões Pendentes (Atrasadas e Hoje)</h3>
+                <button onclick="navigate('reviews')" class="text-xs font-semibold text-emerald-600 hover:underline">Ver todas →</button>
+              </div>
+              ${m.dueReviews.length === 0 ? `
+                <div class="py-6 text-center text-xs text-slate-500">🎉 Nenhuma revisão pendente para hoje!</div>
+              ` : `
+                <div class="space-y-2.5">
+                  ${m.dueReviews.slice(0, 4).map(r => {
+                    const s = getSub(plan, r.subjectId);
+                    const t = getTop(plan, r.subjectId, r.topicId);
+                    const late = r.dueDate < getLocalDateStr(0);
+                    return `
+                      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-2 mb-0.5">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
+                            <span class="text-xs font-bold truncate">${s.name}</span>
+                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${late ? 'bg-rose-500/15 text-rose-500' : 'bg-amber-500/15 text-amber-500'}">Rev. ${r.label} ${late ? '• Atrasada' : '• Hoje'}</span>
+                          </div>
+                          <p class="text-xs text-slate-600 dark:text-slate-300 truncate">${t.name}</p>
+                        </div>
+                        <button onclick="completeReview('${r.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">Revisar ✓</button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase text-emerald-500">Próximo do Ciclo #${plan.cycleNumber}</span>
+                ${nextSub ? `
+                  <div class="flex items-center gap-2.5 mt-3 mb-2">
+                    <span class="w-3.5 h-3.5 rounded-full" style="background:${nextSub.color}"></span>
+                    <h4 class="font-bold text-base">${nextSub.name}</h4>
+                  </div>
+                  <p class="text-xs text-slate-500 mb-4">Sessão sugerida: <strong>${formatMinutes(nextBlock.minutes)}</strong> • ${nextSub.badge || ''}</p>
+                ` : `<p class="text-xs text-slate-500 mt-3">Configure seu ciclo em Planejamento.</p>`}
+              </div>
+              ${nextSub ? `
+                <button onclick="startStudyFor('${nextSub.id}')" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-2">
+                  <i data-lucide="play" class="w-4 h-4"></i>
+                  <span>Estudar Agora</span>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+
+      renderHomeCharts(plan);
+    }
+
+    function renderHomeCharts(plan) {
+      const isDark = state.theme === 'dark';
+      const txt = isDark ? '#94a3b8' : '#64748b';
+      const grid = isDark ? 'rgba(148,163,184,0.1)' : 'rgba(148,163,184,0.18)';
+
+      // 14 dias
+      const labels = [], data = [];
+      for (let i = -13; i <= 0; i++) {
+        const d = getLocalDateStr(i);
+        labels.push(d.slice(8, 10) + '/' + d.slice(5, 7));
+        const mins = plan.sessions.filter(s => s.date === d).reduce((a, b) => a + b.minutes, 0);
+        data.push(Number((mins / 60).toFixed(2)));
+      }
+      const c1 = document.getElementById('chart-home-14d');
+      if (c1) {
+        charts.home14 = new Chart(c1, {
+          type: 'bar',
+          data: { labels, datasets: [{ label: 'Horas', data, backgroundColor: '#10b981', borderRadius: 6 }] },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, grid: { color: grid }, ticks: { color: txt } }, x: { grid: { display: false }, ticks: { color: txt } } }
+          }
+        });
+      }
+
+      // Rosca por disciplina
+      const dLabels = [], dVals = [], dCols = [];
+      plan.subjects.forEach(s => {
+        const mins = plan.sessions.filter(x => x.subjectId === s.id).reduce((a, b) => a + b.minutes, 0);
+        if (mins > 0) { dLabels.push(s.name); dVals.push(Number((mins / 60).toFixed(1))); dCols.push(s.color); }
+      });
+      const c2 = document.getElementById('chart-home-donut');
+      if (c2) {
+        charts.homeDonut = new Chart(c2, {
+          type: 'doughnut',
+          data: { labels: dLabels.length ? dLabels : ['Sem dados'], datasets: [{ data: dVals.length ? dVals : [1], backgroundColor: dCols.length ? dCols : ['#cbd5e1'], borderWidth: 0 }] },
+          options: { responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { position: 'bottom', labels: { color: txt, boxWidth: 10, font: { size: 11 } } } } }
+        });
+      }
+    }
+
+    /* =====================================================================
+     * VIEW 2: PLANEJAMENTO (CICLO DE ESTUDOS & GRADE SEMANAL)
+     * ===================================================================== */
+    function renderPlanning(el, plan) {
+      if (!plan.cycleBlocks || !plan.cycleBlocks.length) {
+        plan.cycleBlocks = generateCycleBlocks(plan.subjects, plan.weeklyGoalHours, plan.cycleSessionMinutes || 90);
+        saveState();
+      }
+      const total = plan.cycleBlocks.length;
+      const done = plan.cycleBlocks.filter(b => b.completed).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800">
+              <button onclick="planningTab='cycle'; renderView();" class="px-4 py-2 rounded-lg text-xs font-bold ${planningTab === 'cycle' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">Ciclo de Estudos</button>
+              <button onclick="planningTab='grid'; renderView();" class="px-4 py-2 rounded-lg text-xs font-bold ${planningTab === 'grid' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">Grade Semanal</button>
+            </div>
+            ${planningTab === 'cycle' ? `
+              <div class="flex flex-wrap gap-2">
+                <button onclick="openCycleModal()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="sliders" class="w-4 h-4"></i><span>Gerar / Configurar Ciclo</span>
+                </button>
+                <button onclick="nextCycle()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">
+                  Reiniciar / Novo Ciclo
+                </button>
+              </div>
+            ` : ''}
+          </div>
+
+          ${planningTab === 'cycle' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Gráfico de Rosca do Ciclo -->
+              <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-bold text-sm">Ciclo #${plan.cycleNumber}</h3>
+                  <span class="text-xs font-extrabold text-emerald-500">${pct}% concluído</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-5">
+                  <div class="h-full bg-emerald-500" style="width:${pct}%"></div>
+                </div>
+                <div class="h-64"><canvas id="chart-cycle-donut"></canvas></div>
+              </div>
+
+              <!-- Lista Ordenada de Blocos -->
+              <div class="lg:col-span-2 space-y-2.5">
+                ${plan.cycleBlocks.map((b, i) => {
+                  const s = getSub(plan, b.subjectId);
+                  return `
+                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border flex items-center justify-between gap-3 transition-all ${b.completed ? 'border-emerald-500/30 opacity-65' : 'border-slate-200 dark:border-slate-800 shadow-sm'}">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <input type="checkbox" ${b.completed ? 'checked' : ''} onchange="toggleCycleBlock('${b.id}')" class="w-5 h-5 rounded text-emerald-600 cursor-pointer" />
+                        <span class="w-1.5 h-9 rounded-full shrink-0" style="background:${s.color}"></span>
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold text-slate-400">Sessão #${i + 1} • ${formatMinutes(b.minutes)}</div>
+                          <div class="font-bold text-sm truncate ${b.completed ? 'line-through' : ''}">${s.name}</div>
+                        </div>
+                      </div>
+                      <button onclick="startStudyFor('${s.id}')" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="play" class="w-3.5 h-3.5"></i><span>Estudar</span>
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : renderWeeklyGridHTML(plan)}
+        </div>
+      `;
+
+      if (planningTab === 'cycle') {
+        const mapMin = {};
+        plan.cycleBlocks.forEach(b => mapMin[b.subjectId] = (mapMin[b.subjectId] || 0) + b.minutes);
+        const labels = [], vals = [], cols = [];
+        Object.keys(mapMin).forEach(id => {
+          const s = getSub(plan, id);
+          labels.push(s.name); vals.push(Number((mapMin[id] / 60).toFixed(1))); cols.push(s.color);
+        });
+        const ctx = document.getElementById('chart-cycle-donut');
+        if (ctx) {
+          charts.cycle = new Chart(ctx, {
+            type: 'doughnut',
+            data: { labels, datasets: [{ data: vals, backgroundColor: cols, borderWidth: 0 }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { color: state.theme === 'dark' ? '#94a3b8' : '#64748b', boxWidth: 10, font: { size: 11 } } } } }
+          });
+        }
+      }
+    }
+
+    function renderWeeklyGridHTML(plan) {
+      const days = [['seg', 'Segunda'], ['ter', 'Terça'], ['qua', 'Quarta'], ['qui', 'Quinta'], ['sex', 'Sexta'], ['sab', 'Sábado'], ['dom', 'Domingo']];
+      if (!plan.weeklyGrid) plan.weeklyGrid = { seg: [], ter: [], qua: [], qui: [], sex: [], sab: [], dom: [] };
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+          ${days.map(([key, label]) => `
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-2.5">
+              <div class="font-bold text-xs uppercase text-slate-500 pb-2 border-b border-slate-100 dark:border-slate-800">${label}</div>
+              <div class="space-y-2 flex-1">
+                ${(plan.weeklyGrid[key] || []).map((subId, idx) => {
+                  const s = getSub(plan, subId);
+                  return `
+                    <div class="p-2 rounded-xl text-xs font-semibold text-white flex items-center justify-between gap-1" style="background:${s.color}">
+                      <span class="truncate">${s.name}</span>
+                      <button onclick="removeGridItem('${key}', ${idx})" class="opacity-80 hover:opacity-100"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <select onchange="addGridItem('${key}', this.value); this.value='';" class="w-full px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] outline-none">
+                <option value="">+ Adicionar</option>
+                ${plan.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+              </select>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function addGridItem(day, subId) {
+      if (!subId) return;
+      const plan = getPlan();
+      if (!plan.weeklyGrid[day]) plan.weeklyGrid[day] = [];
+      plan.weeklyGrid[day].push(subId);
+      saveState(); renderView();
+    }
+
+    function removeGridItem(day, idx) {
+      const plan = getPlan();
+      plan.weeklyGrid[day].splice(idx, 1);
+      saveState(); renderView();
+    }
+
+    function toggleCycleBlock(id) {
+      const b = getPlan().cycleBlocks.find(x => x.id === id);
+      if (b) b.completed = !b.completed;
+      saveState(); renderView();
+    }
+
+    function nextCycle() {
+      const plan = getPlan();
+      plan.cycleNumber = (plan.cycleNumber || 1) + 1;
+      plan.cycleBlocks.forEach(b => b.completed = false);
+      saveState();
+      showToast(`Iniciado Ciclo #${plan.cycleNumber}!`, 'success');
+      renderView();
+    }
+
+    function openCycleModal() {
+      const plan = getPlan();
+      document.getElementById('cyc-hours').value = plan.weeklyGoalHours;
+      document.getElementById('cyc-session-min').value = plan.cycleSessionMinutes || 90;
+      document.getElementById('cyc-sliders-list').innerHTML = plan.subjects.map(s => `
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <div class="flex items-center gap-2 font-bold text-xs mb-2">
+            <span class="w-2.5 h-2.5 rounded-full" style="background:${s.color}"></span>
+            <span>${s.name}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-4 text-xs">
+            <label class="flex flex-col gap-1">
+              <span>Peso: <strong id="lbl-w-${s.id}">${s.weight}</strong></span>
+              <input type="range" min="1" max="5" value="${s.weight}" oninput="document.getElementById('lbl-w-${s.id}').textContent=this.value" data-w-sub="${s.id}" class="accent-emerald-500" />
+            </label>
+            <label class="flex flex-col gap-1">
+              <span>Dificuldade: <strong id="lbl-d-${s.id}">${s.difficulty}</strong></span>
+              <input type="range" min="1" max="5" value="${s.difficulty}" oninput="document.getElementById('lbl-d-${s.id}').textContent=this.value" data-d-sub="${s.id}" class="accent-indigo-500" />
+            </label>
+          </div>
+        </div>
+      `).join('');
+      openModal('cycle-modal');
+    }
+
+    function applyGeneratedCycle() {
+      const plan = getPlan();
+      plan.weeklyGoalHours = Number(document.getElementById('cyc-hours').value) || 24;
+      plan.cycleSessionMinutes = Number(document.getElementById('cyc-session-min').value) || 90;
+      plan.subjects.forEach(s => {
+        const wEl = document.querySelector(`[data-w-sub="${s.id}"]`);
+        const dEl = document.querySelector(`[data-d-sub="${s.id}"]`);
+        if (wEl) s.weight = Number(wEl.value);
+        if (dEl) s.difficulty = Number(dEl.value);
+      });
+      plan.cycleBlocks = generateCycleBlocks(plan.subjects, plan.weeklyGoalHours, plan.cycleSessionMinutes);
+      saveState();
+      closeModal('cycle-modal');
+      showToast('Novo ciclo gerado com sucesso!', 'success');
+      renderView();
+    }
+
+    /* =====================================================================
+     * VIEW 3: DISCIPLINAS & EDITAL VERTICALIZADO
+     * ===================================================================== */
+    function renderSubjects(el, plan) {
+      el.innerHTML = `
+        <div class="space-y-5 fade-in">
+          <!-- Nova Disciplina -->
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <form onsubmit="handleAddSubject(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <input id="ns-name" type="text" required placeholder="+ Nova Disciplina (ex: Legislação Institucional)" class="sm:col-span-5 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+              <input id="ns-badge" type="text" placeholder="Badge (ex: 10q)" class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+              <input id="ns-color" type="color" value="#10b981" class="sm:col-span-1 w-full h-10 rounded-xl cursor-pointer bg-transparent border-0" />
+              <button type="submit" class="sm:col-span-3 py-2 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">+ Nova Disciplina</button>
+            </form>
+          </div>
+
+          <!-- Lista em Acordeão -->
+          <div class="space-y-3">
+            ${plan.subjects.map(sub => {
+              const totalT = sub.topics.length;
+              const doneT = sub.topics.filter(t => t.completed).length;
+              const pct = totalT > 0 ? Math.round((doneT / totalT) * 100) : 0;
+              const sess = plan.sessions.filter(s => s.subjectId === sub.id);
+              const mins = sess.reduce((a, b) => a + b.minutes, 0);
+              const qC = sess.reduce((a, b) => a + (b.qCorrect || 0), 0);
+              const qW = sess.reduce((a, b) => a + (b.qWrong || 0), 0);
+              const acc = (qC + qW) > 0 ? Math.round((qC / (qC + qW)) * 100) : 0;
+              const isOpen = !!openAccordions[sub.id];
+
+              return `
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex">
+                  <div class="w-1.5 shrink-0" style="background:${sub.color}"></div>
+                  <div class="flex-1 min-w-0">
+                    <div onclick="openAccordions['${sub.id}']=!openAccordions['${sub.id}']; renderView();" class="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <h4 class="font-bold text-sm sm:text-base">${sub.name}</h4>
+                          ${sub.badge ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${sub.badge}</span>` : ''}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mt-1">
+                          <span><strong>${formatMinutes(mins)}</strong> estudadas</span>
+                          <span>• <strong>${acc}%</strong> acerto (${qC + qW}q)</span>
+                          <span>• <strong>${doneT}/${totalT}</strong> tópicos (${pct}%)</span>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                        <button onclick="startStudyFor('${sub.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white text-xs font-bold transition-colors">Estudar</button>
+                        <button onclick="openAccordions['${sub.id}']=!openAccordions['${sub.id}']; renderView();" class="p-1.5 text-slate-400">
+                          <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-5 h-5"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    ${isOpen ? `
+                      <div class="border-t border-slate-100 dark:border-slate-800 p-4 bg-slate-50/50 dark:bg-slate-950/30 space-y-2.5">
+                        ${sub.topics.map(t => {
+                          const tSess = sess.filter(s => s.topicId === t.id);
+                          const tQ = tSess.reduce((a, b) => a + (b.qCorrect || 0) + (b.qWrong || 0), 0);
+                          const tRevs = plan.reviews.filter(r => r.topicId === t.id && r.completed).length;
+                          return `
+                            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+                              <div class="flex items-center gap-3 min-w-0 flex-1">
+                                <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleTopic('${sub.id}','${t.id}')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer" />
+                                <div class="min-w-0">
+                                  <div class="text-sm font-medium ${t.completed ? 'line-through text-slate-400' : ''}">${t.name}</div>
+                                  <div class="text-[11px] text-slate-400">${tRevs} revisões • ${tQ} questões</div>
+                                </div>
+                              </div>
+                              <div class="flex items-center gap-1.5">
+                                <select onchange="setMastery('${sub.id}','${t.id}',this.value)" class="text-xs px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none">
+                                  <option value="hard" ${t.mastery === 'hard' ? 'selected' : ''}>🔴 Difícil</option>
+                                  <option value="medium" ${t.mastery === 'medium' ? 'selected' : ''}>🟡 Médio</option>
+                                  <option value="easy" ${t.mastery === 'easy' ? 'selected' : ''}>🟢 Dominado</option>
+                                </select>
+                                <button onclick="openStudyModal({subjectId:'${sub.id}',topicId:'${t.id}'})" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-500 hover:text-white text-slate-500" title="Registrar Estudo"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                                <button onclick="startStudyFor('${sub.id}','${t.id}')" class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500 hover:text-white" title="Cronometrar Tópico"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>
+                              </div>
+                            </div>
+                          `;
+                        }).join('')}
+
+                        <form onsubmit="handleAddTopic(event,'${sub.id}')" class="flex gap-2 pt-2">
+                          <input id="nt-${sub.id}" type="text" required placeholder="Adicionar novo tópico ao edital..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
+                          <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-xs font-bold">+ Tópico</button>
+                        </form>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddSubject(e) {
+      e.preventDefault();
+      const plan = getPlan();
+      plan.subjects.push({
+        id: uid(), name: document.getElementById('ns-name').value.trim(),
+        badge: document.getElementById('ns-badge').value.trim(),
+        color: document.getElementById('ns-color').value,
+        weight: 3, difficulty: 3, topics: []
+      });
+      saveState(); showToast('Disciplina adicionada!', 'success'); renderView();
+    }
+    function handleAddTopic(e, subId) {
+      e.preventDefault();
+      const inp = document.getElementById('nt-' + subId);
+      const sub = getSub(getPlan(), subId);
+      sub.topics.push({ id: uid(), name: inp.value.trim(), completed: false, mastery: 'medium' });
+      saveState(); renderView();
+    }
+    function toggleTopic(subId, topId) {
+      const t = getTop(getPlan(), subId, topId);
+      t.completed = !t.completed;
+      saveState(); renderView();
+    }
+    function setMastery(subId, topId, val) {
+      getTop(getPlan(), subId, topId).mastery = val;
+      saveState();
+    }
+
+    /* =====================================================================
+     * VIEW 4: REVISÕES PROGRAMADAS
+     * ===================================================================== */
+    function renderReviews(el, plan) {
+      const today = getLocalDateStr(0);
+      const counts = {
+        late: plan.reviews.filter(r => !r.completed && r.dueDate < today).length,
+        today: plan.reviews.filter(r => !r.completed && r.dueDate === today).length,
+        upcoming: plan.reviews.filter(r => !r.completed && r.dueDate > today).length,
+        done: plan.reviews.filter(r => r.completed).length
+      };
+      const list = plan.reviews.filter(r => {
+        if (reviewTab === 'done') return r.completed;
+        if (r.completed) return false;
+        if (reviewTab === 'late') return r.dueDate < today;
+        if (reviewTab === 'today') return r.dueDate === today;
+        return r.dueDate > today;
+      }).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+
+      const tabs = [
+        ['late', 'Atrasadas', 'bg-rose-500 text-white'],
+        ['today', 'Hoje', 'bg-amber-500 text-white'],
+        ['upcoming', 'Programadas', 'bg-blue-500 text-white'],
+        ['done', 'Concluídas', 'bg-emerald-500 text-white']
+      ];
+
+      el.innerHTML = `
+        <div class="space-y-5 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              ${tabs.map(([id, lbl, bCls]) => `
+                <button onclick="reviewTab='${id}'; renderView();" class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${reviewTab === id ? 'bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'}">
+                  <span>${lbl}</span>
+                  <span class="px-1.5 py-0.5 rounded-full text-[10px] ${bCls}">${counts[id]}</span>
+                </button>
+              `).join('')}
+            </div>
+            <button onclick="scheduleManualReview()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">+ Agendar Revisão Manual</button>
+          </div>
+
+          ${list.length === 0 ? `
+            <div class="p-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">Nenhuma revisão nesta aba.</div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${list.map(r => {
+                const s = getSub(plan, r.subjectId);
+                const t = getTop(plan, r.subjectId, r.topicId);
+                return `
+                  <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4">
+                    <div>
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold"><span class="w-2.5 h-2.5 rounded-full" style="background:${s.color}"></span>${s.name}</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-500">Rev. ${r.label}</span>
+                      </div>
+                      <h4 class="font-bold text-sm mb-1">${t.name}</h4>
+                      <p class="text-xs text-slate-500">Data: ${formatDateBR(r.dueDate)}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                      ${!r.completed ? `
+                        <div class="flex gap-2">
+                          <button onclick="completeReview('${r.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">Concluir Revisão</button>
+                          <button onclick="postponeReview('${r.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Adiar +1d</button>
+                        </div>
+                      ` : `<span class="text-xs font-bold text-emerald-500">✓ Concluída</span>`}
+                      <button onclick="deleteReview('${r.id}')" class="p-1.5 text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function completeReview(id) {
+      const plan = getPlan();
+      const r = plan.reviews.find(x => x.id === id);
+      if (!r) return;
+      r.completed = true;
+      const next = { '1d': ['7d', 7], '7d': ['15d', 15], '15d': ['30d', 30] }[r.label];
+      if (next) {
+        plan.reviews.push({ id: uid(), subjectId: r.subjectId, topicId: r.topicId, label: next[0], dueDate: getLocalDateStr(next[1]), completed: false });
+        showToast(`Revisão concluída! Próxima (${next[0]}) agendada.`, 'success');
+      } else {
+        showToast('Revisão concluída!', 'success');
+      }
+      saveState(); renderView();
+    }
+
+    function postponeReview(id) {
+      const r = getPlan().reviews.find(x => x.id === id);
+      if (!r) return;
+      const d = new Date(r.dueDate + 'T00:00:00');
+      d.setDate(d.getDate() + 1);
+      r.dueDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      saveState(); showToast('Revisão adiada em +1 dia.', 'info'); renderView();
+    }
+
+    function deleteReview(id) {
+      const plan = getPlan();
+      plan.reviews = plan.reviews.filter(x => x.id !== id);
+      saveState(); renderView();
+    }
+
+    function scheduleManualReview() {
+      const plan = getPlan();
+      const sub = plan.subjects[0];
+      if (!sub) return;
+      plan.reviews.push({
+        id: uid(), subjectId: sub.id, topicId: sub.topics[0]?.id || '',
+        label: '1d', dueDate: getLocalDateStr(0), completed: false
+      });
+      saveState(); showToast('Revisão manual agendada para hoje!', 'success'); renderView();
+    }
+
+    /* =====================================================================
+     * VIEW 5: SIMULADOS
+     * ===================================================================== */
+    function renderSimulados(el, plan) {
+      const sims = [...(plan.simulados || [])].sort((a, b) => a.date.localeCompare(b.date));
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <!-- Cadastro Rápido de Simulado -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 class="font-bold text-sm mb-3">Registrar Novo Simulado</h3>
+            <form onsubmit="handleAddSimulado(event)" class="grid grid-cols-2 sm:grid-cols-6 gap-3">
+              <input id="sim-name" type="text" required placeholder="Nome do Simulado" class="col-span-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
+              <input id="sim-date" type="date" value="${getLocalDateStr(0)}" required class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
+              <input id="sim-total" type="number" min="1" value="60" required placeholder="Total Q" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
+              <input id="sim-correct" type="number" min="0" value="45" required placeholder="Acertos" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
+              <input id="sim-essay" type="number" min="0" placeholder="Redação" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
+              <input id="sim-notes" type="text" placeholder="Observações / Pontos a melhorar..." class="col-span-2 sm:col-span-4 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
+              <button type="submit" class="col-span-2 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">+ Salvar Simulado</button>
+            </form>
+          </div>
+
+          <!-- Gráfico de Evolução -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 class="font-bold text-sm mb-1">Evolução nos Simulados (% de Acerto)</h3>
+            <p class="text-xs text-slate-500 mb-4">Linha tracejada indica meta de 75%</p>
+            <div class="h-60"><canvas id="chart-simulados"></canvas></div>
+          </div>
+
+          <!-- Tabela -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase">
+                <tr>
+                  <th class="px-4 py-3">Simulado</th>
+                  <th class="px-4 py-3">Data</th>
+                  <th class="px-4 py-3">Acertos</th>
+                  <th class="px-4 py-3">%</th>
+                  <th class="px-4 py-3">Redação</th>
+                  <th class="px-4 py-3 text-right">Ação</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${sims.slice().reverse().map(s => {
+                  const pct = Math.round((s.correct / Math.max(1, s.totalQ)) * 100);
+                  return `
+                    <tr>
+                      <td class="px-4 py-3 font-bold">${s.name}<div class="text-[11px] font-normal text-slate-400">${s.notes || ''}</div></td>
+                      <td class="px-4 py-3">${formatDateBR(s.date)}</td>
+                      <td class="px-4 py-3 font-semibold">${s.correct}/${s.totalQ}</td>
+                      <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full font-bold ${pct >= 75 ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">${pct}%</span></td>
+                      <td class="px-4 py-3">${s.essayScore || '-'}</td>
+                      <td class="px-4 py-3 text-right"><button onclick="deleteSimulado('${s.id}')" class="text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const ctx = document.getElementById('chart-simulados');
+      if (ctx) {
+        const isDark = state.theme === 'dark';
+        const txt = isDark ? '#94a3b8' : '#64748b';
+        charts.sim = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: sims.map(s => formatDateBR(s.date)),
+            datasets: [
+              { label: '% Acerto', data: sims.map(s => Math.round((s.correct / Math.max(1, s.totalQ)) * 100)), borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.15)', fill: true, tension: 0.3 },
+              { label: 'Meta (75%)', data: sims.map(() => 75), borderColor: '#f59e0b', borderDash: [5, 5], pointRadius: 0 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100, ticks: { color: txt } }, x: { ticks: { color: txt } } } }
+        });
+      }
+    }
+
+    function handleAddSimulado(e) {
+      e.preventDefault();
+      const plan = getPlan();
+      const totalQ = Number(document.getElementById('sim-total').value) || 60;
+      const correct = Math.min(totalQ, Number(document.getElementById('sim-correct').value) || 0);
+      plan.simulados.push({
+        id: uid(),
+        name: document.getElementById('sim-name').value.trim(),
+        date: document.getElementById('sim-date').value,
+        banca: plan.org, totalQ, correct, wrong: totalQ - correct, blank: 0,
+        essayScore: document.getElementById('sim-essay').value || '-',
+        notes: document.getElementById('sim-notes').value.trim()
+      });
+      saveState(); showToast('Simulado registrado!', 'success'); renderView();
+    }
+
+    function deleteSimulado(id) {
+      const plan = getPlan();
+      plan.simulados = plan.simulados.filter(s => s.id !== id);
+      saveState(); renderView();
+    }
+
+    /* =====================================================================
+     * VIEW 6: HISTÓRICO DE ESTUDOS
+     * ===================================================================== */
+    let histSub = 'all', histCat = 'all', histSearch = '';
+
+    function renderHistory(el, plan) {
+      const list = plan.sessions
+        .filter(s => (histSub === 'all' || s.subjectId === histSub) && (histCat === 'all' || s.category === histCat) && (!histSearch || (s.notes || '').toLowerCase().includes(histSearch) || getTop(plan, s.subjectId, s.topicId).name.toLowerCase().includes(histSearch)))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      el.innerHTML = `
+        <div class="space-y-5 fade-in">
+          <div class="flex flex-wrap gap-3">
+            <select onchange="histSub=this.value; renderView();" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none">
+              <option value="all">Todas as Disciplinas</option>
+              ${plan.subjects.map(s => `<option value="${s.id}" ${histSub === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
+            </select>
+            <select onchange="histCat=this.value; renderView();" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none">
+              <option value="all">Todas as Categorias</option>
+              ${['Teoria', 'Revisão', 'Questões', 'Lei Seca', 'Jurisprudência', 'Redação'].map(c => `<option value="${c}" ${histCat === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+            <input type="text" value="${histSearch}" oninput="histSearch=this.value.toLowerCase(); renderView();" placeholder="Buscar tópico ou anotação..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none" />
+          </div>
+
+          <div class="space-y-2.5">
+            ${list.length === 0 ? `<div class="p-10 text-center text-sm text-slate-500 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">Nenhum registro encontrado.</div>` : list.map(s => {
+              const sub = getSub(plan, s.subjectId);
+              const top = getTop(plan, s.subjectId, s.topicId);
+              const tot = (s.qCorrect || 0) + (s.qWrong || 0);
+              const acc = tot > 0 ? Math.round((s.qCorrect / tot) * 100) : null;
+              return `
+                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                      <span class="w-2.5 h-2.5 rounded-full" style="background:${sub.color}"></span>
+                      <span class="font-bold text-sm">${sub.name}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">${s.category}</span>
+                      <span class="text-xs text-slate-400">• ${formatDateBR(s.date)}</span>
+                    </div>
+                    <div class="text-xs font-medium text-slate-600 dark:text-slate-300">${top.name}</div>
+                    ${s.notes ? `<div class="text-xs text-slate-400 italic mt-0.5">"${s.notes}"</div>` : ''}
+                  </div>
+                  <div class="flex items-center gap-4 shrink-0">
+                    <div class="text-right">
+                      <div class="font-extrabold text-sm text-emerald-600 dark:text-emerald-400">${formatMinutes(s.minutes)}</div>
+                      <div class="text-[11px] text-slate-500">${acc !== null ? `${s.qCorrect}✓ ${s.qWrong}✗ (${acc}%)` : 'Sem questões'}</div>
+                    </div>
+                    <button onclick="deleteSession('${s.id}')" class="p-1.5 text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function deleteSession(id) {
+      openConfirm('Excluir registro?', 'Deseja remover esta sessão do histórico?', () => {
+        const plan = getPlan();
+        plan.sessions = plan.sessions.filter(s => s.id !== id);
+        saveState(); renderView();
+      });
+    }
+
+    /* =====================================================================
+     * VIEW 7: ESTATÍSTICAS COMPLETAS
+     * ===================================================================== */
+    function renderStats(el, plan) {
+      const totalMin = plan.sessions.reduce((a, b) => a + b.minutes, 0) || 1;
+      const rows = plan.subjects.map(s => {
+        const sess = plan.sessions.filter(x => x.subjectId === s.id);
+        const mins = sess.reduce((a, b) => a + b.minutes, 0);
+        const c = sess.reduce((a, b) => a + (b.qCorrect || 0), 0);
+        const w = sess.reduce((a, b) => a + (b.qWrong || 0), 0);
+        const tot = c + w;
+        const acc = tot > 0 ? Math.round((c / tot) * 100) : 0;
+        return { s, mins, pctTime: Math.round((mins / totalMin) * 100), tot, c, w, acc };
+      });
+
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <!-- Tabela de Desempenho com Semáforo -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase">
+                <tr>
+                  <th class="px-4 py-3">Disciplina</th>
+                  <th class="px-4 py-3">Horas</th>
+                  <th class="px-4 py-3">% Tempo</th>
+                  <th class="px-4 py-3">Questões</th>
+                  <th class="px-4 py-3">Certas / Erradas</th>
+                  <th class="px-4 py-3">Desempenho</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${rows.map(r => {
+                  const badge = r.tot === 0 ? 'bg-slate-100 text-slate-400' : r.acc >= 80 ? 'bg-emerald-500/15 text-emerald-500' : r.acc >= 60 ? 'bg-amber-500/15 text-amber-500' : 'bg-rose-500/15 text-rose-500';
+                  return `
+                    <tr>
+                      <td class="px-4 py-3 font-bold flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full" style="background:${r.s.color}"></span>${r.s.name}</td>
+                      <td class="px-4 py-3 font-semibold">${formatMinutes(r.mins)}</td>
+                      <td class="px-4 py-3">${r.pctTime}%</td>
+                      <td class="px-4 py-3">${r.tot}</td>
+                      <td class="px-4 py-3"><span class="text-emerald-500 font-semibold">${r.c}</span> / <span class="text-rose-500 font-semibold">${r.w}</span></td>
+                      <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full font-bold ${badge}">${r.tot ? r.acc + '%' : '--'}</span></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <h3 class="font-bold text-sm mb-4">Desempenho (%) por Disciplina</h3>
+              <div class="h-64"><canvas id="chart-stat-acc"></canvas></div>
+            </div>
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <h3 class="font-bold text-sm mb-4">Por Categoria de Estudo</h3>
+              <div class="h-64"><canvas id="chart-stat-cat"></canvas></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const txt = state.theme === 'dark' ? '#94a3b8' : '#64748b';
+      const activeRows = rows.filter(r => r.tot > 0);
+      charts.statAcc = new Chart(document.getElementById('chart-stat-acc'), {
+        type: 'bar',
+        data: { labels: activeRows.map(r => r.s.name), datasets: [{ label: '% Acerto', data: activeRows.map(r => r.acc), backgroundColor: activeRows.map(r => r.s.color), borderRadius: 6 }] },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { max: 100, ticks: { color: txt } }, y: { ticks: { color: txt } } } }
+      });
+
+      const catMap = {};
+      plan.sessions.forEach(s => catMap[s.category] = (catMap[s.category] || 0) + s.minutes);
+      charts.statCat = new Chart(document.getElementById('chart-stat-cat'), {
+        type: 'doughnut',
+        data: { labels: Object.keys(catMap), datasets: [{ data: Object.values(catMap).map(m => Number((m / 60).toFixed(1))), backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#8b5cf6', '#ec4899', '#ef4444'], borderWidth: 0 }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { color: txt, boxWidth: 10 } } } }
+      });
+    }
+
+    /* =====================================================================
+     * VIEW 8: CONFIGURAÇÕES & PLANOS
+     * ===================================================================== */
+    function renderSettings(el, plan) {
+      const fbStatus = window.firebaseBridge ? window.firebaseBridge.getStatus() : { configured: false, user: null, syncState: 'local' };
+      el.innerHTML = `
+        <div class="max-w-3xl space-y-6 fade-in">
+          <!-- Conta Google & Sincronização na Nuvem -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-base flex items-center gap-2">
+                  <i data-lucide="cloud" class="w-5 h-5 text-emerald-500"></i>
+                  <span>Sincronização na Nuvem (Firebase)</span>
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">Sincronize automaticamente seus estudos entre PC e celular usando sua conta Google.</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${fbStatus.user ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">
+                ${fbStatus.user ? 'Conectado' : (fbStatus.configured ? 'Desconectado' : 'Modo Local')}
+              </span>
+            </div>
+
+            ${fbStatus.user ? `
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="${fbStatus.user.photoURL || 'https://placehold.co/40x40/10b981/ffffff?text=U'}" onerror="this.src='https://placehold.co/40x40/10b981/ffffff?text=U'" class="w-10 h-10 rounded-full object-cover border border-emerald-500/40" />
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm truncate">${fbStatus.user.displayName || 'Estudante'}</div>
+                    <div class="text-xs text-slate-500 truncate">${fbStatus.user.email || ''}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="window.firebaseBridge?.forceSyncNow()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">Sincronizar Agora</button>
+                  <button onclick="window.firebaseBridge?.signOutUser()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-rose-500/10 hover:text-rose-500 text-xs font-bold">Sair</button>
+                </div>
+              </div>
+            ` : `
+              <div class="flex flex-wrap items-center gap-3">
+                <button onclick="window.firebaseBridge?.signInWithGoogle()" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold flex items-center gap-2 hover:opacity-90">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+                  <span>Entrar com Google</span>
+                </button>
+                ${!fbStatus.configured ? `<span class="text-xs text-amber-600 dark:text-amber-400">Cole seu <code>firebaseConfig</code> no código HTML para ativar a nuvem.</span>` : ''}
+              </div>
+            `}
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 class="font-bold text-base mb-4">Editar Plano Ativo</h3>
+            <form onsubmit="handleSavePlanSettings(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nome do Plano</label>
+                <input id="set-name" type="text" value="${plan.name}" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Órgão / Banca</label>
+                <input id="set-org" type="text" value="${plan.org || ''}" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Data da Prova</label>
+                <input id="set-date" type="date" value="${plan.examDate || ''}" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Meta Horas</label>
+                  <input id="set-hours" type="number" min="1" value="${plan.weeklyGoalHours}" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Meta Questões</label>
+                  <input id="set-q" type="number" min="10" value="${plan.weeklyGoalQuestions}" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+                </div>
+              </div>
+              <div class="sm:col-span-2 flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Salvar Alterações</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Backup JSON -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-base">Backup & Restauração (JSON)</h3>
+            <p class="text-xs text-slate-500">Salve uma cópia de segurança de todos os seus planos e histórico.</p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="exportJSON()" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-xs font-bold flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i>Exportar Backup</button>
+              <label class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold flex items-center gap-2 cursor-pointer"><i data-lucide="upload" class="w-4 h-4"></i>Importar JSON<input type="file" accept=".json" onchange="importJSON(event)" class="hidden" /></label>
+            </div>
+          </div>
+
+          <!-- Limpeza / Começar do Zero -->
+          <div class="p-6 rounded-2xl bg-amber-500/5 border border-amber-500/20 space-y-3">
+            <h3 class="font-bold text-base text-amber-600 dark:text-amber-400">Zerar Dados de Exemplo (Começar do Zero)</h3>
+            <p class="text-xs text-slate-500">Apaga sessões, revisões, simulados e marcações de concluído deste plano, mas <strong>mantém todo o edital verticalizado intacto</strong> para você começar do zero.</p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="clearDemoData()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Zerar Registros deste Plano</button>
+              <button onclick="restoreDefaults()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Restaurar Editais Padrão</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSavePlanSettings(e) {
+      e.preventDefault();
+      const plan = getPlan();
+      plan.name = document.getElementById('set-name').value.trim();
+      plan.org = document.getElementById('set-org').value.trim();
+      plan.examDate = document.getElementById('set-date').value;
+      plan.weeklyGoalHours = Number(document.getElementById('set-hours').value) || 24;
+      plan.weeklyGoalQuestions = Number(document.getElementById('set-q').value) || 250;
+      saveState(); renderPlanSelector(); showToast('Configurações salvas!', 'success');
+    }
+
+    function clearDemoData() {
+      openConfirm('Começar do Zero?', 'Isso limpará o histórico, simulados e revisões deste plano, mantendo o edital completo intacto.', () => {
+        const plan = getPlan();
+        plan.sessions = [];
+        plan.reviews = [];
+        plan.simulados = [];
+        plan.subjects.forEach(s => s.topics.forEach(t => t.completed = false));
+        plan.cycleBlocks.forEach(b => b.completed = false);
+        saveState(); showToast('Registros zerados! Bom início de estudos.', 'success'); navigate('home');
+      });
+    }
+
+    function restoreDefaults() {
+      openConfirm('Restaurar tudo?', 'Isso restaurará os planos padrão PMPE e CFO PMBA com dados de exemplo.', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = createDefaultState();
+        saveState(); renderPlanSelector(); applyTheme(); navigate('home');
+      });
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `passei_pessoal_backup_${getLocalDateStr(0)}.json`; a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exportado!', 'success');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.plans) throw new Error();
+          state = parsed; saveState(); renderPlanSelector(); applyTheme();
+          showToast('Backup importado com sucesso!', 'success'); navigate('home');
+        } catch (err) { showToast('Arquivo JSON inválido.', 'error'); }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =====================================================================
+     * 8. MODAL + ADICIONAR ESTUDO
+     * ===================================================================== */
+    function openStudyModal(prefill = {}) {
+      const plan = getPlan();
+      const subSel = document.getElementById('st-subject');
+      subSel.innerHTML = plan.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      if (prefill.subjectId) subSel.value = prefill.subjectId;
+      populateTopics('st-subject', 'st-topic', prefill.topicId);
+
+      document.getElementById('st-date').value = getLocalDateStr(0);
+      document.getElementById('st-time').value = prefill.time || '01:00';
+      document.getElementById('st-pages').value = '';
+      document.getElementById('st-correct').value = 0;
+      document.getElementById('st-wrong').value = 0;
+      document.getElementById('st-notes').value = '';
+      document.getElementById('st-complete-topic').checked = false;
+      updateStudyAccBadge();
+      openModal('study-modal');
+    }
+
+    function populateTopics(subIdEl, topIdEl, selected = '') {
+      const plan = getPlan();
+      const sub = getSub(plan, document.getElementById(subIdEl).value);
+      const topSel = document.getElementById(topIdEl);
+      topSel.innerHTML = (sub.topics || []).length
+        ? sub.topics.map(t => `<option value="${t.id}" ${t.id === selected ? 'selected' : ''}>${t.name}</option>`).join('')
+        : '<option value="">Geral / Sem tópico</option>';
+    }
+
+    function updateStudyAccBadge() {
+      const c = Number(document.getElementById('st-correct').value) || 0;
+      const w = Number(document.getElementById('st-wrong').value) || 0;
+      const el = document.getElementById('st-acc-badge');
+      if (c + w === 0) { el.textContent = '--%'; return; }
+      el.textContent = `${Math.round((c / (c + w)) * 100)}% de acerto`;
+    }
+
+    function handleSaveStudy(e) {
+      e.preventDefault();
+      const plan = getPlan();
+      const subjectId = document.getElementById('st-subject').value;
+      const topicId = document.getElementById('st-topic').value;
+      const category = document.getElementById('st-category').value;
+      const date = document.getElementById('st-date').value;
+      const [hh, mm] = document.getElementById('st-time').value.split(':').map(Number);
+      const minutes = (hh * 60) + mm;
+      const qCorrect = Number(document.getElementById('st-correct').value) || 0;
+      const qWrong = Number(document.getElementById('st-wrong').value) || 0;
+      const pages = document.getElementById('st-pages').value.trim();
+      const notes = document.getElementById('st-notes').value.trim();
+
+      plan.sessions.push({ id: uid(), subjectId, topicId, category, minutes, date, qCorrect, qWrong, pages, notes });
+
+      if (document.getElementById('st-complete-topic').checked && topicId) {
+        getTop(plan, subjectId, topicId).completed = true;
+      }
+      if (document.getElementById('st-auto-rev').checked) {
+        [['1d', 1], ['7d', 7], ['30d', 30]].forEach(([label, d]) => {
+          plan.reviews.push({ id: uid(), subjectId, topicId, label, dueDate: getLocalDateStr(d), completed: false });
+        });
+      }
+
+      saveState();
+      closeModal('study-modal');
+      showToast('Sessão de estudo salva!', 'success');
+      renderView();
+    }
+
+    /* =====================================================================
+     * 9. INICIALIZAÇÃO
+     * ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      renderPlanSelector();
+      syncFocusTimerSelects();
+      navigate('home');
+    });
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- 10. INTEGRAÇÃO FIREBASE (AUTH GOOGLE + FIRESTORE REAL-TIME SYNC)      -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =====================================================================
+     * COLE AQUI O firebaseConfig DO SEU PROJETO NO CONSOLE DO FIREBASE:
+     * (Console Firebase -> Configurações do Projeto -> Seus aplicativos -> Web)
+     * ===================================================================== */
+    const MY_FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    // Suporte automático a variável de ambiente (caso exista) ou MY_FIREBASE_CONFIG
+    let activeConfig = null;
+    try {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        activeConfig = JSON.parse(__firebase_config);
+      } else if (MY_FIREBASE_CONFIG.apiKey && MY_FIREBASE_CONFIG.projectId) {
+        activeConfig = MY_FIREBASE_CONFIG;
+      }
+    } catch (e) {
+      activeConfig = null;
+    }
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let unsubSnapshot = null;
+    let saveDebounceTimer = null;
+    let lastCloudWriteTs = 0;
+    let syncState = activeConfig ? 'disconnected' : 'local'; // 'local' | 'disconnected' | 'saving' | 'synced' | 'error'
+
+    function updateSyncUI() {
+      const topBadge = document.getElementById('topbar-sync-badge');
+      const sideBox = document.getElementById('sidebar-auth-box');
+
+      const statusMap = {
+        synced: { dot: 'bg-emerald-500', text: 'Sincronizado na nuvem' },
+        saving: { dot: 'bg-amber-400 animate-pulse', text: 'Salvando...' },
+        error: { dot: 'bg-rose-500', text: 'Erro ao sincronizar' },
+        disconnected: { dot: 'bg-slate-400', text: 'Modo Offline / Local' },
+        local: { dot: 'bg-slate-400', text: 'Modo Offline / Local' }
+      };
+      const st = statusMap[syncState] || statusMap.local;
+
+      if (topBadge) {
+        topBadge.innerHTML = `<span class="w-2 h-2 rounded-full ${st.dot}"></span><span>${st.text}</span>`;
+      }
+
+      if (sideBox) {
+        if (currentUser) {
+          const avatar = currentUser.photoURL || 'https://placehold.co/36x36/10b981/ffffff?text=U';
+          sideBox.innerHTML = `
+            <div class="flex items-center gap-2.5 mb-2">
+              <img src="${avatar}" onerror="this.src='https://placehold.co/36x36/10b981/ffffff?text=U'" class="w-8 h-8 rounded-full object-cover border border-emerald-500/40 shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-white truncate">${currentUser.displayName || 'Estudante'}</div>
+                <div class="text-[10px] text-slate-400 truncate">${currentUser.email || ''}</div>
+              </div>
+              <button onclick="window.firebaseBridge.signOutUser()" title="Sair" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-700/60 transition-colors">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5 text-[10px] font-semibold text-slate-300 pt-1.5 border-t border-slate-700/60">
+              <span class="w-2 h-2 rounded-full ${st.dot}"></span>
+              <span>${st.text}</span>
+            </div>
+          `;
+        } else {
+          sideBox.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full ${st.dot}"></span>
+                ${st.text}
+              </span>
+            </div>
+            <button onclick="window.firebaseBridge.signInWithGoogle()" class="w-full py-2 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs flex items-center justify-center gap-2 transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+              <span>Entrar com Google</span>
+            </button>
+          `;
+        }
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    async function pushToCloud(dataObj) {
+      if (!db || !currentUser) return;
+      try {
+        syncState = 'saving';
+        updateSyncUI();
+        const ts = Date.now();
+        lastCloudWriteTs = ts;
+        const userDocRef = doc(db, 'users', currentUser.uid, 'passei_pessoal', 'data');
+        await setDoc(userDocRef, {
+          payload: JSON.stringify(dataObj),
+          updatedAt: ts
+        });
+        syncState = 'synced';
+        updateSyncUI();
+      } catch (err) {
+        console.error('Erro ao salvar no Firestore:', err);
+        syncState = 'error';
+        updateSyncUI();
+      }
+    }
+
+    function startRealtimeSync(user) {
+      if (unsubSnapshot) {
+        unsubSnapshot();
+        unsubSnapshot = null;
+      }
+      const userDocRef = doc(db, 'users', user.uid, 'passei_pessoal', 'data');
+      unsubSnapshot = onSnapshot(
+        userDocRef,
+        (snap) => {
+          if (!snap.exists()) {
+            // Nuvem vazia: migra automaticamente os dados locais atuais
+            pushToCloud(state).then(() => {
+              showToast('Dados locais migrados para a nuvem!', 'success');
+            });
+            return;
+          }
+          const cloudData = snap.data();
+          if (cloudData && cloudData.payload) {
+            const cloudTs = cloudData.updatedAt || 0;
+            // Evita sobrescrever se o snapshot for eco da nossa própria gravação
+            if (cloudTs > lastCloudWriteTs) {
+              try {
+                const parsed = JSON.parse(cloudData.payload);
+                if (parsed && Array.isArray(parsed.plans) && parsed.plans.length) {
+                  state = parsed;
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                  applyTheme();
+                  renderPlanSelector();
+                  syncFocusTimerSelects();
+                  renderView();
+                }
+              } catch (e) {
+                console.error('Erro ao ler payload da nuvem:', e);
+              }
+            }
+          }
+          syncState = 'synced';
+          updateSyncUI();
+        },
+        (error) => {
+          console.error('Erro no listener Firestore:', error);
+          syncState = 'error';
+          updateSyncUI();
+        }
+      );
+    }
+
+    if (activeConfig) {
+      try {
+        app = initializeApp(activeConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (user) {
+            startRealtimeSync(user);
+          } else {
+            if (unsubSnapshot) {
+              unsubSnapshot();
+              unsubSnapshot = null;
+            }
+            syncState = 'disconnected';
+            updateSyncUI();
+          }
+          if (currentView === 'settings') renderView();
+        });
+      } catch (err) {
+        console.error('Erro ao inicializar Firebase:', err);
+        syncState = 'local';
+      }
+    }
+
+    window.firebaseBridge = {
+      async signInWithGoogle() {
+        if (!auth) {
+          showToast('Configure seu firebaseConfig no código HTML primeiro.', 'info');
+          return;
+        }
+        try {
+          const provider = new GoogleAuthProvider();
+          await signInWithPopup(auth, provider);
+          showToast('Login realizado com sucesso!', 'success');
+        } catch (err) {
+          console.error('Erro no Login Google:', err);
+          showToast('Não foi possível fazer login com Google.', 'error');
+        }
+      },
+      async signOutUser() {
+        if (!auth) return;
+        try {
+          await signOut(auth);
+          showToast('Você saiu da conta Google.', 'info');
+        } catch (err) {
+          showToast('Erro ao sair da conta.', 'error');
+        }
+      },
+      scheduleCloudSave(stateObj) {
+        if (!db || !currentUser) return;
+        syncState = 'saving';
+        updateSyncUI();
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = setTimeout(() => {
+          pushToCloud(stateObj);
+        }, 800);
+      },
+      forceSyncNow() {
+        if (!db || !currentUser) return;
+        pushToCloud(state).then(() => showToast('Sincronizado com a nuvem!', 'success'));
+      },
+      getStatus() {
+        return { configured: !!activeConfig, user: currentUser, syncState };
+      }
+    };
+
+    updateSyncUI();
+  </script>
+</body>
+</html>
