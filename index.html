@@ -374,6 +374,10 @@
           <button onclick="setTimerMode('pomodoro')" id="btn-mode-pomodoro" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold">Pomodoro</button>
         </div>
         <div class="flex items-center gap-2">
+          <button onclick="requestTimerNotificationPermission()" id="focus-notif-btn" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold flex items-center gap-1.5 text-slate-300 hover:text-white" title="Ativar notificação ao sair do app">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Avisos 2º Plano</span>
+          </button>
           <button onclick="toggleAmbientSound()" id="focus-sound-btn" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold flex items-center gap-1.5 text-slate-300 hover:text-white">
             <i data-lucide="volume-x" class="w-4 h-4"></i>
             <span>Som Foco</span>
@@ -409,6 +413,10 @@
         <div id="focus-phase-badge" class="hidden inline-block mb-2 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Fase: Foco</div>
         <div id="focus-display" class="text-6xl sm:text-7xl md:text-8xl font-extrabold font-mono tracking-tight text-emerald-400">00:00</div>
         <p class="text-xs text-slate-400 mt-3">Tempo líquido de foco acumulado: <strong id="focus-elapsed" class="text-white">00:00</strong></p>
+        <p class="text-[11px] text-emerald-400/80 mt-1.5 flex items-center justify-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Continua contando em 2º plano mesmo se você sair ou fechar o app</span>
+        </p>
       </div>
 
       <!-- Botões -->
@@ -1125,28 +1133,34 @@
       };
     }
 
-    function buildPresencialPlan() {
-      const subjects = [
-        { id: 'pres_port', name: 'Língua Portuguesa', badge: 'Aula 1h30', color: '#3b82f6', weight: 5, difficulty: 3, topics: [] },
-        { id: 'pres_rlm', name: 'Raciocínio Lógico / Matemática', badge: 'Aula 1h30', color: '#8b5cf6', weight: 4, difficulty: 4, topics: [] },
-        { id: 'pres_hist', name: 'História (PE / BA / Brasil)', badge: 'Aula 1h30', color: '#f59e0b', weight: 4, difficulty: 3, topics: [] },
-        { id: 'pres_const', name: 'Direito Constitucional', badge: 'Aula 1h30', color: '#10b981', weight: 5, difficulty: 3, topics: [] },
-        { id: 'pres_adm', name: 'Direito Administrativo & Estatutos', badge: 'Aula 1h30', color: '#14b8a6', weight: 4, difficulty: 4, topics: [] },
-        { id: 'pres_penal', name: 'Direito Penal / Proc. Penal', badge: 'Aula 1h30', color: '#ef4444', weight: 5, difficulty: 4, topics: [] },
-        { id: 'pres_dh', name: 'Direitos Humanos & Leg. Extravagante', badge: 'Aula 1h30', color: '#f97316', weight: 4, difficulty: 3, topics: [] },
-        { id: 'pres_info', name: 'Informática', badge: 'Aula 1h30', color: '#06b6d4', weight: 3, difficulty: 2, topics: [] },
-        { id: 'pres_red', name: 'Redação Dissertativa', badge: 'Aula 1h30', color: '#ec4899', weight: 4, difficulty: 3, topics: [] }
+    function getPresencialCFOPMBASubjects() {
+      return [
+        { id: 'pres_port', name: 'Língua Portuguesa', badge: '20q • 25%', color: '#3b82f6', weight: 5, difficulty: 3, topics: [] },
+        { id: 'pres_hum', name: 'Ciências Humanas', badge: '20q • 25%', color: '#f59e0b', weight: 5, difficulty: 3, topics: [] },
+        { id: 'pres_mat', name: 'Matemática', badge: '10q • 12,5%', color: '#8b5cf6', weight: 4, difficulty: 4, topics: [] },
+        { id: 'pres_ing', name: 'Língua Inglesa', badge: '5q • 6,25%', color: '#06b6d4', weight: 2, difficulty: 3, topics: [] },
+        { id: 'pres_info', name: 'Informática', badge: '5q • 6,25%', color: '#64748b', weight: 2, difficulty: 2, topics: [] },
+        { id: 'pres_const', name: 'Direito Constitucional', badge: 'Bloco Direito', color: '#10b981', weight: 4, difficulty: 3, topics: [] },
+        { id: 'pres_adm', name: 'Dir. Administrativo e Estatuto PMBA', badge: 'Bloco Direito', color: '#14b8a6', weight: 4, difficulty: 4, topics: [] },
+        { id: 'pres_penal', name: 'Dir. Penal, Proc. Penal e Militar', badge: 'Bloco Direito', color: '#ef4444', weight: 5, difficulty: 4, topics: [] },
+        { id: 'pres_dh', name: 'Direitos Humanos e Igualdade Racial', badge: 'Bloco Direito', color: '#f97316', weight: 3, difficulty: 2, topics: [] },
+        { id: 'pres_red', name: 'Redação Dissertativa (UNEB)', badge: 'Redação', color: '#ec4899', weight: 4, difficulty: 3, topics: [] }
       ];
+    }
+
+    function buildPresencialPlan() {
+      const subjects = getPresencialCFOPMBASubjects();
       return {
         id: 'plan_presencial',
         isPresencial: true,
-        name: 'Curso Presencial (07/12/2026)',
-        org: 'Turma Presencial • Seg–Sex (2× 1h30)',
+        subjectsVersion: 'cfopmba_v1',
+        name: 'Curso Presencial — CFO PMBA (07/12/2026)',
+        org: 'Turma Presencial CFO PMBA • Seg–Sex (2× 1h30)',
         startDate: '2026-12-07',
         examDate: '2027-03-07',
         weeklyGoalHours: 15,
         weeklyGoalQuestions: 150,
-        examInfo: '3 meses • Segunda a Sexta • 3h/dia (2 aulas de 1h30min)',
+        examInfo: 'CFO PMBA • 3 meses • Segunda a Sexta • 3h/dia (2 aulas de 1h30min)',
         subjects,
         sessions: [],
         reviews: [],
@@ -1161,11 +1175,52 @@
     }
 
     function ensurePresencialPlan(st) {
-      if (!st || !Array.isArray(st.plans)) return;
-      if (st.presencialDismissed) return;
-      if (!st.plans.some(p => p.id === 'plan_presencial' || p.isPresencial)) {
+      if (!st || !Array.isArray(st.plans)) return false;
+      if (st.presencialDismissed) return false;
+      let changed = false;
+      let pres = st.plans.find(p => p.id === 'plan_presencial' || p.isPresencial);
+      if (!pres) {
         st.plans.push(buildPresencialPlan());
+        return true;
       }
+      if (pres.subjectsVersion !== 'cfopmba_v1') {
+        const idMap = { pres_rlm: 'pres_mat', pres_hist: 'pres_hum' };
+        const oldTopicsByNewId = {};
+        (pres.subjects || []).forEach(s => {
+          const targetId = idMap[s.id] || s.id;
+          if (Array.isArray(s.topics) && s.topics.length) {
+            oldTopicsByNewId[targetId] = (oldTopicsByNewId[targetId] || []).concat(s.topics);
+          }
+        });
+        const newSubjects = getPresencialCFOPMBASubjects().map(s => ({
+          ...s,
+          topics: oldTopicsByNewId[s.id] ? oldTopicsByNewId[s.id] : []
+        }));
+        const remapList = (arr) => {
+          if (!Array.isArray(arr)) return;
+          arr.forEach(item => {
+            if (item && item.subjectId && idMap[item.subjectId]) {
+              item.subjectId = idMap[item.subjectId];
+            }
+          });
+        };
+        remapList(pres.sessions);
+        remapList(pres.reviews);
+        remapList(pres.videos);
+        remapList(pres.flashcards);
+
+        pres.subjects = newSubjects;
+        pres.subjectsVersion = 'cfopmba_v1';
+        pres.isPresencial = true;
+        if (!pres.name || pres.name === 'Curso Presencial (07/12/2026)') {
+          pres.name = 'Curso Presencial — CFO PMBA (07/12/2026)';
+        }
+        pres.org = 'Turma Presencial CFO PMBA • Seg–Sex (2× 1h30)';
+        pres.examInfo = 'CFO PMBA • 3 meses • Segunda a Sexta • 3h/dia (2 aulas de 1h30min)';
+        pres.cycleBlocks = generateCycleBlocks(newSubjects, pres.weeklyGoalHours || 15, pres.cycleSessionMinutes || 90);
+        changed = true;
+      }
+      return changed;
     }
 
     function generateCycleBlocks(subjects, weeklyHours, sessionMin = 90) {
@@ -1216,13 +1271,19 @@
     let charts = {};
     let editingSessionId = null;
 
+    let needsInitialCloudSync = false;
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.plans) && parsed.plans.length) {
-            ensurePresencialPlan(parsed);
+            if (ensurePresencialPlan(parsed)) {
+              parsed.updatedAt = Date.now();
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+              needsInitialCloudSync = true;
+            }
             return parsed;
           }
         }
@@ -1353,6 +1414,7 @@
     /* =====================================================================
      * 5. CRONÔMETRO GLOBAL PERSISTENTE + SOM AMBIENTE (WEB AUDIO API)
      * ===================================================================== */
+    const DEFAULT_PAGE_TITLE = 'PASSEI.Pessoal — Plataforma de Estudos para Concursos';
     let globalTimer = {
       mode: 'stopwatch',
       phase: 'focus',
@@ -1362,28 +1424,66 @@
       accPhaseSec: 0,
       pomoFocusMin: 50,
       pomoBreakMin: 10,
+      planId: '',
       subjectId: '',
       topicId: '',
+      updatedAt: 0,
       interval: null
     };
 
     let audioCtx = null, ambientNode = null, ambientOn = false;
+    let wakeLockSentinel = null;
+    let lastFloatRunningState = null;
 
-    function persistTimerState() {
+    function getTimerSnapshot() {
+      return {
+        mode: globalTimer.mode,
+        phase: globalTimer.phase,
+        running: globalTimer.running,
+        startTs: globalTimer.startTs,
+        accFocusSec: globalTimer.accFocusSec,
+        accPhaseSec: globalTimer.accPhaseSec,
+        pomoFocusMin: globalTimer.pomoFocusMin,
+        pomoBreakMin: globalTimer.pomoBreakMin,
+        planId: globalTimer.planId || state.activePlanId,
+        subjectId: globalTimer.subjectId,
+        topicId: globalTimer.topicId,
+        updatedAt: globalTimer.updatedAt || Date.now()
+      };
+    }
+
+    function persistTimerState(syncCloud = false) {
+      globalTimer.updatedAt = Date.now();
+      const snap = getTimerSnapshot();
       try {
-        localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify({
-          mode: globalTimer.mode,
-          phase: globalTimer.phase,
-          running: globalTimer.running,
-          startTs: globalTimer.startTs,
-          accFocusSec: globalTimer.accFocusSec,
-          accPhaseSec: globalTimer.accPhaseSec,
-          pomoFocusMin: globalTimer.pomoFocusMin,
-          pomoBreakMin: globalTimer.pomoBreakMin,
-          subjectId: globalTimer.subjectId,
-          topicId: globalTimer.topicId
-        }));
+        localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(snap));
       } catch (e) {}
+      if (syncCloud) {
+        state.activeTimer = snap;
+        saveState();
+      }
+    }
+
+    function applyTimerSnapshot(saved) {
+      if (!saved) return;
+      globalTimer.mode = saved.mode || 'stopwatch';
+      globalTimer.phase = saved.phase || 'focus';
+      globalTimer.accFocusSec = Number(saved.accFocusSec) || 0;
+      globalTimer.accPhaseSec = Number(saved.accPhaseSec) || 0;
+      globalTimer.pomoFocusMin = Number(saved.pomoFocusMin) || 50;
+      globalTimer.pomoBreakMin = Number(saved.pomoBreakMin) || 10;
+      globalTimer.planId = saved.planId || state.activePlanId;
+      globalTimer.subjectId = saved.subjectId || '';
+      globalTimer.topicId = saved.topicId || '';
+      globalTimer.updatedAt = Number(saved.updatedAt) || 0;
+      globalTimer.running = !!saved.running;
+      globalTimer.startTs = saved.startTs || null;
+      if (globalTimer.running && globalTimer.startTs) {
+        startTimerInterval();
+      } else if (globalTimer.interval) {
+        clearInterval(globalTimer.interval);
+        globalTimer.interval = null;
+      }
     }
 
     function loadPersistedTimerState() {
@@ -1392,19 +1492,7 @@
         if (!raw) return;
         const saved = JSON.parse(raw);
         if (!saved) return;
-        globalTimer.mode = saved.mode || 'stopwatch';
-        globalTimer.phase = saved.phase || 'focus';
-        globalTimer.accFocusSec = Number(saved.accFocusSec) || 0;
-        globalTimer.accPhaseSec = Number(saved.accPhaseSec) || 0;
-        globalTimer.pomoFocusMin = Number(saved.pomoFocusMin) || 50;
-        globalTimer.pomoBreakMin = Number(saved.pomoBreakMin) || 10;
-        globalTimer.subjectId = saved.subjectId || '';
-        globalTimer.topicId = saved.topicId || '';
-        globalTimer.running = !!saved.running;
-        globalTimer.startTs = saved.startTs || null;
-        if (globalTimer.running && globalTimer.startTs) {
-          startTimerInterval();
-        }
+        applyTimerSnapshot(saved);
       } catch (e) {}
     }
 
@@ -1422,6 +1510,89 @@
       const targetSec = (globalTimer.phase === 'focus' ? globalTimer.pomoFocusMin : globalTimer.pomoBreakMin) * 60;
       const elapsedInPhase = globalTimer.accPhaseSec + getCurrentSegmentSec();
       return Math.max(0, targetSec - elapsedInPhase);
+    }
+
+    function getTimerSubjectInfo() {
+      const targetPlan = state.plans.find(p => p.id === globalTimer.planId) || getPlan();
+      return getSub(targetPlan, globalTimer.subjectId);
+    }
+
+    async function acquireWakeLock() {
+      if (!('wakeLock' in navigator)) return;
+      try {
+        if (!wakeLockSentinel && !document.hidden) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+        }
+      } catch (e) {}
+    }
+
+    async function releaseWakeLock() {
+      try {
+        if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {}
+    }
+
+    async function requestTimerNotificationPermission() {
+      if (!('Notification' in window)) {
+        showToast('Este navegador não suporta notificações em 2º plano.', 'info');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        showToast('Avisos em 2º plano já estão ativos!', 'success');
+        updateFocusOverlayUI();
+        return;
+      }
+      if (Notification.permission === 'denied') {
+        showToast('Notificações bloqueadas no navegador. Ative nas configurações do site.', 'error');
+        return;
+      }
+      try {
+        const res = await Notification.requestPermission();
+        if (res === 'granted') {
+          showToast('Avisos em 2º plano ativados!', 'success');
+        } else {
+          showToast('Permissão de notificação não concedida.', 'info');
+        }
+        updateFocusOverlayUI();
+      } catch (e) {}
+    }
+
+    async function sendBackgroundNotification(title, body, tag = 'passei-timer', silent = false) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const opts = {
+        body,
+        icon: '/icon-192.png',
+        badge: '/icon-192.png',
+        tag,
+        renotify: !silent,
+        silent
+      };
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && reg.showNotification) {
+            await reg.showNotification(title, opts);
+            return;
+          }
+        }
+        new Notification(title, opts);
+      } catch (e) {}
+    }
+
+    async function clearBackgroundStatusNotification() {
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && reg.getNotifications) {
+            const list = await reg.getNotifications({ tag: 'passei-timer-running' });
+            list.forEach(n => n.close());
+          }
+        }
+      } catch (e) {}
     }
 
     function playChime() {
@@ -1490,15 +1661,26 @@
       const subSel = document.getElementById('focus-subject');
       if (!subSel) return;
       subSel.innerHTML = plan.subjects.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
-      if (!plan.subjects.some(s => s.id === globalTimer.subjectId)) {
+      if (plan.subjects.some(s => s.id === globalTimer.subjectId)) {
+        subSel.value = globalTimer.subjectId;
+      } else if (!globalTimer.running && globalTimer.accFocusSec === 0) {
+        globalTimer.planId = plan.id;
         globalTimer.subjectId = plan.subjects[0]?.id || '';
+        subSel.value = globalTimer.subjectId;
       }
-      subSel.value = globalTimer.subjectId;
-      onFocusSubjectChange();
+      const selectedSub = getSub(plan, subSel.value);
+      const topSel = document.getElementById('focus-topic');
+      topSel.innerHTML = (selectedSub.topics || []).length
+        ? selectedSub.topics.map(t => `<option value="${t.id}">${escapeHTML(t.name)}</option>`).join('')
+        : '<option value="">Geral</option>';
+      if ((selectedSub.topics || []).some(t => t.id === globalTimer.topicId)) {
+        topSel.value = globalTimer.topicId;
+      }
     }
 
     function onFocusSubjectChange() {
       const plan = getPlan();
+      globalTimer.planId = plan.id;
       globalTimer.subjectId = document.getElementById('focus-subject').value;
       const sub = getSub(plan, globalTimer.subjectId);
       const topSel = document.getElementById('focus-topic');
@@ -1509,14 +1691,15 @@
         globalTimer.topicId = sub.topics[0]?.id || '';
       }
       topSel.value = globalTimer.topicId;
-      persistTimerState();
+      persistTimerState(true);
       updateTimerDisplays();
     }
 
     function startStudyFor(subjectId, topicId = '') {
+      globalTimer.planId = getPlan().id;
       globalTimer.subjectId = subjectId;
       globalTimer.topicId = topicId;
-      persistTimerState();
+      persistTimerState(true);
       openFocusOverlay();
       if (!globalTimer.running) toggleTimerPlayPause();
     }
@@ -1526,6 +1709,7 @@
       const ov = document.getElementById('focus-overlay');
       ov.classList.remove('hidden');
       ov.classList.add('flex');
+      if (globalTimer.running) acquireWakeLock();
       updateFocusOverlayUI();
       updateTimerDisplays();
     }
@@ -1534,6 +1718,7 @@
       const ov = document.getElementById('focus-overlay');
       ov.classList.add('hidden');
       ov.classList.remove('flex');
+      releaseWakeLock();
       updateTimerDisplays();
     }
 
@@ -1552,6 +1737,8 @@
         clearInterval(globalTimer.interval);
         globalTimer.interval = null;
       }
+      releaseWakeLock();
+      clearBackgroundStatusNotification();
     }
 
     function setTimerMode(mode) {
@@ -1559,7 +1746,7 @@
       globalTimer.mode = mode;
       globalTimer.phase = 'focus';
       globalTimer.accPhaseSec = 0;
-      persistTimerState();
+      persistTimerState(true);
       updateFocusOverlayUI();
       updateTimerDisplays();
     }
@@ -1570,7 +1757,7 @@
       globalTimer.pomoBreakMin = breakMin;
       globalTimer.phase = 'focus';
       globalTimer.accPhaseSec = 0;
-      persistTimerState();
+      persistTimerState(true);
       updateFocusOverlayUI();
       updateTimerDisplays();
     }
@@ -1579,7 +1766,7 @@
       commitRunningSegment();
       globalTimer.phase = globalTimer.phase === 'break' ? 'focus' : 'break';
       globalTimer.accPhaseSec = 0;
-      persistTimerState();
+      persistTimerState(true);
       updateFocusOverlayUI();
       updateTimerDisplays();
     }
@@ -1602,12 +1789,19 @@
           }
           globalTimer.phase = finishedPhase === 'focus' ? 'break' : 'focus';
           globalTimer.accPhaseSec = 0;
-          persistTimerState();
+          persistTimerState(true);
+          releaseWakeLock();
+          clearBackgroundStatusNotification();
           playChime();
+          const sub = getTimerSubjectInfo();
           if (finishedPhase === 'focus') {
-            showToast(`Bloco de ${globalTimer.pomoFocusMin}min concluído! Pausa de ${globalTimer.pomoBreakMin}min.`, 'success');
+            const msg = `Bloco de ${globalTimer.pomoFocusMin}min em ${sub.name} concluído! Pausa de ${globalTimer.pomoBreakMin}min.`;
+            showToast(msg, 'success');
+            sendBackgroundNotification('Pomodoro Concluído!', msg, 'passei-pomo-done', false);
           } else {
-            showToast('Pausa encerrada! Hora de voltar para o foco.', 'info');
+            const msg = 'Pausa encerrada! Hora de voltar para o foco.';
+            showToast(msg, 'info');
+            sendBackgroundNotification('Fim da Pausa!', msg, 'passei-pomo-done', false);
           }
           updateFocusOverlayUI();
           updateTimerDisplays();
@@ -1626,11 +1820,15 @@
       if (globalTimer.running) {
         commitRunningSegment();
       } else {
+        if (!globalTimer.planId) globalTimer.planId = getPlan().id;
+        if (!globalTimer.subjectId) globalTimer.subjectId = getPlan().subjects[0]?.id || '';
         globalTimer.running = true;
         globalTimer.startTs = Date.now();
         startTimerInterval();
+        const overlayOpen = !document.getElementById('focus-overlay').classList.contains('hidden');
+        if (overlayOpen) acquireWakeLock();
       }
-      persistTimerState();
+      persistTimerState(true);
       updateFocusOverlayUI();
       updateTimerDisplays();
     }
@@ -1640,7 +1838,7 @@
       globalTimer.accFocusSec = 0;
       globalTimer.accPhaseSec = 0;
       globalTimer.phase = 'focus';
-      persistTimerState();
+      persistTimerState(true);
       updateFocusOverlayUI();
       updateTimerDisplays();
     }
@@ -1668,6 +1866,7 @@
       const badge = document.getElementById('focus-phase-badge');
       const skipBtn = document.getElementById('btn-skip-phase');
       const display = document.getElementById('focus-display');
+      if (!sw || !pm) return;
 
       sw.className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold ${globalTimer.mode === 'stopwatch' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}`;
       pm.className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold ${globalTimer.mode === 'pomodoro' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}`;
@@ -1683,17 +1882,17 @@
         if (globalTimer.phase === 'break') {
           badge.textContent = `Fase: Pausa (${globalTimer.pomoBreakMin} min)`;
           badge.className = 'inline-block mb-2 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30';
-          display.className = 'text-7xl sm:text-8xl font-extrabold font-mono tracking-tight text-amber-400';
+          display.className = 'text-6xl sm:text-7xl md:text-8xl font-extrabold font-mono tracking-tight text-amber-400';
           skipBtn.classList.remove('hidden');
         } else {
           badge.textContent = `Fase: Foco (${globalTimer.pomoFocusMin} min)`;
           badge.className = 'inline-block mb-2 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
-          display.className = 'text-7xl sm:text-8xl font-extrabold font-mono tracking-tight text-emerald-400';
+          display.className = 'text-6xl sm:text-7xl md:text-8xl font-extrabold font-mono tracking-tight text-emerald-400';
           skipBtn.classList.add('hidden');
         }
       } else {
         badge.classList.add('hidden');
-        display.className = 'text-7xl sm:text-8xl font-extrabold font-mono tracking-tight text-emerald-400';
+        display.className = 'text-6xl sm:text-7xl md:text-8xl font-extrabold font-mono tracking-tight text-emerald-400';
         skipBtn.classList.add('hidden');
       }
 
@@ -1707,6 +1906,14 @@
       sndBtn.innerHTML = ambientOn
         ? '<i data-lucide="volume-2" class="w-4 h-4 text-emerald-400"></i><span class="text-emerald-400">Som Ativo</span>'
         : '<i data-lucide="volume-x" class="w-4 h-4"></i><span>Som Foco</span>';
+
+      const notifBtn = document.getElementById('focus-notif-btn');
+      if (notifBtn) {
+        const granted = ('Notification' in window) && Notification.permission === 'granted';
+        notifBtn.innerHTML = granted
+          ? '<i data-lucide="bell-ring" class="w-4 h-4 text-emerald-400"></i><span class="hidden sm:inline text-emerald-400">Avisos Ativos</span>'
+          : '<i data-lucide="bell" class="w-4 h-4"></i><span class="hidden sm:inline">Avisos 2º Plano</span>';
+      }
       lucide.createIcons();
     }
 
@@ -1714,8 +1921,7 @@
       const totalFocus = getTotalFocusSec();
       const showSec = globalTimer.mode === 'stopwatch' ? totalFocus : getPomodoroRemainingSec();
       const clockStr = fmtClock(showSec);
-      const plan = getPlan();
-      const sub = getSub(plan, globalTimer.subjectId);
+      const sub = getTimerSubjectInfo();
 
       const fDisp = document.getElementById('focus-display');
       const fElap = document.getElementById('focus-elapsed');
@@ -1725,6 +1931,14 @@
       const hLbl = document.getElementById('header-timer-label');
       if (hLbl) hLbl.textContent = (globalTimer.running || totalFocus > 0) ? clockStr : 'Iniciar Estudo';
 
+      if (globalTimer.running) {
+        document.title = `⏱ ${clockStr} • ${sub.name} | PASSEI.Pessoal`;
+      } else if (totalFocus > 0) {
+        document.title = `⏸ ${clockStr} • ${sub.name} | PASSEI.Pessoal`;
+      } else {
+        document.title = DEFAULT_PAGE_TITLE;
+      }
+
       const pill = document.getElementById('floating-timer');
       const overlayOpen = !document.getElementById('focus-overlay').classList.contains('hidden');
       if ((globalTimer.running || totalFocus > 0) && !overlayOpen) {
@@ -1732,12 +1946,65 @@
         document.getElementById('float-subject').textContent = (globalTimer.mode === 'pomodoro' && globalTimer.phase === 'break') ? 'Pausa Pomodoro' : sub.name;
         document.getElementById('float-time').textContent = clockStr;
         document.getElementById('float-dot').className = `w-2.5 h-2.5 rounded-full ${globalTimer.running ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`;
-        document.getElementById('float-play-btn').innerHTML = `<i data-lucide="${globalTimer.running ? 'pause' : 'play'}" class="w-4 h-4"></i>`;
-        lucide.createIcons();
+        if (lastFloatRunningState !== globalTimer.running) {
+          lastFloatRunningState = globalTimer.running;
+          document.getElementById('float-play-btn').innerHTML = `<i data-lucide="${globalTimer.running ? 'pause' : 'play'}" class="w-4 h-4"></i>`;
+          lucide.createIcons();
+        }
       } else {
         pill.classList.add('hidden');
+        lastFloatRunningState = null;
       }
     }
+
+    function handleTimerAppVisibilityChange() {
+      if (document.hidden) {
+        if (globalTimer.running || getTotalFocusSec() > 0) {
+          persistTimerState(false);
+        }
+        if (globalTimer.running) {
+          const sub = getTimerSubjectInfo();
+          const nowStr = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          const phaseTxt = (globalTimer.mode === 'pomodoro' && globalTimer.phase === 'break') ? 'Pausa Pomodoro' : sub.name;
+          sendBackgroundNotification(
+            '⏱ Cronômetro rodando em 2º plano',
+            `${phaseTxt} • contando desde ${nowStr}. Toque para voltar ao PASSEI.Pessoal.`,
+            'passei-timer-running',
+            true
+          );
+        }
+        releaseWakeLock();
+      } else {
+        clearBackgroundStatusNotification();
+        if (globalTimer.running) {
+          startTimerInterval();
+          tickTimer();
+          const overlayOpen = !document.getElementById('focus-overlay').classList.contains('hidden');
+          if (overlayOpen) acquireWakeLock();
+        } else {
+          updateTimerDisplays();
+        }
+      }
+    }
+
+    document.addEventListener('visibilitychange', handleTimerAppVisibilityChange);
+    window.addEventListener('focus', () => {
+      if (globalTimer.running) {
+        startTimerInterval();
+        tickTimer();
+      } else {
+        updateTimerDisplays();
+      }
+    });
+    window.addEventListener('pageshow', () => {
+      loadPersistedTimerState();
+      tickTimer();
+    });
+    window.addEventListener('pagehide', () => {
+      if (globalTimer.running || getTotalFocusSec() > 0) {
+        persistTimerState(false);
+      }
+    });
 
     /* =====================================================================
      * 6. CÁLCULOS ANALÍTICOS DO PLANO ATIVO
@@ -1892,7 +2159,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Curso Presencial • Seg–Sex</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Curso Presencial CFO PMBA • Seg–Sex</span>
                 <span class="text-xs text-slate-300 font-semibold">${statusText}</span>
               </div>
               <h3 class="font-extrabold text-base sm:text-lg mt-1">Registrar Aulas Presenciais do Dia (2 × 1h30min)</h3>
@@ -1919,7 +2186,7 @@
                 <select id="pres-sub-1" required class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-emerald-500">
                   ${subOptions}
                 </select>
-                <input id="pres-topic-1" type="text" required placeholder="Assunto da 1ª aula (ex: Crase, Art. 5º...)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
+                <input id="pres-topic-1" type="text" required placeholder="Assunto da 1ª aula (ex: Crase, Estatuto PMBA, Conjuração Baiana...)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
                 <input id="pres-notes-1" type="text" placeholder="Observação rápida / bizu (opcional)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
               </div>
 
@@ -1933,7 +2200,7 @@
                   <option value="">— Não registrar 2ª aula agora —</option>
                   ${subOptions}
                 </select>
-                <input id="pres-topic-2" type="text" placeholder="Assunto da 2ª aula (ex: Negação de Quantificadores...)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
+                <input id="pres-topic-2" type="text" placeholder="Assunto da 2ª aula (ex: Funções, Art. 144 CF, Direito Penal Militar...)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
                 <input id="pres-notes-2" type="text" placeholder="Observação rápida / bizu (opcional)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
               </div>
             </div>
@@ -4207,18 +4474,32 @@
           const cloudData = snap.data();
           if (cloudData && cloudData.payload) {
             const cloudTs = cloudData.updatedAt || 0;
+            // Se migramos o plano local (ex: matérias CFO PMBA no Curso Presencial), envia para a nuvem
+            if (needsInitialCloudSync && (state.updatedAt || 0) > cloudTs) {
+              needsInitialCloudSync = false;
+              pushToCloud(state);
+              return;
+            }
             // Evita sobrescrever se o snapshot for eco da nossa própria gravação
             if (cloudTs > lastCloudWriteTs) {
               try {
                 const parsed = JSON.parse(cloudData.payload);
                 if (parsed && Array.isArray(parsed.plans) && parsed.plans.length) {
-                  ensurePresencialPlan(parsed);
+                  const migrated = ensurePresencialPlan(parsed);
                   state = parsed;
                   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                  if (parsed.activeTimer && (parsed.activeTimer.updatedAt || 0) > (globalTimer.updatedAt || 0)) {
+                    applyTimerSnapshot(parsed.activeTimer);
+                    try { localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(parsed.activeTimer)); } catch (e) {}
+                  }
                   applyTheme();
                   renderPlanSelector();
                   syncFocusTimerSelects();
+                  updateTimerDisplays();
                   renderView();
+                  if (migrated) {
+                    pushToCloud(state);
+                  }
                 }
               } catch (e) {
                 console.error('Erro ao ler payload da nuvem:', e);
