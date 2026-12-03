@@ -4,7 +4,7 @@
   "description": "Plataforma pessoal de organização e controle de estudos para concursos.",
   "start_url": "/",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "icons": [
