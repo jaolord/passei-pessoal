@@ -43,137 +43,137 @@
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
     @keyframes entryFadeUp {
-  0% { opacity: 0; transform: translateY(14px) scale(0.97); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-.animate-entry {
-  animation: entryFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-#entry-gate.gate-hidden {
-  opacity: 0;
-  transform: scale(1.03);
-  pointer-events: none;
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-entry {
+      animation: entryFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #entry-gate.gate-hidden {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
   </style>
 </head>
 <body class="bg-[#f8fafc] text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-500/25">
+
   <!-- ===================================================================== -->
-<!-- TELA DE ENTRADA / LOGIN GOOGLE                                        -->
-<!-- ===================================================================== -->
-<div id="entry-gate" class="fixed inset-0 z-[100] bg-[#070b14] text-white flex flex-col items-center justify-center p-6 overflow-hidden">
-  <!-- Efeitos de luz no fundo -->
-  <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
-  <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-teal-600/10 blur-3xl pointer-events-none"></div>
+  <!-- TELA DE ENTRADA / LOGIN GOOGLE                                        -->
+  <!-- ===================================================================== -->
+  <div id="entry-gate" class="fixed inset-0 z-[100] bg-[#070b14] text-white flex flex-col items-center justify-center p-6 overflow-hidden">
+    <!-- Efeitos de luz no fundo -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-teal-600/10 blur-3xl pointer-events-none"></div>
 
-  <div class="relative w-full max-w-md flex flex-col items-center text-center animate-entry">
-    <!-- Ícone -->
-    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-2xl shadow-emerald-500/25 mb-5">
-      <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
-      </svg>
-    </div>
+    <div class="relative w-full max-w-md flex flex-col items-center text-center animate-entry">
+      <!-- Ícone -->
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-2xl shadow-emerald-500/25 mb-5">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
 
-    <!-- Marca -->
-    <h1 class="text-3xl font-extrabold tracking-tight text-white">
-      PASSEI<span class="text-emerald-400">.Pessoal</span>
-    </h1>
-    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mt-1">
-      Disciplina • Guerra • Aprovação
-    </span>
+      <!-- Marca -->
+      <h1 class="text-3xl font-extrabold tracking-tight text-white">
+        PASSEI<span class="text-emerald-400">.Pessoal</span>
+      </h1>
+      <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mt-1">
+        Disciplina • Guerra • Aprovação
+      </span>
 
-    <!-- Card da Frase Motivacional -->
-    <div class="w-full mt-7 p-5 rounded-2xl bg-slate-900/80 border border-slate-800/90 backdrop-blur-md shadow-xl">
-      <p id="entry-quote-text" class="text-sm sm:text-base font-semibold text-slate-100 leading-relaxed italic">
-        "Queimem os barcos!"
-      </p>
-      <p id="entry-quote-author" class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mt-2.5">
-        — Hernán Cortés
-      </p>
-    </div>
+      <!-- Card da Frase Motivacional -->
+      <div class="w-full mt-7 p-5 rounded-2xl bg-slate-900/80 border border-slate-800/90 backdrop-blur-md shadow-xl">
+        <p id="entry-quote-text" class="text-sm sm:text-base font-semibold text-slate-100 leading-relaxed italic">
+          "Queimem os barcos!"
+        </p>
+        <p id="entry-quote-author" class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mt-2.5">
+          — Hernán Cortés
+        </p>
+      </div>
 
-    <!-- Estado: Verificando sessão -->
-    <div id="entry-loading" class="mt-7 flex flex-col items-center gap-2.5">
-      <div class="w-6 h-6 border-2 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin"></div>
-      <span class="text-xs text-slate-400 font-medium">Preparando seu QG de estudos...</span>
-    </div>
+      <!-- Estado: Verificando sessão -->
+      <div id="entry-loading" class="mt-7 flex flex-col items-center gap-2.5">
+        <div class="w-6 h-6 border-2 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin"></div>
+        <span class="text-xs text-slate-400 font-medium">Preparando seu QG de estudos...</span>
+      </div>
 
-    <!-- Estado: Botões de Entrada (aparecem se não estiver logado) -->
-    <div id="entry-actions" class="hidden w-full mt-7 space-y-3">
-      <button onclick="window.firebaseBridge?.signInWithGoogle()" class="w-full py-3.5 px-5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-bold text-sm shadow-lg flex items-center justify-center gap-3 transition-all active:scale-[0.98]">
-        <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
-        <span>Entrar com Google</span>
-      </button>
+      <!-- Estado: Botões de Entrada (aparecem se não estiver logado) -->
+      <div id="entry-actions" class="hidden w-full mt-7 space-y-3">
+        <button onclick="window.firebaseBridge?.signInWithGoogle()" class="w-full py-3.5 px-5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-bold text-sm shadow-lg flex items-center justify-center gap-3 transition-all active:scale-[0.98]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+          <span>Entrar com Google</span>
+        </button>
 
-      <button onclick="window.entryGate?.dismiss()" class="w-full py-2 text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors">
-        Continuar sem conta (Modo Offline)
-      </button>
+        <button onclick="window.entryGate?.dismiss()" class="w-full py-2 text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors">
+          Continuar sem conta (Modo Offline)
+        </button>
+      </div>
     </div>
   </div>
-</div>
 
-<script>
-  (function () {
-    const QUOTES = [
-      { text: 'Queimem os barcos!', author: 'Hernán Cortés' },
-      { text: 'Existem pessoas dependentes de você.', author: 'Missão & Dever' },
-      { text: 'Os ideais são pacíficos. A história é violenta.', author: 'Corações de Ferro (Fury)' },
-      { text: 'Não importa o quão forte você bate, mas o quanto você aguenta apanhar e continuar seguindo em frente.', author: 'Rocky Balboa' },
-      { text: 'Ninguém vai bater tão forte quanto a vida. É assim que se vence.', author: 'Rocky Balboa' },
-      { text: 'Se você sabe o seu valor, vá lá e conquiste o que merece.', author: 'Rocky Balboa' },
-      { text: 'Um passo de cada vez. Um soco de cada vez. Um round de cada vez.', author: 'Creed' },
-      { text: 'O único oponente de verdade é o cara que você vê no espelho.', author: 'Creed' },
-      { text: 'Cada vez que você entra no ringue, você está provando que não é um erro.', author: 'Creed' },
-      { text: 'Não pare quando estiver cansado. Pare quando tiver terminado.', author: 'David Goggins' },
-      // Filmes (Rocky, Creed, Gladiador, Batman, 300, etc.)
-      { text: 'Não há amanhã!', author: 'Apollo Creed (Rocky III)' },
-      { text: 'O que fazemos na vida ecoa na eternidade.', author: 'Gladiador' },
-      { text: 'Por que caímos? Para aprendermos a nos levantar.', author: 'Batman Begins' },
-      { text: 'A sorte favorece os audazes.', author: 'John Wick / Virgílio' },
-      { text: 'Sem recuar, sem render-se. Essa é a lei espartana.', author: '300' },
-      { text: 'Se você quer alguma coisa, vá lá e lute por ela. Ponto final.', author: 'À Procura da Felicidade' },
+  <script>
+    (function () {
+      const QUOTES = [
+        { text: 'Queimem os barcos!', author: 'Hernán Cortés' },
+        { text: 'Existem pessoas dependentes de você.', author: 'Missão & Dever' },
+        { text: 'Os ideais são pacíficos. A história é violenta.', author: 'Corações de Ferro (Fury)' },
+        { text: 'Não importa o quão forte você bate, mas o quanto você aguenta apanhar e continuar seguindo em frente.', author: 'Rocky Balboa' },
+        { text: 'Ninguém vai bater tão forte quanto a vida. É assim que se vence.', author: 'Rocky Balboa' },
+        { text: 'Se você sabe o seu valor, vá lá e conquiste o que merece.', author: 'Rocky Balboa' },
+        { text: 'Um passo de cada vez. Um soco de cada vez. Um round de cada vez.', author: 'Creed' },
+        { text: 'O único oponente de verdade é o cara que você vê no espelho.', author: 'Creed' },
+        { text: 'Cada vez que você entra no ringue, você está provando que não é um erro.', author: 'Creed' },
+        { text: 'Não pare quando estiver cansado. Pare quando tiver terminado.', author: 'David Goggins' },
+        // Filmes (Rocky, Creed, Gladiador, Batman, 300, etc.)
+        { text: 'Não há amanhã!', author: 'Apollo Creed (Rocky III)' },
+        { text: 'O que fazemos na vida ecoa na eternidade.', author: 'Gladiador' },
+        { text: 'Por que caímos? Para aprendermos a nos levantar.', author: 'Batman Begins' },
+        { text: 'A sorte favorece os audazes.', author: 'John Wick / Virgílio' },
+        { text: 'Sem recuar, sem render-se. Essa é a lei espartana.', author: '300' },
+        { text: 'Se você quer alguma coisa, vá lá e lute por ela. Ponto final.', author: 'À Procura da Felicidade' },
+        // Mentalidade de Combate & Boxe
+        { text: 'Quanto mais você sua no treinamento, menos você sangra na batalha.', author: 'Doutrina Militar' },
+        { text: 'Disciplina é fazer o que você odeia, mas fazer como se amasse.', author: 'Mike Tyson' },
+        { text: 'Todo mundo tem um plano até levar o primeiro soco na cara.', author: 'Mike Tyson' },
+        { text: 'Não reze por uma vida fácil; reze por forças para suportar uma vida difícil.', author: 'Bruce Lee' },
+        { text: 'Quem quer carregar os barcos?', author: 'David Goggins' },
+        // História & Estoicismo
+        { text: 'Se você está atravessando o inferno, continue andando.', author: 'Winston Churchill' },
+        { text: 'A vitória pertence ao mais perseverante.', author: 'Napoleão Bonaparte' },
+        { text: 'Nenhum homem é livre se não for mestre de si mesmo.', author: 'Epicteto' },
+        { text: 'Você tem poder sobre a sua mente — não sobre eventos externos. Perceba isso e encontrará força.', author: 'Marco Aurélio' },
+        { text: 'A glória pertence ao homem que está na arena, com o rosto manchado de poeira, suor e sangue.', author: 'Theodore Roosevelt' },
+        { text: 'Os covardes morrem várias vezes antes de sua morte; o valente experimenta a morte apenas uma vez.', author: 'Júlio César / Shakespeare' }
+      ];
 
-      // Mentalidade de Combate & Boxe
-      { text: 'Quanto mais você sua no treinamento, menos você sangra na batalha.', author: 'Doutrina Militar' },
-      { text: 'Disciplina é fazer o que você odeia, mas fazer como se amasse.', author: 'Mike Tyson' },
-      { text: 'Todo mundo tem um plano até levar o primeiro soco na cara.', author: 'Mike Tyson' },
-      { text: 'Não reze por uma vida fácil; reze por forças para suportar uma vida difícil.', author: 'Bruce Lee' },
-      { text: 'Quem quer carregar os barcos?', author: 'David Goggins' },
+      const pick = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+      document.getElementById('entry-quote-text').textContent = `"${pick.text}"`;
+      document.getElementById('entry-quote-author').textContent = `— ${pick.author}`;
 
-      // História & Estoicismo
-      { text: 'Se você está atravessando o inferno, continue andando.', author: 'Winston Churchill' },
-      { text: 'A vitória pertence ao mais perseverante.', author: 'Napoleão Bonaparte' },
-      { text: 'Nenhum homem é livre se não for mestre de si mesmo.', author: 'Epicteto' },
-      { text: 'Você tem poder sobre a sua mente — não sobre eventos externos. Perceba isso e encontrará força.', author: 'Marco Aurélio' },
-      { text: 'A glória pertence ao homem que está na arena, com o rosto manchado de poeira, suor e sangue.', author: 'Theodore Roosevelt' },
-      { text: 'Os covardes morrem várias vezes antes de sua morte; o valente experimenta a morte apenas uma vez.', author: 'Júlio César / Shakespeare' },
-    ];
-
-    const pick = QUOTES[Math.floor(Math.random() * QUOTES.length)];
-    document.getElementById('entry-quote-text').textContent = `"${pick.text}"`;
-    document.getElementById('entry-quote-author').textContent = `— ${pick.author}`;
-
-    window.entryGate = {
-      showLogin() {
-        const gate = document.getElementById('entry-gate');
-        if (!gate) return;
-        gate.classList.remove('hidden', 'gate-hidden');
-        document.getElementById('entry-loading')?.classList.add('hidden');
-        document.getElementById('entry-actions')?.classList.remove('hidden');
-      },
-      dismiss(delay = 0) {
-        setTimeout(() => {
+      window.entryGate = {
+        showLogin() {
           const gate = document.getElementById('entry-gate');
           if (!gate) return;
-          gate.classList.add('gate-hidden');
-          setTimeout(() => gate.classList.add('hidden'), 460);
-        }, delay);
-      }
-    };
-  })();
-</script>
+          gate.classList.remove('hidden', 'gate-hidden');
+          document.getElementById('entry-loading')?.classList.add('hidden');
+          document.getElementById('entry-actions')?.classList.remove('hidden');
+        },
+        dismiss(delay = 0) {
+          setTimeout(() => {
+            const gate = document.getElementById('entry-gate');
+            if (!gate) return;
+            gate.classList.add('gate-hidden');
+            setTimeout(() => gate.classList.add('hidden'), 460);
+          }, delay);
+        }
+      };
+    })();
+  </script>
 
   <!-- ===================================================================== -->
   <!-- OVERLAY MOBILE                                                        -->
@@ -244,6 +244,15 @@
       <button onclick="navigate('simulados')" data-nav="simulados" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
         <i data-lucide="file-check-2" class="w-4 h-4"></i>
         <span>Simulados</span>
+      </button>
+      <button onclick="navigate('videos')" data-nav="videos" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="play-circle" class="w-4 h-4"></i>
+        <span>Videoaulas & Notas</span>
+      </button>
+      <button onclick="navigate('flashcards')" data-nav="flashcards" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="layers" class="w-4 h-4"></i>
+        <span>Flashcards (Anki)</span>
+        <span id="nav-fc-badge" class="hidden ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500 text-white">0</span>
       </button>
       <button onclick="navigate('history')" data-nav="history" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
         <i data-lucide="history" class="w-4 h-4"></i>
@@ -1450,6 +1459,8 @@
       reviews: ['Revisões Programadas', 'Repetição espaçada (1d / 7d / 15d / 30d)'],
       simulados: ['Simulados', 'Acompanhe sua evolução e nota de corte'],
       history: ['Histórico de Estudos', 'Todos os registros detalhados do plano ativo'],
+      videos: ['Videoaulas & Anotações', 'Assista aulas do YouTube incorporadas com caderno de notas salvo na nuvem'],
+      flashcards: ['Flashcards (Estilo Anki)', 'Memorização ativa com repetição espaçada (algoritmo SM-2)'],
       stats: ['Estatísticas', 'Análise profunda por disciplina, categoria e dia'],
       settings: ['Configurações & Planos', 'Gerencie metas, planos, backup JSON e dados']
     };
@@ -1489,12 +1500,28 @@
         badge.classList.add('hidden');
       }
 
+      if (!plan.videos) plan.videos = [];
+      if (!plan.flashcards) plan.flashcards = [];
+      const todayStr = getLocalDateStr(0);
+      const dueFcCount = plan.flashcards.filter(fc => !fc.dueDate || fc.dueDate <= todayStr).length;
+      const fcBadge = document.getElementById('nav-fc-badge');
+      if (fcBadge) {
+        if (dueFcCount > 0) {
+          fcBadge.textContent = dueFcCount;
+          fcBadge.classList.remove('hidden');
+        } else {
+          fcBadge.classList.add('hidden');
+        }
+      }
+
       const el = document.getElementById('app-content');
       if (currentView === 'home') renderHome(el, plan, m);
       else if (currentView === 'planning') renderPlanning(el, plan);
       else if (currentView === 'subjects') renderSubjects(el, plan);
       else if (currentView === 'reviews') renderReviews(el, plan);
       else if (currentView === 'simulados') renderSimulados(el, plan);
+      else if (currentView === 'videos') renderVideos(el, plan);
+      else if (currentView === 'flashcards') renderFlashcards(el, plan);
       else if (currentView === 'history') renderHistory(el, plan);
       else if (currentView === 'stats') renderStats(el, plan);
       else if (currentView === 'settings') renderSettings(el, plan);
@@ -2235,6 +2262,674 @@
       const plan = getPlan();
       plan.simulados = plan.simulados.filter(s => s.id !== id);
       saveState(); renderView();
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* =====================================================================
+     * VIEW 5B: VIDEOAULAS DO YOUTUBE & ANOTAÇÕES
+     * ===================================================================== */
+    let activeVideoId = null;
+    let videoFilterSub = 'all';
+    let videoFilterStatus = 'all'; // 'all' | 'pending' | 'watched'
+    let videoSearch = '';
+    let videoNoteSaveTimer = null;
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const trimmed = url.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/live\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /[?&]v=([a-zA-Z0-9_-]{11})/
+      ];
+      for (const p of patterns) {
+        const match = trimmed.match(p);
+        if (match && match[1]) return match[1];
+      }
+      return null;
+    }
+
+    function renderVideos(el, plan) {
+      if (!plan.videos) plan.videos = [];
+      const activeVideo = plan.videos.find(v => v.id === activeVideoId) || null;
+      const filtered = plan.videos.filter(v => {
+        if (videoFilterSub !== 'all' && v.subjectId !== videoFilterSub) return false;
+        if (videoFilterStatus === 'watched' && !v.watched) return false;
+        if (videoFilterStatus === 'pending' && v.watched) return false;
+        if (videoSearch) {
+          const q = videoSearch.toLowerCase();
+          const inTitle = (v.title || '').toLowerCase().includes(q);
+          const inNotes = (v.notes || '').toLowerCase().includes(q);
+          const inTop = getTop(plan, v.subjectId, v.topicId).name.toLowerCase().includes(q);
+          if (!inTitle && !inNotes && !inTop) return false;
+        }
+        return true;
+      }).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+      const firstSub = plan.subjects[0];
+
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          ${activeVideo ? renderActiveVideoWorkspace(plan, activeVideo) : ''}
+
+          <!-- Formulário: Adicionar Videoaula do YouTube -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-sm flex items-center gap-2">
+                <i data-lucide="youtube" class="w-4 h-4 text-rose-500"></i>
+                <span>Incorporar Nova Videoaula do YouTube</span>
+              </h3>
+            </div>
+            <form onsubmit="handleAddVideo(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <input id="vid-url" type="url" required placeholder="Cole o link do YouTube (watch, youtu.be, live...)" class="sm:col-span-5 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="vid-title" type="text" required placeholder="Título da Aula (ex: Art. 5º - Remédios Constitucionais)" class="sm:col-span-7 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-emerald-500" />
+              <select id="vid-sub" onchange="populateTopics('vid-sub','vid-topic')" class="sm:col-span-4 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none">
+                ${plan.subjects.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('')}
+              </select>
+              <select id="vid-topic" class="sm:col-span-5 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none">
+                ${firstSub && firstSub.topics.length ? firstSub.topics.map(t => `<option value="${t.id}">${escapeHTML(t.name)}</option>`).join('') : '<option value="">Geral / Sem tópico</option>'}
+              </select>
+              <button type="submit" class="sm:col-span-3 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Adicionar Aula</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Filtros -->
+          <div class="flex flex-wrap items-center gap-3">
+            <select onchange="videoFilterSub=this.value; renderView();" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none">
+              <option value="all">Todas as Disciplinas</option>
+              ${plan.subjects.map(s => `<option value="${s.id}" ${videoFilterSub === s.id ? 'selected' : ''}>${escapeHTML(s.name)}</option>`).join('')}
+            </select>
+            <select onchange="videoFilterStatus=this.value; renderView();" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none">
+              <option value="all" ${videoFilterStatus === 'all' ? 'selected' : ''}>Todas (${plan.videos.length})</option>
+              <option value="pending" ${videoFilterStatus === 'pending' ? 'selected' : ''}>Em andamento</option>
+              <option value="watched" ${videoFilterStatus === 'watched' ? 'selected' : ''}>Assistidas</option>
+            </select>
+            <input type="text" value="${escapeHTML(videoSearch)}" oninput="videoSearch=this.value; renderView();" placeholder="Buscar por título ou palavra nas anotações..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none" />
+          </div>
+
+          <!-- Grade de Videoaulas Salvas -->
+          ${filtered.length === 0 ? `
+            <div class="p-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 mx-auto flex items-center justify-center text-slate-400">
+                <i data-lucide="play-circle" class="w-6 h-6"></i>
+              </div>
+              <p class="text-sm font-semibold">Nenhuma videoaula encontrada</p>
+              <p class="text-xs text-slate-500">Cole um link do YouTube acima para assistir aqui dentro e guardar suas anotações.</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${filtered.map(v => {
+                const sub = getSub(plan, v.subjectId);
+                const top = getTop(plan, v.subjectId, v.topicId);
+                const isSelected = v.id === activeVideoId;
+                const hasNotes = (v.notes || '').trim().length > 0;
+                return `
+                  <div class="rounded-2xl bg-white dark:bg-slate-900 border overflow-hidden shadow-sm flex flex-col transition-all ${isSelected ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'}">
+                    <div onclick="openVideoWorkspace('${v.id}')" class="relative aspect-video bg-slate-900 cursor-pointer group overflow-hidden">
+                      <img src="https://img.youtube.com/vi/${v.ytId}/mqdefault.jpg" alt="${escapeHTML(v.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90" />
+                      <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 flex items-center justify-center transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-emerald-500/95 text-white flex items-center justify-center shadow-lg">
+                          <i data-lucide="play" class="w-5 h-5 ml-0.5"></i>
+                        </div>
+                      </div>
+                      <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold text-white shadow" style="background:${sub.color}">${escapeHTML(sub.name)}</span>
+                      ${v.watched ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500 text-white shadow">✓ Assistida</span>` : ''}
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div>
+                        <h4 onclick="openVideoWorkspace('${v.id}')" class="font-bold text-sm line-clamp-2 cursor-pointer hover:text-emerald-500 transition-colors">${escapeHTML(v.title)}</h4>
+                        <p class="text-[11px] text-slate-500 truncate mt-1">${escapeHTML(top.name)}</p>
+                        ${hasNotes ? `<p class="text-xs text-slate-400 mt-2 line-clamp-2 italic bg-slate-50 dark:bg-slate-800/60 p-2 rounded-lg border border-slate-100 dark:border-slate-800">"${escapeHTML(v.notes)}"</p>` : ''}
+                      </div>
+                      <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800">
+                        <button onclick="openVideoWorkspace('${v.id}')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                          <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
+                          <span>${hasNotes ? 'Abrir Aula & Notas' : 'Assistir & Anotar'}</span>
+                        </button>
+                        <div class="flex items-center gap-1">
+                          <button onclick="toggleVideoWatched('${v.id}')" title="${v.watched ? 'Marcar como em andamento' : 'Marcar como assistida'}" class="p-1.5 rounded-lg ${v.watched ? 'text-emerald-500 bg-emerald-500/10' : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                          </button>
+                          <button onclick="deleteVideo('${v.id}')" title="Excluir aula" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderActiveVideoWorkspace(plan, v) {
+      const sub = getSub(plan, v.subjectId);
+      const top = getTop(plan, v.subjectId, v.topicId);
+      return `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500/40 shadow-lg overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0 flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:${sub.color}"></span>
+              <div class="min-w-0">
+                <h3 class="font-bold text-sm truncate">${escapeHTML(v.title)}</h3>
+                <p class="text-[11px] text-slate-400 truncate">${escapeHTML(sub.name)} • ${escapeHTML(top.name)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleVideoWatched('${v.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 ${v.watched ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'}">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                <span>${v.watched ? 'Assistida' : 'Marcar Assistida'}</span>
+              </button>
+              <a href="https://www.youtube.com/watch?v=${v.ytId}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 flex items-center gap-1">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">YouTube</span>
+              </a>
+              <button onclick="activeVideoId=null; renderView();" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300" title="Fechar Player">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Player YouTube -->
+            <div class="lg:col-span-7 bg-black flex items-center">
+              <div class="w-full aspect-video">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/${v.ytId}?rel=0" title="${escapeHTML(v.title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <!-- Caderno de Anotações -->
+            <div class="lg:col-span-5 p-4 flex flex-col bg-slate-50 dark:bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase text-slate-500 flex items-center gap-1.5">
+                  <i data-lucide="notebook-pen" class="w-3.5 h-3.5 text-emerald-500"></i>
+                  Caderno de Anotações
+                </span>
+                <span id="vid-note-status" class="text-[11px] font-semibold text-emerald-500">Salvo automaticamente</span>
+              </div>
+              <textarea id="vid-notes-area" oninput="handleVideoNoteInput('${v.id}', this.value)" rows="11" placeholder="Anote artigos de lei, bizus, pontos cobrados pela banca, minutagens importantes (ex: 14:30 - exceção)..." class="flex-1 w-full p-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm leading-relaxed outline-none focus:ring-2 focus:ring-emerald-500 resize-none">${escapeHTML(v.notes || '')}</textarea>
+              <div class="flex items-center justify-between mt-3 gap-2">
+                <button onclick="openStudyModal({subjectId:'${v.subjectId}', topicId:'${v.topicId}'})" class="px-3 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white text-xs font-bold transition-colors">
+                  + Registrar Tempo no Histórico
+                </button>
+                <button onclick="saveVideoNoteNow('${v.id}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">
+                  Salvar Notas
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddVideo(e) {
+      e.preventDefault();
+      const url = document.getElementById('vid-url').value.trim();
+      const ytId = extractYouTubeId(url);
+      if (!ytId) {
+        showToast('Link do YouTube inválido. Verifique a URL.', 'error');
+        return;
+      }
+      const plan = getPlan();
+      if (!plan.videos) plan.videos = [];
+      const newVid = {
+        id: uid(),
+        ytId,
+        url,
+        title: document.getElementById('vid-title').value.trim(),
+        subjectId: document.getElementById('vid-sub').value,
+        topicId: document.getElementById('vid-topic').value || '',
+        notes: '',
+        watched: false,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      plan.videos.unshift(newVid);
+      activeVideoId = newVid.id;
+      saveState();
+      showToast('Videoaula incorporada! Já pode assistir e anotar.', 'success');
+      renderView();
+    }
+
+    function openVideoWorkspace(id) {
+      activeVideoId = id;
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleVideoNoteInput(id, text) {
+      const st = document.getElementById('vid-note-status');
+      if (st) st.textContent = 'Digitando...';
+      clearTimeout(videoNoteSaveTimer);
+      videoNoteSaveTimer = setTimeout(() => {
+        const plan = getPlan();
+        const v = (plan.videos || []).find(x => x.id === id);
+        if (v) {
+          v.notes = text;
+          v.updatedAt = Date.now();
+          saveState();
+          if (st) st.textContent = 'Salvo na nuvem ✓';
+        }
+      }, 600);
+    }
+
+    function saveVideoNoteNow(id) {
+      const area = document.getElementById('vid-notes-area');
+      const plan = getPlan();
+      const v = (plan.videos || []).find(x => x.id === id);
+      if (v && area) {
+        v.notes = area.value;
+        v.updatedAt = Date.now();
+        saveState();
+        const st = document.getElementById('vid-note-status');
+        if (st) st.textContent = 'Salvo na nuvem ✓';
+        showToast('Anotações salvas!', 'success');
+      }
+    }
+
+    function toggleVideoWatched(id) {
+      const plan = getPlan();
+      const v = (plan.videos || []).find(x => x.id === id);
+      if (!v) return;
+      v.watched = !v.watched;
+      v.updatedAt = Date.now();
+      saveState();
+      renderView();
+    }
+
+    function deleteVideo(id) {
+      openConfirm('Excluir videoaula?', 'A aula e todas as anotações dela serão removidas.', () => {
+        const plan = getPlan();
+        plan.videos = (plan.videos || []).filter(x => x.id !== id);
+        if (activeVideoId === id) activeVideoId = null;
+        saveState();
+        showToast('Videoaula removida.', 'info');
+        renderView();
+      });
+    }
+
+    /* =====================================================================
+     * VIEW 5C: FLASHCARDS ESTILO ANKI (REPETIÇÃO ESPAÇADA SM-2)
+     * ===================================================================== */
+    let fcFilterSub = 'all';
+    let fcSearch = '';
+    let fcStudyQueue = [];
+    let fcStudyMode = false;
+    let fcShowBack = false;
+    let fcEditingId = null;
+
+    function previewSM2Interval(card, quality) {
+      // quality: 1 = Errei, 2 = Difícil, 3 = Bom, 4 = Fácil
+      const reps = card.reps || 0;
+      const interval = card.interval || 0;
+      const ease = card.ease || 2.5;
+      if (quality === 1) return { days: 0, label: 'Hoje (repete)' };
+      if (quality === 2) {
+        const d = reps === 0 ? 1 : Math.max(1, Math.round(interval * 1.2));
+        return { days: d, label: d === 1 ? '1 dia' : `${d} dias` };
+      }
+      if (quality === 3) {
+        const d = reps === 0 ? 1 : (reps === 1 ? 6 : Math.max(1, Math.round(interval * ease)));
+        return { days: d, label: d === 1 ? '1 dia' : `${d} dias` };
+      }
+      const d = reps === 0 ? 4 : Math.max(4, Math.round(interval * ease * 1.3));
+      return { days: d, label: `${d} dias` };
+    }
+
+    function renderFlashcards(el, plan) {
+      if (!plan.flashcards) plan.flashcards = [];
+      const today = getLocalDateStr(0);
+      const allCards = plan.flashcards;
+      const dueCards = allCards.filter(c => !c.dueDate || c.dueDate <= today);
+      const masteredCards = allCards.filter(c => (c.interval || 0) >= 15);
+
+      if (fcStudyMode) {
+        renderFlashcardStudyMode(el, plan);
+        return;
+      }
+
+      const editingCard = fcEditingId ? allCards.find(c => c.id === fcEditingId) : null;
+      const selectedSubId = editingCard ? editingCard.subjectId : (plan.subjects[0]?.id || '');
+      const selectedSub = getSub(plan, selectedSubId);
+
+      const filtered = allCards.filter(c => {
+        if (fcFilterSub !== 'all' && c.subjectId !== fcFilterSub) return false;
+        if (fcSearch) {
+          const q = fcSearch.toLowerCase();
+          if (!(c.front || '').toLowerCase().includes(q) && !(c.back || '').toLowerCase().includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <!-- KPIs Anki -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-semibold uppercase text-slate-400">Para Revisar Hoje</span>
+                <div class="text-2xl font-extrabold text-indigo-500 mt-0.5">${dueCards.length}</div>
+              </div>
+              <button onclick="startFlashcardStudy('all')" ${dueCards.length === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span>Estudar Agora</span>
+              </button>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <span class="text-[11px] font-semibold uppercase text-slate-400">Total de Cartões</span>
+              <div class="text-2xl font-extrabold mt-0.5">${allCards.length}</div>
+              <p class="text-[11px] text-slate-500 mt-0.5">Neste plano de estudos</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <span class="text-[11px] font-semibold uppercase text-slate-400">Dominados (15d+)</span>
+              <div class="text-2xl font-extrabold text-emerald-500 mt-0.5">${masteredCards.length}</div>
+              <p class="text-[11px] text-slate-500 mt-0.5">Memória de longo prazo</p>
+            </div>
+          </div>
+
+          <!-- Baralhos por Disciplina -->
+          <div>
+            <h3 class="text-xs font-bold uppercase text-slate-500 mb-3">Baralhos por Disciplina</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${plan.subjects.map(s => {
+                const subCards = allCards.filter(c => c.subjectId === s.id);
+                const subDue = subCards.filter(c => !c.dueDate || c.dueDate <= today).length;
+                return `
+                  <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${subDue > 0 ? 'bg-indigo-500/15 text-indigo-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}">${subDue} hoje</span>
+                      </div>
+                      <h4 class="font-bold text-xs sm:text-sm truncate">${escapeHTML(s.name)}</h4>
+                      <p class="text-[11px] text-slate-500">${subCards.length} ${subCards.length === 1 ? 'cartão' : 'cartões'}</p>
+                    </div>
+                    <button onclick="startFlashcardStudy('${s.id}')" ${subCards.length === 0 ? 'disabled' : ''} class="w-full py-2 rounded-xl text-xs font-bold transition-colors ${subDue > 0 ? 'bg-emerald-500 hover:bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40'}">
+                      ${subDue > 0 ? 'Revisar Pendentes' : (subCards.length > 0 ? 'Praticar Baralho' : 'Sem cartões')}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Criar / Editar Flashcard -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-sm flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4 text-emerald-500"></i>
+                <span>${editingCard ? 'Editar Flashcard' : 'Criar Novo Flashcard'}</span>
+              </h3>
+              ${editingCard ? `<button onclick="fcEditingId=null; renderView();" class="text-xs text-slate-400 hover:text-rose-500">Cancelar edição</button>` : ''}
+            </div>
+            <form onsubmit="handleSaveFlashcard(event)" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <select id="fc-sub" onchange="populateTopics('fc-sub','fc-topic')" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none">
+                  ${plan.subjects.map(s => `<option value="${s.id}" ${s.id === selectedSubId ? 'selected' : ''}>${escapeHTML(s.name)}</option>`).join('')}
+                </select>
+                <select id="fc-topic" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none">
+                  ${selectedSub.topics && selectedSub.topics.length ? selectedSub.topics.map(t => `<option value="${t.id}" ${editingCard && editingCard.topicId === t.id ? 'selected' : ''}>${escapeHTML(t.name)}</option>`).join('') : '<option value="">Geral / Sem tópico</option>'}
+                </select>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Frente (Pergunta / Conceito) *</label>
+                  <textarea id="fc-front" required rows="3" placeholder="Ex: Quais são os 5 princípios expressos no Art. 37 da CF/88?" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-emerald-500 resize-none">${editingCard ? escapeHTML(editingCard.front) : ''}</textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Verso (Resposta / Bizu) *</label>
+                  <textarea id="fc-back" required rows="3" placeholder="Ex: LIMPE — Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-emerald-500 resize-none">${editingCard ? escapeHTML(editingCard.back) : ''}</textarea>
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">
+                  ${editingCard ? 'Salvar Alterações' : '+ Adicionar Flashcard'}
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Lista de Flashcards -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap gap-3">
+              <select onchange="fcFilterSub=this.value; renderView();" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none">
+                <option value="all">Todas as Disciplinas</option>
+                ${plan.subjects.map(s => `<option value="${s.id}" ${fcFilterSub === s.id ? 'selected' : ''}>${escapeHTML(s.name)}</option>`).join('')}
+              </select>
+              <input type="text" value="${escapeHTML(fcSearch)}" oninput="fcSearch=this.value; renderView();" placeholder="Buscar na frente ou verso dos cartões..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none" />
+            </div>
+
+            ${filtered.length === 0 ? `
+              <div class="p-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500">
+                Nenhum flashcard cadastrado com esse filtro. Crie seu primeiro cartão acima!
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${filtered.map(c => {
+                  const sub = getSub(plan, c.subjectId);
+                  const isDue = !c.dueDate || c.dueDate <= today;
+                  return `
+                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold"><span class="w-2 h-2 rounded-full" style="background:${sub.color}"></span>${escapeHTML(sub.name)}</span>
+                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isDue ? 'bg-indigo-500/15 text-indigo-500' : 'bg-emerald-500/15 text-emerald-500'}">${isDue ? 'Revisar hoje' : 'Próx: ' + formatDateBR(c.dueDate)}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 whitespace-pre-line">${escapeHTML(c.front)}</p>
+                        <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 whitespace-pre-line">${escapeHTML(c.back)}</div>
+                      </div>
+                      <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <button onclick="editFlashcard('${c.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold hover:text-emerald-500">Editar</button>
+                        <button onclick="deleteFlashcard('${c.id}')" class="p-1.5 text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFlashcardStudyMode(el, plan) {
+      if (!fcStudyQueue.length) {
+        fcStudyMode = false;
+        showToast('Parabéns! Sessão de flashcards concluída!', 'success');
+        renderView();
+        return;
+      }
+      const card = (plan.flashcards || []).find(c => c.id === fcStudyQueue[0]);
+      if (!card) {
+        fcStudyQueue.shift();
+        renderFlashcardStudyMode(el, plan);
+        return;
+      }
+      const sub = getSub(plan, card.subjectId);
+      const top = getTop(plan, card.subjectId, card.topicId);
+      const p1 = previewSM2Interval(card, 1);
+      const p2 = previewSM2Interval(card, 2);
+      const p3 = previewSM2Interval(card, 3);
+      const p4 = previewSM2Interval(card, 4);
+
+      el.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-5 fade-in">
+          <div class="flex items-center justify-between">
+            <button onclick="fcStudyMode=false; renderView();" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold flex items-center gap-1.5 hover:bg-slate-50 dark:hover:bg-slate-800">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Voltar aos Baralhos</span>
+            </button>
+            <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-indigo-500/15 text-indigo-500">
+              Restam ${fcStudyQueue.length} ${fcStudyQueue.length === 1 ? 'cartão' : 'cartões'}
+            </span>
+          </div>
+
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 text-xs font-bold">
+                <span class="w-2.5 h-2.5 rounded-full" style="background:${sub.color}"></span>
+                ${escapeHTML(sub.name)}
+              </span>
+              <span class="text-[11px] text-slate-400 truncate max-w-[220px]">${escapeHTML(top.name)}</span>
+            </div>
+
+            <div class="p-8 min-h-[260px] flex flex-col justify-center text-center space-y-6">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-2">Pergunta</span>
+                <p class="text-lg sm:text-xl font-bold leading-relaxed whitespace-pre-line">${escapeHTML(card.front)}</p>
+              </div>
+
+              ${fcShowBack ? `
+                <div class="pt-6 border-t border-slate-200 dark:border-slate-800 fade-in">
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-500 block mb-2">Resposta</span>
+                  <p class="text-base sm:text-lg font-medium text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">${escapeHTML(card.back)}</p>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="p-5 bg-slate-50 dark:bg-slate-950/50 border-t border-slate-100 dark:border-slate-800">
+              ${!fcShowBack ? `
+                <button onclick="fcShowBack=true; renderView();" class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all active:scale-[0.99]">
+                  Mostrar Resposta
+                </button>
+              ` : `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <button onclick="rateFlashcard(1)" class="py-3 px-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white flex flex-col items-center">
+                    <span class="text-xs font-extrabold">Errei</span>
+                    <span class="text-[10px] opacity-90 mt-0.5">${p1.label}</span>
+                  </button>
+                  <button onclick="rateFlashcard(2)" class="py-3 px-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white flex flex-col items-center">
+                    <span class="text-xs font-extrabold">Difícil</span>
+                    <span class="text-[10px] opacity-90 mt-0.5">${p2.label}</span>
+                  </button>
+                  <button onclick="rateFlashcard(3)" class="py-3 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white flex flex-col items-center">
+                    <span class="text-xs font-extrabold">Bom</span>
+                    <span class="text-[10px] opacity-90 mt-0.5">${p3.label}</span>
+                  </button>
+                  <button onclick="rateFlashcard(4)" class="py-3 px-2 rounded-xl bg-blue-500 hover:bg-blue-600 text-white flex flex-col items-center">
+                    <span class="text-xs font-extrabold">Fácil</span>
+                    <span class="text-[10px] opacity-90 mt-0.5">${p4.label}</span>
+                  </button>
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startFlashcardStudy(subId) {
+      const plan = getPlan();
+      const today = getLocalDateStr(0);
+      const pool = (plan.flashcards || []).filter(c => subId === 'all' || c.subjectId === subId);
+      const due = pool.filter(c => !c.dueDate || c.dueDate <= today);
+      const list = due.length > 0 ? due : pool;
+      if (!list.length) {
+        showToast('Nenhum cartão disponível neste baralho.', 'info');
+        return;
+      }
+      fcStudyQueue = list.map(c => c.id);
+      fcStudyMode = true;
+      fcShowBack = false;
+      renderView();
+    }
+
+    function rateFlashcard(quality) {
+      const plan = getPlan();
+      const id = fcStudyQueue.shift();
+      const card = (plan.flashcards || []).find(c => c.id === id);
+      if (card) {
+        let ease = card.ease || 2.5;
+        let reps = card.reps || 0;
+        const pred = previewSM2Interval(card, quality);
+
+        if (quality === 1) {
+          reps = 0;
+          card.interval = 0;
+          ease = Math.max(1.3, ease - 0.2);
+          card.dueDate = getLocalDateStr(0);
+          fcStudyQueue.push(id); // repete no final da sessão
+        } else {
+          reps += 1;
+          card.interval = pred.days;
+          if (quality === 2) ease = Math.max(1.3, ease - 0.15);
+          if (quality === 4) ease = Math.min(3.0, ease + 0.15);
+          card.dueDate = getLocalDateStr(pred.days);
+        }
+        card.reps = reps;
+        card.ease = Number(ease.toFixed(2));
+        saveState();
+      }
+      fcShowBack = false;
+      renderView();
+    }
+
+    function handleSaveFlashcard(e) {
+      e.preventDefault();
+      const plan = getPlan();
+      if (!plan.flashcards) plan.flashcards = [];
+      const subjectId = document.getElementById('fc-sub').value;
+      const topicId = document.getElementById('fc-topic').value || '';
+      const front = document.getElementById('fc-front').value.trim();
+      const back = document.getElementById('fc-back').value.trim();
+
+      if (fcEditingId) {
+        const card = plan.flashcards.find(c => c.id === fcEditingId);
+        if (card) {
+          card.subjectId = subjectId;
+          card.topicId = topicId;
+          card.front = front;
+          card.back = back;
+        }
+        fcEditingId = null;
+        showToast('Flashcard atualizado!', 'success');
+      } else {
+        plan.flashcards.unshift({
+          id: uid(),
+          subjectId,
+          topicId,
+          front,
+          back,
+          reps: 0,
+          interval: 0,
+          ease: 2.5,
+          dueDate: getLocalDateStr(0),
+          createdAt: Date.now()
+        });
+        showToast('Flashcard criado!', 'success');
+      }
+      saveState();
+      renderView();
+    }
+
+    function editFlashcard(id) {
+      fcEditingId = id;
+      renderView();
+    }
+
+    function deleteFlashcard(id) {
+      openConfirm('Excluir flashcard?', 'Deseja remover este cartão permanentemente?', () => {
+        const plan = getPlan();
+        plan.flashcards = (plan.flashcards || []).filter(c => c.id !== id);
+        if (fcEditingId === id) fcEditingId = null;
+        saveState();
+        showToast('Flashcard excluído.', 'info');
+        renderView();
+      });
     }
 
     /* =====================================================================
