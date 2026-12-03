@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PASSEI.Pessoal — Plataforma de Estudos para Concursos</title>
   <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0f172a">
@@ -392,21 +392,23 @@
         </div>
         <div>
           <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Tópico do Edital</label>
-          <select id="focus-topic" onchange="globalTimer.topicId = this.value" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white outline-none focus:border-emerald-500"></select>
+          <select id="focus-topic" onchange="globalTimer.topicId = this.value; persistTimerState();" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white outline-none focus:border-emerald-500"></select>
         </div>
       </div>
 
       <!-- Presets Pomodoro -->
-      <div id="pomodoro-presets" class="hidden flex items-center justify-center gap-2">
-        <button onclick="setPomodoroPreset(25, 5)" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-emerald-500">25 / 5 min</button>
-        <button onclick="setPomodoroPreset(50, 10)" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-emerald-500">50 / 10 min</button>
-        <button onclick="setPomodoroPreset(60, 10)" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-emerald-500">60 / 10 min</button>
+      <div id="pomodoro-presets" class="hidden flex flex-wrap items-center justify-center gap-2">
+        <button onclick="setPomodoroPreset(25, 5)" data-pomo="25" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-emerald-500">25 / 5 min</button>
+        <button onclick="setPomodoroPreset(50, 10)" data-pomo="50" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-emerald-500">50 / 10 min</button>
+        <button onclick="setPomodoroPreset(60, 10)" data-pomo="60" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-emerald-500">60 / 10 min</button>
+        <button id="btn-skip-phase" onclick="skipPomodoroPhase()" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30">Pular Pausa →</button>
       </div>
 
       <!-- Relógio Gigante -->
-      <div class="py-6">
-        <div id="focus-display" class="text-7xl sm:text-8xl font-extrabold font-mono tracking-tight text-emerald-400">00:00</div>
-        <p class="text-xs text-slate-400 mt-3">Tempo líquido acumulado: <strong id="focus-elapsed" class="text-white">00:00</strong></p>
+      <div class="py-5">
+        <div id="focus-phase-badge" class="hidden inline-block mb-2 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Fase: Foco</div>
+        <div id="focus-display" class="text-6xl sm:text-7xl md:text-8xl font-extrabold font-mono tracking-tight text-emerald-400">00:00</div>
+        <p class="text-xs text-slate-400 mt-3">Tempo líquido de foco acumulado: <strong id="focus-elapsed" class="text-white">00:00</strong></p>
       </div>
 
       <!-- Botões -->
@@ -436,7 +438,7 @@
           <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
             <i data-lucide="book-plus" class="w-4 h-4"></i>
           </div>
-          <h2 class="font-bold text-base">Adicionar Registro de Estudo</h2>
+          <h2 id="study-modal-title" class="font-bold text-base">Adicionar Registro de Estudo</h2>
         </div>
         <button onclick="closeModal('study-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -453,6 +455,7 @@
             <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Categoria *</label>
             <select id="st-category" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500">
               <option value="Teoria">Teoria</option>
+              <option value="Aula Presencial">Aula Presencial</option>
               <option value="Revisão">Revisão</option>
               <option value="Questões">Questões</option>
               <option value="Lei Seca">Lei Seca</option>
@@ -506,7 +509,7 @@
             <input id="st-complete-topic" type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
             <span class="text-xs font-medium">Marcar tópico como concluído</span>
           </label>
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 cursor-pointer">
+          <label id="st-auto-rev-wrap" class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 cursor-pointer">
             <input id="st-auto-rev" type="checkbox" checked class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
             <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Programar revisões (1d, 7d, 30d)</span>
           </label>
@@ -519,7 +522,100 @@
 
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('study-modal')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow-sm">Salvar Estudo</button>
+          <button type="submit" id="study-submit-btn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow-sm">Salvar Estudo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AGENDAR REVISÃO MANUAL -->
+  <div id="review-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="font-bold text-base">Agendar Revisão Manual</h2>
+        <button onclick="closeModal('review-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleSaveManualReview(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Disciplina *</label>
+          <select id="rev-sub" required onchange="populateTopics('rev-sub', 'rev-topic')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Tópico do Edital</label>
+          <select id="rev-topic" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Etapa</label>
+            <select id="rev-label" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
+              <option value="1d">1d (inicia ciclo)</option>
+              <option value="7d">7d</option>
+              <option value="15d">15d</option>
+              <option value="30d">30d</option>
+              <option value="Avulsa">Avulsa</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Data *</label>
+            <input id="rev-date" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('review-modal')" class="px-4 py-2 rounded-xl text-sm text-slate-500">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Agendar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR DISCIPLINA -->
+  <div id="edit-subject-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="font-bold text-base">Editar Disciplina</h2>
+        <button onclick="closeModal('edit-subject-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleUpdateSubject(event)" class="p-6 space-y-4">
+        <input id="es-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nome da Disciplina *</label>
+          <input id="es-name" type="text" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Etiqueta / Bloco</label>
+            <input id="es-badge" type="text" placeholder="Ex: Bloco I • 10q" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Cor</label>
+            <input id="es-color" type="color" class="w-full h-10 rounded-xl cursor-pointer bg-transparent border-0" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('edit-subject-modal')" class="px-4 py-2 rounded-xl text-sm text-slate-500">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR TÓPICO -->
+  <div id="edit-topic-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="font-bold text-base">Renomear Tópico</h2>
+        <button onclick="closeModal('edit-topic-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleUpdateTopic(event)" class="p-6 space-y-4">
+        <input id="et-sub-id" type="hidden" />
+        <input id="et-top-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nome do Tópico *</label>
+          <input id="et-name" type="text" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('edit-topic-modal')" class="px-4 py-2 rounded-xl text-sm text-slate-500">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Salvar</button>
         </div>
       </form>
     </div>
@@ -625,12 +721,22 @@
   <!-- ===================================================================== -->
   <script>
     const STORAGE_KEY = 'passei_pessoal_v2';
+    const TIMER_STORAGE_KEY = 'passei_pessoal_timer_v1';
 
     /* =====================================================================
-     * 1. UTILITÁRIOS DE DATA, ID E FORMATAÇÃO
+     * 1. UTILITÁRIOS DE DATA, ID, ESCAPE E FORMATAÇÃO
      * ===================================================================== */
     function uid() {
       return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function getLocalDateStr(offsetDays = 0) {
@@ -641,8 +747,9 @@
 
     function formatDateBR(iso) {
       if (!iso) return '-';
-      const [y, m, d] = iso.split('-');
-      return `${d}/${m}/${y}`;
+      const parts = String(iso).split('-');
+      if (parts.length !== 3) return escapeHTML(iso);
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
     function formatMinutes(min) {
@@ -651,6 +758,13 @@
       const m = mTotal % 60;
       if (h === 0) return `${m}min`;
       return `${h}h${String(m).padStart(2, '0')}`;
+    }
+
+    function minutesToHHMM(min) {
+      const total = Math.max(1, Math.round(Number(min) || 0));
+      const hh = String(Math.min(23, Math.floor(total / 60))).padStart(2, '0');
+      const mm = String(total % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
     }
 
     function daysUntil(isoDate) {
@@ -1011,6 +1125,49 @@
       };
     }
 
+    function buildPresencialPlan() {
+      const subjects = [
+        { id: 'pres_port', name: 'Língua Portuguesa', badge: 'Aula 1h30', color: '#3b82f6', weight: 5, difficulty: 3, topics: [] },
+        { id: 'pres_rlm', name: 'Raciocínio Lógico / Matemática', badge: 'Aula 1h30', color: '#8b5cf6', weight: 4, difficulty: 4, topics: [] },
+        { id: 'pres_hist', name: 'História (PE / BA / Brasil)', badge: 'Aula 1h30', color: '#f59e0b', weight: 4, difficulty: 3, topics: [] },
+        { id: 'pres_const', name: 'Direito Constitucional', badge: 'Aula 1h30', color: '#10b981', weight: 5, difficulty: 3, topics: [] },
+        { id: 'pres_adm', name: 'Direito Administrativo & Estatutos', badge: 'Aula 1h30', color: '#14b8a6', weight: 4, difficulty: 4, topics: [] },
+        { id: 'pres_penal', name: 'Direito Penal / Proc. Penal', badge: 'Aula 1h30', color: '#ef4444', weight: 5, difficulty: 4, topics: [] },
+        { id: 'pres_dh', name: 'Direitos Humanos & Leg. Extravagante', badge: 'Aula 1h30', color: '#f97316', weight: 4, difficulty: 3, topics: [] },
+        { id: 'pres_info', name: 'Informática', badge: 'Aula 1h30', color: '#06b6d4', weight: 3, difficulty: 2, topics: [] },
+        { id: 'pres_red', name: 'Redação Dissertativa', badge: 'Aula 1h30', color: '#ec4899', weight: 4, difficulty: 3, topics: [] }
+      ];
+      return {
+        id: 'plan_presencial',
+        isPresencial: true,
+        name: 'Curso Presencial (07/12/2026)',
+        org: 'Turma Presencial • Seg–Sex (2× 1h30)',
+        startDate: '2026-12-07',
+        examDate: '2027-03-07',
+        weeklyGoalHours: 15,
+        weeklyGoalQuestions: 150,
+        examInfo: '3 meses • Segunda a Sexta • 3h/dia (2 aulas de 1h30min)',
+        subjects,
+        sessions: [],
+        reviews: [],
+        simulados: [],
+        videos: [],
+        flashcards: [],
+        cycleNumber: 1,
+        cycleSessionMinutes: 90,
+        cycleBlocks: generateCycleBlocks(subjects, 15, 90),
+        weeklyGrid: { seg: [], ter: [], qua: [], qui: [], sex: [], sab: [], dom: [] }
+      };
+    }
+
+    function ensurePresencialPlan(st) {
+      if (!st || !Array.isArray(st.plans)) return;
+      if (st.presencialDismissed) return;
+      if (!st.plans.some(p => p.id === 'plan_presencial' || p.isPresencial)) {
+        st.plans.push(buildPresencialPlan());
+      }
+    }
+
     function generateCycleBlocks(subjects, weeklyHours, sessionMin = 90) {
       if (!subjects.length) return [];
       const totalScore = subjects.reduce((a, s) => a + (Number(s.weight) + Number(s.difficulty)), 0);
@@ -1047,7 +1204,7 @@
       return {
         theme: 'light',
         activePlanId: 'plan_pmpe',
-        plans: [buildPMPEPlan(true), buildCFOPMBAPlan(true)]
+        plans: [buildPMPEPlan(true), buildCFOPMBAPlan(true), buildPresencialPlan()]
       };
     }
 
@@ -1057,13 +1214,17 @@
     let reviewTab = 'today'; // 'late' | 'today' | 'upcoming' | 'done'
     let openAccordions = {};
     let charts = {};
+    let editingSessionId = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.plans) && parsed.plans.length) return parsed;
+          if (parsed && Array.isArray(parsed.plans) && parsed.plans.length) {
+            ensurePresencialPlan(parsed);
+            return parsed;
+          }
         }
       } catch (e) {}
       return createDefaultState();
@@ -1129,8 +1290,8 @@
       list.innerHTML = state.plans.map(p => `
         <button onclick="switchPlan('${p.id}')" class="w-full px-2.5 py-2 rounded-lg text-left text-xs flex items-center justify-between gap-2 transition-colors ${p.id === plan.id ? 'bg-emerald-500/15 text-emerald-400 font-bold' : 'text-slate-300 hover:bg-slate-800'}">
           <div class="min-w-0">
-            <div class="truncate">${p.name}</div>
-            <div class="text-[10px] text-slate-400 truncate">${p.org || 'Concurso'}</div>
+            <div class="truncate">${escapeHTML(p.name)}</div>
+            <div class="text-[10px] text-slate-400 truncate">${escapeHTML(p.org || 'Concurso')}</div>
           </div>
           ${p.id === plan.id ? '<i data-lucide="check" class="w-3.5 h-3.5 shrink-0"></i>' : ''}
         </button>
@@ -1155,6 +1316,9 @@
 
     function openNewPlanModal() {
       document.getElementById('plan-dropdown').classList.add('hidden');
+      document.getElementById('np-name').value = '';
+      document.getElementById('np-org').value = '';
+      document.getElementById('np-date').value = '';
       openModal('new-plan-modal');
     }
 
@@ -1172,7 +1336,7 @@
         subjects: [
           { id: uid(), name: 'Língua Portuguesa', badge: 'Básica', color: '#3b82f6', weight: 4, difficulty: 3, topics: [{ id: uid(), name: 'Interpretação de Textos', completed: false, mastery: 'medium' }] }
         ],
-        sessions: [], reviews: [], simulados: [],
+        sessions: [], reviews: [], simulados: [], videos: [], flashcards: [],
         cycleNumber: 1, cycleSessionMinutes: 90, cycleBlocks: [],
         weeklyGrid: { seg: [], ter: [], qua: [], qui: [], sex: [], sab: [], dom: [] }
       };
@@ -1190,17 +1354,92 @@
      * 5. CRONÔMETRO GLOBAL PERSISTENTE + SOM AMBIENTE (WEB AUDIO API)
      * ===================================================================== */
     let globalTimer = {
-      mode: 'stopwatch', // 'stopwatch' | 'pomodoro'
+      mode: 'stopwatch',
+      phase: 'focus',
       running: false,
-      elapsed: 0,
-      pomoMin: 50,
-      remaining: 50 * 60,
+      startTs: null,
+      accFocusSec: 0,
+      accPhaseSec: 0,
+      pomoFocusMin: 50,
+      pomoBreakMin: 10,
       subjectId: '',
       topicId: '',
       interval: null
     };
 
     let audioCtx = null, ambientNode = null, ambientOn = false;
+
+    function persistTimerState() {
+      try {
+        localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify({
+          mode: globalTimer.mode,
+          phase: globalTimer.phase,
+          running: globalTimer.running,
+          startTs: globalTimer.startTs,
+          accFocusSec: globalTimer.accFocusSec,
+          accPhaseSec: globalTimer.accPhaseSec,
+          pomoFocusMin: globalTimer.pomoFocusMin,
+          pomoBreakMin: globalTimer.pomoBreakMin,
+          subjectId: globalTimer.subjectId,
+          topicId: globalTimer.topicId
+        }));
+      } catch (e) {}
+    }
+
+    function loadPersistedTimerState() {
+      try {
+        const raw = localStorage.getItem(TIMER_STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved) return;
+        globalTimer.mode = saved.mode || 'stopwatch';
+        globalTimer.phase = saved.phase || 'focus';
+        globalTimer.accFocusSec = Number(saved.accFocusSec) || 0;
+        globalTimer.accPhaseSec = Number(saved.accPhaseSec) || 0;
+        globalTimer.pomoFocusMin = Number(saved.pomoFocusMin) || 50;
+        globalTimer.pomoBreakMin = Number(saved.pomoBreakMin) || 10;
+        globalTimer.subjectId = saved.subjectId || '';
+        globalTimer.topicId = saved.topicId || '';
+        globalTimer.running = !!saved.running;
+        globalTimer.startTs = saved.startTs || null;
+        if (globalTimer.running && globalTimer.startTs) {
+          startTimerInterval();
+        }
+      } catch (e) {}
+    }
+
+    function getCurrentSegmentSec() {
+      if (!globalTimer.running || !globalTimer.startTs) return 0;
+      return Math.max(0, Math.floor((Date.now() - globalTimer.startTs) / 1000));
+    }
+
+    function getTotalFocusSec() {
+      const seg = (globalTimer.mode === 'stopwatch' || globalTimer.phase === 'focus') ? getCurrentSegmentSec() : 0;
+      return globalTimer.accFocusSec + seg;
+    }
+
+    function getPomodoroRemainingSec() {
+      const targetSec = (globalTimer.phase === 'focus' ? globalTimer.pomoFocusMin : globalTimer.pomoBreakMin) * 60;
+      const elapsedInPhase = globalTimer.accPhaseSec + getCurrentSegmentSec();
+      return Math.max(0, targetSec - elapsedInPhase);
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.46);
+      } catch (e) {}
+    }
 
     function toggleAmbientSound() {
       try {
@@ -1237,9 +1476,10 @@
     }
 
     function fmtClock(sec) {
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = sec % 60;
+      const sTotal = Math.max(0, Math.floor(sec));
+      const h = Math.floor(sTotal / 3600);
+      const m = Math.floor((sTotal % 3600) / 60);
+      const s = sTotal % 60;
       return h > 0
         ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
         : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
@@ -1249,7 +1489,7 @@
       const plan = getPlan();
       const subSel = document.getElementById('focus-subject');
       if (!subSel) return;
-      subSel.innerHTML = plan.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      subSel.innerHTML = plan.subjects.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
       if (!plan.subjects.some(s => s.id === globalTimer.subjectId)) {
         globalTimer.subjectId = plan.subjects[0]?.id || '';
       }
@@ -1263,18 +1503,20 @@
       const sub = getSub(plan, globalTimer.subjectId);
       const topSel = document.getElementById('focus-topic');
       topSel.innerHTML = (sub.topics || []).length
-        ? sub.topics.map(t => `<option value="${t.id}">${t.name}</option>`).join('')
+        ? sub.topics.map(t => `<option value="${t.id}">${escapeHTML(t.name)}</option>`).join('')
         : '<option value="">Geral</option>';
       if (!(sub.topics || []).some(t => t.id === globalTimer.topicId)) {
         globalTimer.topicId = sub.topics[0]?.id || '';
       }
       topSel.value = globalTimer.topicId;
+      persistTimerState();
       updateTimerDisplays();
     }
 
     function startStudyFor(subjectId, topicId = '') {
       globalTimer.subjectId = subjectId;
       globalTimer.topicId = topicId;
+      persistTimerState();
       openFocusOverlay();
       if (!globalTimer.running) toggleTimerPlayPause();
     }
@@ -1285,6 +1527,7 @@
       ov.classList.remove('hidden');
       ov.classList.add('flex');
       updateFocusOverlayUI();
+      updateTimerDisplays();
     }
 
     function closeFocusOverlay() {
@@ -1294,76 +1537,171 @@
       updateTimerDisplays();
     }
 
+    function commitRunningSegment() {
+      if (!globalTimer.running || !globalTimer.startTs) return;
+      const seg = getCurrentSegmentSec();
+      if (globalTimer.mode === 'stopwatch' || globalTimer.phase === 'focus') {
+        globalTimer.accFocusSec += seg;
+      }
+      if (globalTimer.mode === 'pomodoro') {
+        globalTimer.accPhaseSec += seg;
+      }
+      globalTimer.running = false;
+      globalTimer.startTs = null;
+      if (globalTimer.interval) {
+        clearInterval(globalTimer.interval);
+        globalTimer.interval = null;
+      }
+    }
+
     function setTimerMode(mode) {
+      commitRunningSegment();
       globalTimer.mode = mode;
-      globalTimer.remaining = globalTimer.pomoMin * 60;
+      globalTimer.phase = 'focus';
+      globalTimer.accPhaseSec = 0;
+      persistTimerState();
       updateFocusOverlayUI();
       updateTimerDisplays();
     }
 
-    function setPomodoroPreset(min) {
-      globalTimer.pomoMin = min;
-      globalTimer.remaining = min * 60;
+    function setPomodoroPreset(focusMin, breakMin) {
+      commitRunningSegment();
+      globalTimer.pomoFocusMin = focusMin;
+      globalTimer.pomoBreakMin = breakMin;
+      globalTimer.phase = 'focus';
+      globalTimer.accPhaseSec = 0;
+      persistTimerState();
       updateFocusOverlayUI();
       updateTimerDisplays();
+    }
+
+    function skipPomodoroPhase() {
+      commitRunningSegment();
+      globalTimer.phase = globalTimer.phase === 'break' ? 'focus' : 'break';
+      globalTimer.accPhaseSec = 0;
+      persistTimerState();
+      updateFocusOverlayUI();
+      updateTimerDisplays();
+    }
+
+    function tickTimer() {
+      if (globalTimer.running && globalTimer.mode === 'pomodoro') {
+        const rem = getPomodoroRemainingSec();
+        if (rem <= 0) {
+          const finishedPhase = globalTimer.phase;
+          const targetSec = (finishedPhase === 'focus' ? globalTimer.pomoFocusMin : globalTimer.pomoBreakMin) * 60;
+          const remainingToCap = Math.max(0, targetSec - globalTimer.accPhaseSec);
+          if (finishedPhase === 'focus') {
+            globalTimer.accFocusSec += remainingToCap;
+          }
+          globalTimer.running = false;
+          globalTimer.startTs = null;
+          if (globalTimer.interval) {
+            clearInterval(globalTimer.interval);
+            globalTimer.interval = null;
+          }
+          globalTimer.phase = finishedPhase === 'focus' ? 'break' : 'focus';
+          globalTimer.accPhaseSec = 0;
+          persistTimerState();
+          playChime();
+          if (finishedPhase === 'focus') {
+            showToast(`Bloco de ${globalTimer.pomoFocusMin}min concluído! Pausa de ${globalTimer.pomoBreakMin}min.`, 'success');
+          } else {
+            showToast('Pausa encerrada! Hora de voltar para o foco.', 'info');
+          }
+          updateFocusOverlayUI();
+          updateTimerDisplays();
+          return;
+        }
+      }
+      updateTimerDisplays();
+    }
+
+    function startTimerInterval() {
+      if (globalTimer.interval) clearInterval(globalTimer.interval);
+      globalTimer.interval = setInterval(tickTimer, 500);
     }
 
     function toggleTimerPlayPause() {
       if (globalTimer.running) {
-        globalTimer.running = false;
-        clearInterval(globalTimer.interval);
-        globalTimer.interval = null;
+        commitRunningSegment();
       } else {
         globalTimer.running = true;
-        globalTimer.interval = setInterval(() => {
-          globalTimer.elapsed++;
-          if (globalTimer.mode === 'pomodoro') {
-            globalTimer.remaining--;
-            if (globalTimer.remaining <= 0) {
-              toggleTimerPlayPause();
-              showToast('Bloco Pomodoro concluído! Faça uma pausa.', 'success');
-            }
-          }
-          updateTimerDisplays();
-        }, 1000);
+        globalTimer.startTs = Date.now();
+        startTimerInterval();
       }
+      persistTimerState();
       updateFocusOverlayUI();
       updateTimerDisplays();
     }
 
     function resetGlobalTimer() {
-      if (globalTimer.running) toggleTimerPlayPause();
-      globalTimer.elapsed = 0;
-      globalTimer.remaining = globalTimer.pomoMin * 60;
+      commitRunningSegment();
+      globalTimer.accFocusSec = 0;
+      globalTimer.accPhaseSec = 0;
+      globalTimer.phase = 'focus';
+      persistTimerState();
+      updateFocusOverlayUI();
       updateTimerDisplays();
     }
 
     function finishGlobalTimer() {
-      if (globalTimer.running) toggleTimerPlayPause();
-      const mins = Math.max(1, Math.round(globalTimer.elapsed / 60));
-      const hh = String(Math.floor(mins / 60)).padStart(2, '0');
-      const mm = String(mins % 60).padStart(2, '0');
+      commitRunningSegment();
+      const totalFocus = getTotalFocusSec();
+      const mins = Math.max(1, Math.round(totalFocus / 60));
+      const timeStr = minutesToHHMM(mins);
+      const subId = globalTimer.subjectId;
+      const topId = globalTimer.topicId;
       closeFocusOverlay();
-      openStudyModal({
-        subjectId: globalTimer.subjectId,
-        topicId: globalTimer.topicId,
-        time: `${hh}:${mm}`
-      });
       resetGlobalTimer();
+      openStudyModal({
+        subjectId: subId,
+        topicId: topId,
+        time: timeStr
+      });
     }
 
     function updateFocusOverlayUI() {
       const sw = document.getElementById('btn-mode-stopwatch');
       const pm = document.getElementById('btn-mode-pomodoro');
       const presets = document.getElementById('pomodoro-presets');
+      const badge = document.getElementById('focus-phase-badge');
+      const skipBtn = document.getElementById('btn-skip-phase');
+      const display = document.getElementById('focus-display');
+
       sw.className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold ${globalTimer.mode === 'stopwatch' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}`;
       pm.className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold ${globalTimer.mode === 'pomodoro' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}`;
       presets.classList.toggle('hidden', globalTimer.mode !== 'pomodoro');
 
+      document.querySelectorAll('.pomo-btn').forEach(btn => {
+        const active = Number(btn.getAttribute('data-pomo')) === globalTimer.pomoFocusMin;
+        btn.className = `pomo-btn px-3 py-1 rounded-full text-xs font-semibold border ${active ? 'border-emerald-500 bg-emerald-500/20 text-emerald-300' : 'border-slate-700 text-slate-300 hover:border-emerald-500'}`;
+      });
+
+      if (globalTimer.mode === 'pomodoro') {
+        badge.classList.remove('hidden');
+        if (globalTimer.phase === 'break') {
+          badge.textContent = `Fase: Pausa (${globalTimer.pomoBreakMin} min)`;
+          badge.className = 'inline-block mb-2 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30';
+          display.className = 'text-7xl sm:text-8xl font-extrabold font-mono tracking-tight text-amber-400';
+          skipBtn.classList.remove('hidden');
+        } else {
+          badge.textContent = `Fase: Foco (${globalTimer.pomoFocusMin} min)`;
+          badge.className = 'inline-block mb-2 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+          display.className = 'text-7xl sm:text-8xl font-extrabold font-mono tracking-tight text-emerald-400';
+          skipBtn.classList.add('hidden');
+        }
+      } else {
+        badge.classList.add('hidden');
+        display.className = 'text-7xl sm:text-8xl font-extrabold font-mono tracking-tight text-emerald-400';
+        skipBtn.classList.add('hidden');
+      }
+
+      const totalFocus = getTotalFocusSec();
       const playBtn = document.getElementById('focus-play-btn');
       playBtn.innerHTML = globalTimer.running
         ? '<i data-lucide="pause" class="w-4 h-4"></i><span>Pausar</span>'
-        : `<i data-lucide="play" class="w-4 h-4"></i><span>${globalTimer.elapsed > 0 ? 'Retomar' : 'Iniciar'}</span>`;
+        : `<i data-lucide="play" class="w-4 h-4"></i><span>${totalFocus > 0 ? 'Retomar' : 'Iniciar'}</span>`;
 
       const sndBtn = document.getElementById('focus-sound-btn');
       sndBtn.innerHTML = ambientOn
@@ -1373,7 +1711,8 @@
     }
 
     function updateTimerDisplays() {
-      const showSec = globalTimer.mode === 'stopwatch' ? globalTimer.elapsed : globalTimer.remaining;
+      const totalFocus = getTotalFocusSec();
+      const showSec = globalTimer.mode === 'stopwatch' ? totalFocus : getPomodoroRemainingSec();
       const clockStr = fmtClock(showSec);
       const plan = getPlan();
       const sub = getSub(plan, globalTimer.subjectId);
@@ -1381,16 +1720,16 @@
       const fDisp = document.getElementById('focus-display');
       const fElap = document.getElementById('focus-elapsed');
       if (fDisp) fDisp.textContent = clockStr;
-      if (fElap) fElap.textContent = fmtClock(globalTimer.elapsed);
+      if (fElap) fElap.textContent = fmtClock(totalFocus);
 
       const hLbl = document.getElementById('header-timer-label');
-      if (hLbl) hLbl.textContent = (globalTimer.running || globalTimer.elapsed > 0) ? clockStr : 'Iniciar Estudo';
+      if (hLbl) hLbl.textContent = (globalTimer.running || totalFocus > 0) ? clockStr : 'Iniciar Estudo';
 
       const pill = document.getElementById('floating-timer');
       const overlayOpen = !document.getElementById('focus-overlay').classList.contains('hidden');
-      if ((globalTimer.running || globalTimer.elapsed > 0) && !overlayOpen) {
+      if ((globalTimer.running || totalFocus > 0) && !overlayOpen) {
         pill.classList.remove('hidden');
-        document.getElementById('float-subject').textContent = sub.name;
+        document.getElementById('float-subject').textContent = (globalTimer.mode === 'pomodoro' && globalTimer.phase === 'break') ? 'Pausa Pomodoro' : sub.name;
         document.getElementById('float-time').textContent = clockStr;
         document.getElementById('float-dot').className = `w-2.5 h-2.5 rounded-full ${globalTimer.running ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`;
         document.getElementById('float-play-btn').innerHTML = `<i data-lucide="${globalTimer.running ? 'pause' : 'play'}" class="w-4 h-4"></i>`;
@@ -1532,6 +1871,159 @@
     /* =====================================================================
      * VIEW 1: HOME (PAINEL ESTILO ESTUDEI)
      * ===================================================================== */
+    function renderPresencialDailyCard(plan) {
+      if (!plan.isPresencial && plan.id !== 'plan_presencial') return '';
+      const startIso = plan.startDate || '2026-12-07';
+      const endIso = plan.examDate || '2027-03-07';
+      const daysToStart = daysUntil(startIso);
+      const daysToEnd = daysUntil(endIso);
+      const totalSpan = Math.max(1, Math.round((new Date(endIso + 'T00:00:00') - new Date(startIso + 'T00:00:00')) / (1000 * 60 * 60 * 24)));
+      const elapsedDays = Math.max(0, Math.min(totalSpan, totalSpan - (daysToEnd ?? 0)));
+      const coursePct = daysToStart > 0 ? 0 : Math.min(100, Math.round((elapsedDays / totalSpan) * 100));
+      const classesLogged = plan.sessions.filter(s => s.category === 'Aula Presencial').length;
+      const statusText = daysToStart > 0
+        ? `Início em ${daysToStart} ${daysToStart === 1 ? 'dia' : 'dias'} (${formatDateBR(startIso)})`
+        : (daysToEnd >= 0 ? `Em andamento • faltam ${daysToEnd} dias (${coursePct}%)` : 'Turma concluída (3 meses)');
+
+      const subOptions = plan.subjects.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
+
+      return `
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/60 text-white border border-emerald-500/30 shadow-lg space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Curso Presencial • Seg–Sex</span>
+                <span class="text-xs text-slate-300 font-semibold">${statusText}</span>
+              </div>
+              <h3 class="font-extrabold text-base sm:text-lg mt-1">Registrar Aulas Presenciais do Dia (2 × 1h30min)</h3>
+              <p class="text-xs text-slate-400">Período: ${formatDateBR(startIso)} a ${formatDateBR(endIso)} • ${classesLogged} ${classesLogged === 1 ? 'aula registrada' : 'aulas registradas'}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-[11px] font-semibold text-slate-300 uppercase">Data:</label>
+              <input id="pres-date" type="date" value="${getLocalDateStr(0)}" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+
+          <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div class="h-full bg-emerald-400 transition-all" style="width:${coursePct}%"></div>
+          </div>
+
+          <form onsubmit="handleLogPresencialDay(event)" class="space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Aula 1 (1h30) -->
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700/80 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-emerald-400 uppercase">1ª Aula • 1h30min</span>
+                  <span class="text-[10px] text-slate-400 font-mono">01:30</span>
+                </div>
+                <select id="pres-sub-1" required class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-emerald-500">
+                  ${subOptions}
+                </select>
+                <input id="pres-topic-1" type="text" required placeholder="Assunto da 1ª aula (ex: Crase, Art. 5º...)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
+                <input id="pres-notes-1" type="text" placeholder="Observação rápida / bizu (opcional)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
+              </div>
+
+              <!-- Aula 2 (1h30) -->
+              <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700/80 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-teal-400 uppercase">2ª Aula • 1h30min</span>
+                  <span class="text-[10px] text-slate-400 font-mono">01:30</span>
+                </div>
+                <select id="pres-sub-2" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-emerald-500">
+                  <option value="">— Não registrar 2ª aula agora —</option>
+                  ${subOptions}
+                </select>
+                <input id="pres-topic-2" type="text" placeholder="Assunto da 2ª aula (ex: Negação de Quantificadores...)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
+                <input id="pres-notes-2" type="text" placeholder="Observação rápida / bizu (opcional)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                <input id="pres-auto-rev" type="checkbox" checked class="w-4 h-4 rounded text-emerald-500" />
+                <span>Agendar revisões automáticas (1d, 7d, 30d) para as aulas de hoje</span>
+              </label>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/20">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Salvar Aulas do Dia</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function ensureTopicByName(plan, subId, topicName) {
+      const sub = getSub(plan, subId);
+      const clean = (topicName || '').trim();
+      if (!clean) return '';
+      if (!sub.topics) sub.topics = [];
+      const found = sub.topics.find(t => t.name.toLowerCase() === clean.toLowerCase());
+      if (found) return found.id;
+      const newTopic = { id: uid(), name: clean, completed: false, mastery: 'medium' };
+      sub.topics.push(newTopic);
+      return newTopic.id;
+    }
+
+    function handleLogPresencialDay(e) {
+      e.preventDefault();
+      const plan = getPlan();
+      const date = document.getElementById('pres-date').value || getLocalDateStr(0);
+      const autoRev = document.getElementById('pres-auto-rev').checked;
+
+      const entries = [];
+      const sub1 = document.getElementById('pres-sub-1').value;
+      const top1Name = document.getElementById('pres-topic-1').value.trim();
+      const notes1 = document.getElementById('pres-notes-1').value.trim();
+      if (sub1 && top1Name) {
+        entries.push({ subId: sub1, topicName: top1Name, notes: notes1, label: '1ª Aula Presencial (1h30)' });
+      }
+
+      const sub2 = document.getElementById('pres-sub-2').value;
+      const top2Name = document.getElementById('pres-topic-2').value.trim();
+      const notes2 = document.getElementById('pres-notes-2').value.trim();
+      if (sub2 && top2Name) {
+        entries.push({ subId: sub2, topicName: top2Name, notes: notes2, label: '2ª Aula Presencial (1h30)' });
+      } else if (sub2 && !top2Name) {
+        showToast('Digite o assunto da 2ª aula ou deixe a disciplina dela vazia.', 'error');
+        return;
+      }
+
+      if (!entries.length) {
+        showToast('Preencha pelo menos a 1ª aula do dia.', 'error');
+        return;
+      }
+
+      entries.forEach(item => {
+        const topicId = ensureTopicByName(plan, item.subId, item.topicName);
+        plan.sessions.push({
+          id: uid(),
+          subjectId: item.subId,
+          topicId,
+          category: 'Aula Presencial',
+          minutes: 90,
+          date,
+          qCorrect: 0,
+          qWrong: 0,
+          pages: item.label,
+          notes: item.notes
+        });
+        if (autoRev) {
+          [['1d', 1], ['7d', 7], ['30d', 30]].forEach(([lbl, offset]) => {
+            const dObj = new Date(date + 'T00:00:00');
+            dObj.setDate(dObj.getDate() + offset);
+            const dueStr = `${dObj.getFullYear()}-${String(dObj.getMonth() + 1).padStart(2, '0')}-${String(dObj.getDate()).padStart(2, '0')}`;
+            plan.reviews.push({ id: uid(), subjectId: item.subId, topicId, label: lbl, dueDate: dueStr, completed: false });
+          });
+        }
+      });
+
+      saveState();
+      const totalH = entries.length === 2 ? '3h00 (2 aulas)' : '1h30 (1 aula)';
+      showToast(`Registrado: ${totalH} do Curso Presencial!`, 'success');
+      renderView();
+    }
+
     function renderHome(el, plan, m) {
       const daysLeft = daysUntil(plan.examDate);
       const weekHoursDone = Number((m.weekMin / 60).toFixed(1));
@@ -1550,6 +2042,7 @@
 
       el.innerHTML = `
         <div class="space-y-6 fade-in">
+          ${renderPresencialDailyCard(plan)}
           <!-- KPIs Superiores (5 cards responsivos) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -1590,9 +2083,9 @@
             </div>
 
             <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white border border-slate-700 shadow-sm">
-              <span class="text-[11px] font-semibold uppercase text-emerald-400">Contagem Regressiva</span>
+              <span class="text-[11px] font-semibold uppercase text-emerald-400">${plan.isPresencial ? 'Término da Turma' : 'Contagem Regressiva'}</span>
               <div class="text-2xl font-extrabold mt-1">${daysLeft !== null && daysLeft >= 0 ? `${daysLeft} dias` : 'Definir'}</div>
-              <p class="text-[11px] text-slate-300 mt-1 truncate">${plan.org} • ${formatDateBR(plan.examDate)}</p>
+              <p class="text-[11px] text-slate-300 mt-1 truncate">${escapeHTML(plan.org)} • ${formatDateBR(plan.examDate)}</p>
             </div>
           </div>
 
@@ -1653,10 +2146,10 @@
                         <div class="min-w-0">
                           <div class="flex items-center gap-2 mb-0.5">
                             <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
-                            <span class="text-xs font-bold truncate">${s.name}</span>
+                            <span class="text-xs font-bold truncate">${escapeHTML(s.name)}</span>
                             <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${late ? 'bg-rose-500/15 text-rose-500' : 'bg-amber-500/15 text-amber-500'}">Rev. ${r.label} ${late ? '• Atrasada' : '• Hoje'}</span>
                           </div>
-                          <p class="text-xs text-slate-600 dark:text-slate-300 truncate">${t.name}</p>
+                          <p class="text-xs text-slate-600 dark:text-slate-300 truncate">${escapeHTML(t.name)}</p>
                         </div>
                         <button onclick="completeReview('${r.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">Revisar ✓</button>
                       </div>
@@ -1672,7 +2165,7 @@
                 ${nextSub ? `
                   <div class="flex items-center gap-2.5 mt-3 mb-2">
                     <span class="w-3.5 h-3.5 rounded-full" style="background:${nextSub.color}"></span>
-                    <h4 class="font-bold text-base">${nextSub.name}</h4>
+                    <h4 class="font-bold text-base">${escapeHTML(nextSub.name)}</h4>
                   </div>
                   <p class="text-xs text-slate-500 mb-4">Sessão sugerida: <strong>${formatMinutes(nextBlock.minutes)}</strong> • ${nextSub.badge || ''}</p>
                 ` : `<p class="text-xs text-slate-500 mt-3">Configure seu ciclo em Planejamento.</p>`}
@@ -1929,7 +2422,6 @@
     function renderSubjects(el, plan) {
       el.innerHTML = `
         <div class="space-y-5 fade-in">
-          <!-- Nova Disciplina -->
           <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <form onsubmit="handleAddSubject(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
               <input id="ns-name" type="text" required placeholder="+ Nova Disciplina (ex: Legislação Institucional)" class="sm:col-span-5 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
@@ -1939,7 +2431,6 @@
             </form>
           </div>
 
-          <!-- Lista em Acordeão -->
           <div class="space-y-3">
             ${plan.subjects.map(sub => {
               const totalT = sub.topics.length;
@@ -1959,8 +2450,8 @@
                     <div onclick="openAccordions['${sub.id}']=!openAccordions['${sub.id}']; renderView();" class="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                       <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
-                          <h4 class="font-bold text-sm sm:text-base">${sub.name}</h4>
-                          ${sub.badge ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${sub.badge}</span>` : ''}
+                          <h4 class="font-bold text-sm sm:text-base">${escapeHTML(sub.name)}</h4>
+                          ${sub.badge ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHTML(sub.badge)}</span>` : ''}
                         </div>
                         <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mt-1">
                           <span><strong>${formatMinutes(mins)}</strong> estudadas</span>
@@ -1968,8 +2459,10 @@
                           <span>• <strong>${doneT}/${totalT}</strong> tópicos (${pct}%)</span>
                         </div>
                       </div>
-                      <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                      <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
                         <button onclick="startStudyFor('${sub.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white text-xs font-bold transition-colors">Estudar</button>
+                        <button onclick="openEditSubjectModal('${sub.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-800" title="Editar disciplina"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                        <button onclick="deleteSubject('${sub.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10" title="Excluir disciplina"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                         <button onclick="openAccordions['${sub.id}']=!openAccordions['${sub.id}']; renderView();" class="p-1.5 text-slate-400">
                           <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-5 h-5"></i>
                         </button>
@@ -1987,7 +2480,7 @@
                               <div class="flex items-center gap-3 min-w-0 flex-1">
                                 <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleTopic('${sub.id}','${t.id}')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer" />
                                 <div class="min-w-0">
-                                  <div class="text-sm font-medium ${t.completed ? 'line-through text-slate-400' : ''}">${t.name}</div>
+                                  <div class="text-sm font-medium ${t.completed ? 'line-through text-slate-400' : ''}">${escapeHTML(t.name)}</div>
                                   <div class="text-[11px] text-slate-400">${tRevs} revisões • ${tQ} questões</div>
                                 </div>
                               </div>
@@ -1999,6 +2492,8 @@
                                 </select>
                                 <button onclick="openStudyModal({subjectId:'${sub.id}',topicId:'${t.id}'})" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-500 hover:text-white text-slate-500" title="Registrar Estudo"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
                                 <button onclick="startStudyFor('${sub.id}','${t.id}')" class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500 hover:text-white" title="Cronometrar Tópico"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>
+                                <button onclick="openEditTopicModal('${sub.id}','${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-500" title="Renomear tópico"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                <button onclick="deleteTopic('${sub.id}','${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500" title="Excluir tópico"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                               </div>
                             </div>
                           `;
@@ -2030,12 +2525,60 @@
       });
       saveState(); showToast('Disciplina adicionada!', 'success'); renderView();
     }
+    function openEditSubjectModal(subId) {
+      const sub = getSub(getPlan(), subId);
+      document.getElementById('es-id').value = sub.id;
+      document.getElementById('es-name').value = sub.name;
+      document.getElementById('es-badge').value = sub.badge || '';
+      document.getElementById('es-color').value = sub.color || '#10b981';
+      openModal('edit-subject-modal');
+    }
+    function handleUpdateSubject(e) {
+      e.preventDefault();
+      const sub = getSub(getPlan(), document.getElementById('es-id').value);
+      sub.name = document.getElementById('es-name').value.trim();
+      sub.badge = document.getElementById('es-badge').value.trim();
+      sub.color = document.getElementById('es-color').value;
+      saveState(); closeModal('edit-subject-modal'); showToast('Disciplina atualizada!', 'success'); renderView();
+    }
+    function deleteSubject(subId) {
+      const plan = getPlan();
+      if (plan.subjects.length <= 1) {
+        showToast('Mantenha pelo menos 1 disciplina no plano.', 'info');
+        return;
+      }
+      openConfirm('Excluir disciplina?', 'Os tópicos e blocos do ciclo desta disciplina serão removidos.', () => {
+        plan.subjects = plan.subjects.filter(s => s.id !== subId);
+        plan.cycleBlocks = (plan.cycleBlocks || []).filter(b => b.subjectId !== subId);
+        saveState(); showToast('Disciplina removida.', 'info'); renderView();
+      });
+    }
     function handleAddTopic(e, subId) {
       e.preventDefault();
       const inp = document.getElementById('nt-' + subId);
       const sub = getSub(getPlan(), subId);
       sub.topics.push({ id: uid(), name: inp.value.trim(), completed: false, mastery: 'medium' });
       saveState(); renderView();
+    }
+    function openEditTopicModal(subId, topId) {
+      const top = getTop(getPlan(), subId, topId);
+      document.getElementById('et-sub-id').value = subId;
+      document.getElementById('et-top-id').value = topId;
+      document.getElementById('et-name').value = top.name;
+      openModal('edit-topic-modal');
+    }
+    function handleUpdateTopic(e) {
+      e.preventDefault();
+      const top = getTop(getPlan(), document.getElementById('et-sub-id').value, document.getElementById('et-top-id').value);
+      top.name = document.getElementById('et-name').value.trim();
+      saveState(); closeModal('edit-topic-modal'); showToast('Tópico atualizado!', 'success'); renderView();
+    }
+    function deleteTopic(subId, topId) {
+      openConfirm('Excluir tópico?', 'Deseja remover este tópico do edital?', () => {
+        const sub = getSub(getPlan(), subId);
+        sub.topics = sub.topics.filter(t => t.id !== topId);
+        saveState(); showToast('Tópico removido.', 'info'); renderView();
+      });
     }
     function toggleTopic(subId, topId) {
       const t = getTop(getPlan(), subId, topId);
@@ -2101,7 +2644,7 @@
                         <span class="inline-flex items-center gap-1.5 text-xs font-bold"><span class="w-2.5 h-2.5 rounded-full" style="background:${s.color}"></span>${s.name}</span>
                         <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-500">Rev. ${r.label}</span>
                       </div>
-                      <h4 class="font-bold text-sm mb-1">${t.name}</h4>
+                      <h4 class="font-bold text-sm mb-1">${escapeHTML(t.name)}</h4>
                       <p class="text-xs text-slate-500">Data: ${formatDateBR(r.dueDate)}</p>
                     </div>
                     <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
@@ -2154,13 +2697,30 @@
 
     function scheduleManualReview() {
       const plan = getPlan();
-      const sub = plan.subjects[0];
-      if (!sub) return;
+      if (!plan.subjects.length) return;
+      const subSel = document.getElementById('rev-sub');
+      subSel.innerHTML = plan.subjects.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
+      populateTopics('rev-sub', 'rev-topic');
+      document.getElementById('rev-label').value = '1d';
+      document.getElementById('rev-date').value = getLocalDateStr(0);
+      openModal('review-modal');
+    }
+
+    function handleSaveManualReview(e) {
+      e.preventDefault();
+      const plan = getPlan();
       plan.reviews.push({
-        id: uid(), subjectId: sub.id, topicId: sub.topics[0]?.id || '',
-        label: '1d', dueDate: getLocalDateStr(0), completed: false
+        id: uid(),
+        subjectId: document.getElementById('rev-sub').value,
+        topicId: document.getElementById('rev-topic').value || '',
+        label: document.getElementById('rev-label').value,
+        dueDate: document.getElementById('rev-date').value,
+        completed: false
       });
-      saveState(); showToast('Revisão manual agendada para hoje!', 'success'); renderView();
+      saveState();
+      closeModal('review-modal');
+      showToast('Revisão agendada com sucesso!', 'success');
+      renderView();
     }
 
     /* =====================================================================
@@ -2209,7 +2769,7 @@
                   const pct = Math.round((s.correct / Math.max(1, s.totalQ)) * 100);
                   return `
                     <tr>
-                      <td class="px-4 py-3 font-bold">${s.name}<div class="text-[11px] font-normal text-slate-400">${s.notes || ''}</div></td>
+                      <td class="px-4 py-3 font-bold">${escapeHTML(s.name)}<div class="text-[11px] font-normal text-slate-400">${escapeHTML(s.notes || '')}</div></td>
                       <td class="px-4 py-3">${formatDateBR(s.date)}</td>
                       <td class="px-4 py-3 font-semibold">${s.correct}/${s.totalQ}</td>
                       <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full font-bold ${pct >= 75 ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">${pct}%</span></td>
@@ -2262,15 +2822,6 @@
       const plan = getPlan();
       plan.simulados = plan.simulados.filter(s => s.id !== id);
       saveState(); renderView();
-    }
-
-    function escapeHTML(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
     }
 
     /* =====================================================================
@@ -2355,10 +2906,11 @@
               <option value="pending" ${videoFilterStatus === 'pending' ? 'selected' : ''}>Em andamento</option>
               <option value="watched" ${videoFilterStatus === 'watched' ? 'selected' : ''}>Assistidas</option>
             </select>
-            <input type="text" value="${escapeHTML(videoSearch)}" oninput="videoSearch=this.value; renderView();" placeholder="Buscar por título ou palavra nas anotações..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none" />
+            <input type="text" value="${escapeHTML(videoSearch)}" oninput="videoSearch=this.value; updateVideoGridOnly();" placeholder="Buscar por título ou palavra nas anotações..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none" />
           </div>
 
           <!-- Grade de Videoaulas Salvas -->
+          <div id="video-grid-container">
           ${filtered.length === 0 ? `
             <div class="p-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
               <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 mx-auto flex items-center justify-center text-slate-400">
@@ -2412,8 +2964,75 @@
               }).join('')}
             </div>
           `}
+          </div>
         </div>
       `;
+    }
+
+    function updateVideoGridOnly() {
+      const box = document.getElementById('video-grid-container');
+      if (!box) return;
+      const plan = getPlan();
+      const filtered = (plan.videos || []).filter(v => {
+        if (videoFilterSub !== 'all' && v.subjectId !== videoFilterSub) return false;
+        if (videoFilterStatus === 'watched' && !v.watched) return false;
+        if (videoFilterStatus === 'pending' && v.watched) return false;
+        if (videoSearch) {
+          const q = videoSearch.toLowerCase();
+          const inTitle = (v.title || '').toLowerCase().includes(q);
+          const inNotes = (v.notes || '').toLowerCase().includes(q);
+          const inTop = getTop(plan, v.subjectId, v.topicId).name.toLowerCase().includes(q);
+          if (!inTitle && !inNotes && !inTop) return false;
+        }
+        return true;
+      }).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+      box.innerHTML = filtered.length === 0 ? `
+        <div class="p-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+          <p class="text-sm font-semibold">Nenhuma videoaula encontrada</p>
+        </div>
+      ` : `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${filtered.map(v => {
+            const sub = getSub(plan, v.subjectId);
+            const top = getTop(plan, v.subjectId, v.topicId);
+            const isSelected = v.id === activeVideoId;
+            const hasNotes = (v.notes || '').trim().length > 0;
+            return `
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border overflow-hidden shadow-sm flex flex-col transition-all ${isSelected ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'}">
+                <div onclick="openVideoWorkspace('${v.id}')" class="relative aspect-video bg-slate-900 cursor-pointer group overflow-hidden">
+                  <img src="https://img.youtube.com/vi/${v.ytId}/mqdefault.jpg" alt="${escapeHTML(v.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90" />
+                  <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 flex items-center justify-center transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-emerald-500/95 text-white flex items-center justify-center shadow-lg">
+                      <i data-lucide="play" class="w-5 h-5 ml-0.5"></i>
+                    </div>
+                  </div>
+                  <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold text-white shadow" style="background:${sub.color}">${escapeHTML(sub.name)}</span>
+                  ${v.watched ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500 text-white shadow">✓ Assistida</span>` : ''}
+                </div>
+                <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <h4 onclick="openVideoWorkspace('${v.id}')" class="font-bold text-sm line-clamp-2 cursor-pointer hover:text-emerald-500 transition-colors">${escapeHTML(v.title)}</h4>
+                    <p class="text-[11px] text-slate-500 truncate mt-1">${escapeHTML(top.name)}</p>
+                    ${hasNotes ? `<p class="text-xs text-slate-400 mt-2 line-clamp-2 italic bg-slate-50 dark:bg-slate-800/60 p-2 rounded-lg border border-slate-100 dark:border-slate-800">"${escapeHTML(v.notes)}"</p>` : ''}
+                  </div>
+                  <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800">
+                    <button onclick="openVideoWorkspace('${v.id}')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                      <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
+                      <span>${hasNotes ? 'Abrir Aula & Notas' : 'Assistir & Anotar'}</span>
+                    </button>
+                    <div class="flex items-center gap-1">
+                      <button onclick="toggleVideoWatched('${v.id}')" class="p-1.5 rounded-lg ${v.watched ? 'text-emerald-500 bg-emerald-500/10' : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}"><i data-lucide="check-circle-2" class="w-4 h-4"></i></button>
+                      <button onclick="deleteVideo('${v.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      lucide.createIcons();
     }
 
     function renderActiveVideoWorkspace(plan, v) {
@@ -2710,9 +3329,10 @@
                 <option value="all">Todas as Disciplinas</option>
                 ${plan.subjects.map(s => `<option value="${s.id}" ${fcFilterSub === s.id ? 'selected' : ''}>${escapeHTML(s.name)}</option>`).join('')}
               </select>
-              <input type="text" value="${escapeHTML(fcSearch)}" oninput="fcSearch=this.value; renderView();" placeholder="Buscar na frente ou verso dos cartões..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none" />
+              <input type="text" value="${escapeHTML(fcSearch)}" oninput="fcSearch=this.value; updateFlashcardListOnly();" placeholder="Buscar na frente ou verso dos cartões..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none" />
             </div>
 
+            <div id="fc-list-container">
             ${filtered.length === 0 ? `
               <div class="p-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500">
                 Nenhum flashcard cadastrado com esse filtro. Crie seu primeiro cartão acima!
@@ -2741,9 +3361,55 @@
                 }).join('')}
               </div>
             `}
+            </div>
           </div>
         </div>
       `;
+    }
+
+    function updateFlashcardListOnly() {
+      const box = document.getElementById('fc-list-container');
+      if (!box) return;
+      const plan = getPlan();
+      const today = getLocalDateStr(0);
+      const filtered = (plan.flashcards || []).filter(c => {
+        if (fcFilterSub !== 'all' && c.subjectId !== fcFilterSub) return false;
+        if (fcSearch) {
+          const q = fcSearch.toLowerCase();
+          if (!(c.front || '').toLowerCase().includes(q) && !(c.back || '').toLowerCase().includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+
+      box.innerHTML = filtered.length === 0 ? `
+        <div class="p-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500">
+          Nenhum flashcard cadastrado com esse filtro.
+        </div>
+      ` : `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${filtered.map(c => {
+            const sub = getSub(plan, c.subjectId);
+            const isDue = !c.dueDate || c.dueDate <= today;
+            return `
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold"><span class="w-2 h-2 rounded-full" style="background:${sub.color}"></span>${escapeHTML(sub.name)}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isDue ? 'bg-indigo-500/15 text-indigo-500' : 'bg-emerald-500/15 text-emerald-500'}">${isDue ? 'Revisar hoje' : 'Próx: ' + formatDateBR(c.dueDate)}</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 whitespace-pre-line">${escapeHTML(c.front)}</p>
+                  <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 whitespace-pre-line">${escapeHTML(c.back)}</div>
+                </div>
+                <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <button onclick="editFlashcard('${c.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold hover:text-emerald-500">Editar</button>
+                  <button onclick="deleteFlashcard('${c.id}')" class="p-1.5 text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      lucide.createIcons();
     }
 
     function renderFlashcardStudyMode(el, plan) {
@@ -2937,53 +3603,69 @@
      * ===================================================================== */
     let histSub = 'all', histCat = 'all', histSearch = '';
 
-    function renderHistory(el, plan) {
+    function buildHistoryListHTML(plan) {
       const list = plan.sessions
         .filter(s => (histSub === 'all' || s.subjectId === histSub) && (histCat === 'all' || s.category === histCat) && (!histSearch || (s.notes || '').toLowerCase().includes(histSearch) || getTop(plan, s.subjectId, s.topicId).name.toLowerCase().includes(histSearch)))
         .sort((a, b) => b.date.localeCompare(a.date));
 
+      if (list.length === 0) {
+        return `<div class="p-10 text-center text-sm text-slate-500 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">Nenhum registro encontrado.</div>`;
+      }
+
+      return list.map(s => {
+        const sub = getSub(plan, s.subjectId);
+        const top = getTop(plan, s.subjectId, s.topicId);
+        const tot = (s.qCorrect || 0) + (s.qWrong || 0);
+        const acc = tot > 0 ? Math.round((s.qCorrect / tot) * 100) : null;
+        return `
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="w-2.5 h-2.5 rounded-full" style="background:${sub.color}"></span>
+                <span class="font-bold text-sm">${escapeHTML(sub.name)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">${escapeHTML(s.category)}</span>
+                <span class="text-xs text-slate-400">• ${formatDateBR(s.date)}</span>
+              </div>
+              <div class="text-xs font-medium text-slate-600 dark:text-slate-300">${escapeHTML(top.name)}</div>
+              ${s.notes ? `<div class="text-xs text-slate-400 italic mt-0.5">"${escapeHTML(s.notes)}"</div>` : ''}
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="text-right">
+                <div class="font-extrabold text-sm text-emerald-600 dark:text-emerald-400">${formatMinutes(s.minutes)}</div>
+                <div class="text-[11px] text-slate-500">${acc !== null ? `${s.qCorrect}✓ ${s.qWrong}✗ (${acc}%)` : 'Sem questões'}</div>
+              </div>
+              <button onclick="openEditSessionModal('${s.id}')" class="p-1.5 text-slate-400 hover:text-indigo-500" title="Editar registro"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+              <button onclick="deleteSession('${s.id}')" class="p-1.5 text-slate-400 hover:text-rose-500" title="Excluir registro"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateHistoryListOnly() {
+      const box = document.getElementById('history-list-container');
+      if (!box) return;
+      box.innerHTML = buildHistoryListHTML(getPlan());
+      lucide.createIcons();
+    }
+
+    function renderHistory(el, plan) {
       el.innerHTML = `
         <div class="space-y-5 fade-in">
           <div class="flex flex-wrap gap-3">
             <select onchange="histSub=this.value; renderView();" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none">
               <option value="all">Todas as Disciplinas</option>
-              ${plan.subjects.map(s => `<option value="${s.id}" ${histSub === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
+              ${plan.subjects.map(s => `<option value="${s.id}" ${histSub === s.id ? 'selected' : ''}>${escapeHTML(s.name)}</option>`).join('')}
             </select>
             <select onchange="histCat=this.value; renderView();" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none">
               <option value="all">Todas as Categorias</option>
-              ${['Teoria', 'Revisão', 'Questões', 'Lei Seca', 'Jurisprudência', 'Redação'].map(c => `<option value="${c}" ${histCat === c ? 'selected' : ''}>${c}</option>`).join('')}
+              ${['Teoria', 'Aula Presencial', 'Revisão', 'Questões', 'Lei Seca', 'Jurisprudência', 'Redação'].map(c => `<option value="${c}" ${histCat === c ? 'selected' : ''}>${c}</option>`).join('')}
             </select>
-            <input type="text" value="${histSearch}" oninput="histSearch=this.value.toLowerCase(); renderView();" placeholder="Buscar tópico ou anotação..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none" />
+            <input type="text" value="${escapeHTML(histSearch)}" oninput="histSearch=this.value.toLowerCase(); updateHistoryListOnly();" placeholder="Buscar tópico ou anotação..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none" />
           </div>
 
-          <div class="space-y-2.5">
-            ${list.length === 0 ? `<div class="p-10 text-center text-sm text-slate-500 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">Nenhum registro encontrado.</div>` : list.map(s => {
-              const sub = getSub(plan, s.subjectId);
-              const top = getTop(plan, s.subjectId, s.topicId);
-              const tot = (s.qCorrect || 0) + (s.qWrong || 0);
-              const acc = tot > 0 ? Math.round((s.qCorrect / tot) * 100) : null;
-              return `
-                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                      <span class="w-2.5 h-2.5 rounded-full" style="background:${sub.color}"></span>
-                      <span class="font-bold text-sm">${sub.name}</span>
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">${s.category}</span>
-                      <span class="text-xs text-slate-400">• ${formatDateBR(s.date)}</span>
-                    </div>
-                    <div class="text-xs font-medium text-slate-600 dark:text-slate-300">${top.name}</div>
-                    ${s.notes ? `<div class="text-xs text-slate-400 italic mt-0.5">"${s.notes}"</div>` : ''}
-                  </div>
-                  <div class="flex items-center gap-4 shrink-0">
-                    <div class="text-right">
-                      <div class="font-extrabold text-sm text-emerald-600 dark:text-emerald-400">${formatMinutes(s.minutes)}</div>
-                      <div class="text-[11px] text-slate-500">${acc !== null ? `${s.qCorrect}✓ ${s.qWrong}✗ (${acc}%)` : 'Sem questões'}</div>
-                    </div>
-                    <button onclick="deleteSession('${s.id}')" class="p-1.5 text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                  </div>
-                </div>
-              `;
-            }).join('')}
+          <div id="history-list-container" class="space-y-2.5">
+            ${buildHistoryListHTML(plan)}
           </div>
         </div>
       `;
@@ -3127,11 +3809,11 @@
             <form onsubmit="handleSavePlanSettings(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nome do Plano</label>
-                <input id="set-name" type="text" value="${plan.name}" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+                <input id="set-name" type="text" value="${escapeHTML(plan.name)}" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Órgão / Banca</label>
-                <input id="set-org" type="text" value="${plan.org || ''}" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+                <input id="set-org" type="text" value="${escapeHTML(plan.org || '')}" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Data da Prova</label>
@@ -3169,6 +3851,7 @@
             <p class="text-xs text-slate-500">Apaga sessões, revisões, simulados e marcações de concluído deste plano, mas <strong>mantém todo o edital verticalizado intacto</strong> para você começar do zero.</p>
             <div class="flex flex-wrap gap-3">
               <button onclick="clearDemoData()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Zerar Registros deste Plano</button>
+              <button onclick="deleteCurrentPlan()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-rose-600 text-white text-xs font-bold">Excluir Este Plano</button>
               <button onclick="restoreDefaults()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Restaurar Editais Padrão</button>
             </div>
           </div>
@@ -3196,6 +3879,20 @@
         plan.subjects.forEach(s => s.topics.forEach(t => t.completed = false));
         plan.cycleBlocks.forEach(b => b.completed = false);
         saveState(); showToast('Registros zerados! Bom início de estudos.', 'success'); navigate('home');
+      });
+    }
+
+    function deleteCurrentPlan() {
+      if (state.plans.length <= 1) {
+        showToast('Você precisa manter pelo menos 1 plano ativo.', 'info');
+        return;
+      }
+      const plan = getPlan();
+      openConfirm('Excluir plano?', `Deseja excluir permanentemente o plano "${plan.name}"?`, () => {
+        if (plan.id === 'plan_presencial' || plan.isPresencial) state.presencialDismissed = true;
+        state.plans = state.plans.filter(p => p.id !== plan.id);
+        state.activePlanId = state.plans[0].id;
+        saveState(); renderPlanSelector(); showToast('Plano excluído.', 'info'); navigate('home');
       });
     }
 
@@ -3232,15 +3929,21 @@
     }
 
     /* =====================================================================
-     * 8. MODAL + ADICIONAR ESTUDO
+     * 8. MODAL + ADICIONAR / EDITAR ESTUDO
      * ===================================================================== */
     function openStudyModal(prefill = {}) {
+      editingSessionId = null;
+      document.getElementById('study-modal-title').textContent = 'Adicionar Registro de Estudo';
+      document.getElementById('study-submit-btn').textContent = 'Salvar Estudo';
+      document.getElementById('st-auto-rev-wrap').classList.remove('hidden');
+
       const plan = getPlan();
       const subSel = document.getElementById('st-subject');
-      subSel.innerHTML = plan.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      subSel.innerHTML = plan.subjects.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
       if (prefill.subjectId) subSel.value = prefill.subjectId;
       populateTopics('st-subject', 'st-topic', prefill.topicId);
 
+      document.getElementById('st-category').value = 'Teoria';
       document.getElementById('st-date').value = getLocalDateStr(0);
       document.getElementById('st-time').value = prefill.time || '01:00';
       document.getElementById('st-pages').value = '';
@@ -3252,12 +3955,39 @@
       openModal('study-modal');
     }
 
+    function openEditSessionModal(sessionId) {
+      const plan = getPlan();
+      const sess = plan.sessions.find(s => s.id === sessionId);
+      if (!sess) return;
+
+      editingSessionId = sessionId;
+      document.getElementById('study-modal-title').textContent = 'Editar Registro de Estudo';
+      document.getElementById('study-submit-btn').textContent = 'Atualizar Registro';
+      document.getElementById('st-auto-rev-wrap').classList.add('hidden');
+
+      const subSel = document.getElementById('st-subject');
+      subSel.innerHTML = plan.subjects.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
+      subSel.value = sess.subjectId;
+      populateTopics('st-subject', 'st-topic', sess.topicId);
+
+      document.getElementById('st-category').value = sess.category || 'Teoria';
+      document.getElementById('st-date').value = sess.date || getLocalDateStr(0);
+      document.getElementById('st-time').value = minutesToHHMM(sess.minutes || 60);
+      document.getElementById('st-pages').value = sess.pages || '';
+      document.getElementById('st-correct').value = sess.qCorrect || 0;
+      document.getElementById('st-wrong').value = sess.qWrong || 0;
+      document.getElementById('st-notes').value = sess.notes || '';
+      document.getElementById('st-complete-topic').checked = !!(sess.topicId && getTop(plan, sess.subjectId, sess.topicId).completed);
+      updateStudyAccBadge();
+      openModal('study-modal');
+    }
+
     function populateTopics(subIdEl, topIdEl, selected = '') {
       const plan = getPlan();
       const sub = getSub(plan, document.getElementById(subIdEl).value);
       const topSel = document.getElementById(topIdEl);
       topSel.innerHTML = (sub.topics || []).length
-        ? sub.topics.map(t => `<option value="${t.id}" ${t.id === selected ? 'selected' : ''}>${t.name}</option>`).join('')
+        ? sub.topics.map(t => `<option value="${t.id}" ${t.id === selected ? 'selected' : ''}>${escapeHTML(t.name)}</option>`).join('')
         : '<option value="">Geral / Sem tópico</option>';
     }
 
@@ -3277,11 +4007,27 @@
       const category = document.getElementById('st-category').value;
       const date = document.getElementById('st-date').value;
       const [hh, mm] = document.getElementById('st-time').value.split(':').map(Number);
-      const minutes = (hh * 60) + mm;
+      const minutes = Math.max(1, (hh * 60) + mm);
       const qCorrect = Number(document.getElementById('st-correct').value) || 0;
       const qWrong = Number(document.getElementById('st-wrong').value) || 0;
       const pages = document.getElementById('st-pages').value.trim();
       const notes = document.getElementById('st-notes').value.trim();
+
+      if (editingSessionId) {
+        const existing = plan.sessions.find(s => s.id === editingSessionId);
+        if (existing) {
+          Object.assign(existing, { subjectId, topicId, category, minutes, date, qCorrect, qWrong, pages, notes });
+        }
+        if (document.getElementById('st-complete-topic').checked && topicId) {
+          getTop(plan, subjectId, topicId).completed = true;
+        }
+        editingSessionId = null;
+        saveState();
+        closeModal('study-modal');
+        showToast('Registro atualizado!', 'success');
+        renderView();
+        return;
+      }
 
       plan.sessions.push({ id: uid(), subjectId, topicId, category, minutes, date, qCorrect, qWrong, pages, notes });
 
@@ -3306,7 +4052,9 @@
     window.addEventListener('DOMContentLoaded', () => {
       applyTheme();
       renderPlanSelector();
+      loadPersistedTimerState();
       syncFocusTimerSelects();
+      updateTimerDisplays();
       navigate('home');
     });
   </script>
@@ -3464,6 +4212,7 @@
               try {
                 const parsed = JSON.parse(cloudData.payload);
                 if (parsed && Array.isArray(parsed.plans) && parsed.plans.length) {
+                  ensurePresencialPlan(parsed);
                   state = parsed;
                   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                   applyTheme();
