@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PASSEI.Pessoal — Plataforma de Estudos para Concursos</title>
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f172a">
+<link rel="apple-touch-icon" href="/icon-192.png">
 
   <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,9 +43,137 @@
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes entryFadeUp {
+  0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-entry {
+  animation: entryFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+#entry-gate.gate-hidden {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
   </style>
 </head>
 <body class="bg-[#f8fafc] text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-500/25">
+  <!-- ===================================================================== -->
+<!-- TELA DE ENTRADA / LOGIN GOOGLE                                        -->
+<!-- ===================================================================== -->
+<div id="entry-gate" class="fixed inset-0 z-[100] bg-[#070b14] text-white flex flex-col items-center justify-center p-6 overflow-hidden">
+  <!-- Efeitos de luz no fundo -->
+  <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-teal-600/10 blur-3xl pointer-events-none"></div>
+
+  <div class="relative w-full max-w-md flex flex-col items-center text-center animate-entry">
+    <!-- Ícone -->
+    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-2xl shadow-emerald-500/25 mb-5">
+      <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
+      </svg>
+    </div>
+
+    <!-- Marca -->
+    <h1 class="text-3xl font-extrabold tracking-tight text-white">
+      PASSEI<span class="text-emerald-400">.Pessoal</span>
+    </h1>
+    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mt-1">
+      Disciplina • Guerra • Aprovação
+    </span>
+
+    <!-- Card da Frase Motivacional -->
+    <div class="w-full mt-7 p-5 rounded-2xl bg-slate-900/80 border border-slate-800/90 backdrop-blur-md shadow-xl">
+      <p id="entry-quote-text" class="text-sm sm:text-base font-semibold text-slate-100 leading-relaxed italic">
+        "Queimem os barcos!"
+      </p>
+      <p id="entry-quote-author" class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mt-2.5">
+        — Hernán Cortés
+      </p>
+    </div>
+
+    <!-- Estado: Verificando sessão -->
+    <div id="entry-loading" class="mt-7 flex flex-col items-center gap-2.5">
+      <div class="w-6 h-6 border-2 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin"></div>
+      <span class="text-xs text-slate-400 font-medium">Preparando seu QG de estudos...</span>
+    </div>
+
+    <!-- Estado: Botões de Entrada (aparecem se não estiver logado) -->
+    <div id="entry-actions" class="hidden w-full mt-7 space-y-3">
+      <button onclick="window.firebaseBridge?.signInWithGoogle()" class="w-full py-3.5 px-5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-bold text-sm shadow-lg flex items-center justify-center gap-3 transition-all active:scale-[0.98]">
+        <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+        <span>Entrar com Google</span>
+      </button>
+
+      <button onclick="window.entryGate?.dismiss()" class="w-full py-2 text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors">
+        Continuar sem conta (Modo Offline)
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const QUOTES = [
+      { text: 'Queimem os barcos!', author: 'Hernán Cortés' },
+      { text: 'Existem pessoas dependentes de você.', author: 'Missão & Dever' },
+      { text: 'Os ideais são pacíficos. A história é violenta.', author: 'Corações de Ferro (Fury)' },
+      { text: 'Não importa o quão forte você bate, mas o quanto você aguenta apanhar e continuar seguindo em frente.', author: 'Rocky Balboa' },
+      { text: 'Ninguém vai bater tão forte quanto a vida. É assim que se vence.', author: 'Rocky Balboa' },
+      { text: 'Se você sabe o seu valor, vá lá e conquiste o que merece.', author: 'Rocky Balboa' },
+      { text: 'Um passo de cada vez. Um soco de cada vez. Um round de cada vez.', author: 'Creed' },
+      { text: 'O único oponente de verdade é o cara que você vê no espelho.', author: 'Creed' },
+      { text: 'Cada vez que você entra no ringue, você está provando que não é um erro.', author: 'Creed' },
+      { text: 'Não pare quando estiver cansado. Pare quando tiver terminado.', author: 'David Goggins' },
+      // Filmes (Rocky, Creed, Gladiador, Batman, 300, etc.)
+      { text: 'Não há amanhã!', author: 'Apollo Creed (Rocky III)' },
+      { text: 'O que fazemos na vida ecoa na eternidade.', author: 'Gladiador' },
+      { text: 'Por que caímos? Para aprendermos a nos levantar.', author: 'Batman Begins' },
+      { text: 'A sorte favorece os audazes.', author: 'John Wick / Virgílio' },
+      { text: 'Sem recuar, sem render-se. Essa é a lei espartana.', author: '300' },
+      { text: 'Se você quer alguma coisa, vá lá e lute por ela. Ponto final.', author: 'À Procura da Felicidade' },
+
+      // Mentalidade de Combate & Boxe
+      { text: 'Quanto mais você sua no treinamento, menos você sangra na batalha.', author: 'Doutrina Militar' },
+      { text: 'Disciplina é fazer o que você odeia, mas fazer como se amasse.', author: 'Mike Tyson' },
+      { text: 'Todo mundo tem um plano até levar o primeiro soco na cara.', author: 'Mike Tyson' },
+      { text: 'Não reze por uma vida fácil; reze por forças para suportar uma vida difícil.', author: 'Bruce Lee' },
+      { text: 'Quem quer carregar os barcos?', author: 'David Goggins' },
+
+      // História & Estoicismo
+      { text: 'Se você está atravessando o inferno, continue andando.', author: 'Winston Churchill' },
+      { text: 'A vitória pertence ao mais perseverante.', author: 'Napoleão Bonaparte' },
+      { text: 'Nenhum homem é livre se não for mestre de si mesmo.', author: 'Epicteto' },
+      { text: 'Você tem poder sobre a sua mente — não sobre eventos externos. Perceba isso e encontrará força.', author: 'Marco Aurélio' },
+      { text: 'A glória pertence ao homem que está na arena, com o rosto manchado de poeira, suor e sangue.', author: 'Theodore Roosevelt' },
+      { text: 'Os covardes morrem várias vezes antes de sua morte; o valente experimenta a morte apenas uma vez.', author: 'Júlio César / Shakespeare' },
+    ];
+
+    const pick = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+    document.getElementById('entry-quote-text').textContent = `"${pick.text}"`;
+    document.getElementById('entry-quote-author').textContent = `— ${pick.author}`;
+
+    window.entryGate = {
+      showLogin() {
+        const gate = document.getElementById('entry-gate');
+        if (!gate) return;
+        gate.classList.remove('hidden', 'gate-hidden');
+        document.getElementById('entry-loading')?.classList.add('hidden');
+        document.getElementById('entry-actions')?.classList.remove('hidden');
+      },
+      dismiss(delay = 0) {
+        setTimeout(() => {
+          const gate = document.getElementById('entry-gate');
+          if (!gate) return;
+          gate.classList.add('gate-hidden');
+          setTimeout(() => gate.classList.add('hidden'), 460);
+        }, delay);
+      }
+    };
+  })();
+</script>
 
   <!-- ===================================================================== -->
   <!-- OVERLAY MOBILE                                                        -->
@@ -2671,6 +2802,7 @@
           currentUser = user;
           if (user) {
             startRealtimeSync(user);
+            window.entryGate?.dismiss(1100);
           } else {
             if (unsubSnapshot) {
               unsubSnapshot();
@@ -2678,6 +2810,7 @@
             }
             syncState = 'disconnected';
             updateSyncUI();
+            window.entryGate?.showLogin();
           }
           if (currentView === 'settings') renderView();
         });
@@ -2731,5 +2864,14 @@
 
     updateSyncUI();
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch((err) => {
+        console.log('Erro ao registrar Service Worker:', err);
+      });
+    });
+  }
+</script>
 </body>
 </html>
