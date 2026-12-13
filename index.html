@@ -173,7 +173,12 @@
             const gate = document.getElementById('entry-gate');
             if (!gate) return;
             gate.classList.add('gate-hidden');
-            setTimeout(() => gate.classList.add('hidden'), 460);
+            setTimeout(() => {
+              gate.classList.add('hidden');
+              if (typeof window.maybeOpenOnboardingGuide === 'function') {
+                window.maybeOpenOnboardingGuide();
+              }
+            }, 460);
           }, delay);
         }
       };
@@ -240,9 +245,14 @@
 
     <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5 shrink-0">
       <div id="sidebar-auth-box" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"></div>
-      <button onclick="toggleSidebar(false); openLegalModal();" class="w-full py-1.5 text-[11px] font-medium text-slate-500 hover:text-blue-600 transition-colors">
-        Termos de Uso & Privacidade
-      </button>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button onclick="toggleSidebar(false); openOnboardingGuide(true);" class="flex-1 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-500/10 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-500/20 transition-colors">
+          Guia de Uso
+        </button>
+        <button onclick="toggleSidebar(false); openLegalModal();" class="flex-1 py-1.5 text-[11px] font-medium text-slate-500 hover:text-blue-600 transition-colors">
+          Termos & LGPD
+        </button>
+      </div>
     </div>
   </aside>
 
@@ -305,6 +315,10 @@
           <button onclick="openStudyModal()" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm shadow-blue-600/25 transition-all active:scale-95">
             <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
             <span class="hidden sm:inline">Registrar</span>
+          </button>
+
+          <button onclick="openOnboardingGuide(true)" title="Guia rápido de como usar" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
+            <i data-lucide="help-circle" class="w-4 h-4"></i>
           </button>
 
           <button onclick="toggleTheme()" title="Alternar Tema Claro/Escuro" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
@@ -823,6 +837,57 @@
     </div>
   </div>
 
+  <!-- MODAL: GUIA INTERATIVO PARA NOVOS USUÁRIOS -->
+  <div id="guide-modal" onclick="if(event.target===this) closeOnboardingGuide();" class="fixed inset-0 z-[68] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-[#121622] border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden my-auto fade-in">
+      <!-- Topo com progresso -->
+      <div class="px-6 pt-5 pb-4 bg-gradient-to-br from-[#0f172a] via-[#152242] to-[#1d356b] text-white relative">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="guide-step-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">Passo 1 de 5</span>
+          <button onclick="closeOnboardingGuide()" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10" title="Fechar guia">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div id="guide-icon-box" class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-amber-300 shrink-0">
+            <i data-lucide="compass" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 id="guide-title" class="text-lg sm:text-xl font-extrabold tracking-tight leading-snug">Bem-vindo à sua Central</h2>
+            <p id="guide-subtitle" class="text-xs text-blue-100/80 mt-0.5">Configure seu foco em segundos</p>
+          </div>
+        </div>
+
+        <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden mt-4">
+          <div id="guide-progress-bar" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width:20%"></div>
+        </div>
+      </div>
+
+      <!-- Conteúdo do Passo -->
+      <div id="guide-body" class="p-6 space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed min-h-[210px]"></div>
+
+      <!-- Rodapé de Navegação -->
+      <div class="px-6 py-4 bg-slate-50 dark:bg-[#0d1018] border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <button onclick="closeOnboardingGuide()" class="text-xs font-semibold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
+          Pular guia
+        </button>
+
+        <div id="guide-dots" class="flex items-center gap-1.5"></div>
+
+        <div class="flex items-center gap-2">
+          <button id="guide-prev-btn" onclick="stepOnboardingGuide(-1)" class="hidden px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">
+            Voltar
+          </button>
+          <button id="guide-next-btn" onclick="stepOnboardingGuide(1)" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm shadow-blue-600/25 flex items-center gap-1.5">
+            <span>Próximo</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TOASTS -->
   <div id="toast-container" class="fixed top-20 right-5 z-[70] flex flex-col gap-2 max-w-sm"></div>
 
@@ -868,6 +933,154 @@
 
     const STORAGE_KEY = 'passei_pessoal_v2';
     const TIMER_STORAGE_KEY = 'passei_pessoal_timer_v1';
+    const GUIDE_SEEN_KEY = 'passei_pessoal_guide_seen_v1';
+
+    let guideCurrentStep = 0;
+    let isBrandNewUser = false;
+
+    const GUIDE_STEPS = [
+      {
+        icon: 'compass',
+        title: '1. Escolha sua Trilha (Foco Ativo)',
+        subtitle: 'Seus editais já começam limpos, prontos do zero',
+        body: `
+          <p>No topo da tela, toque na pílula <strong>Foco</strong> para alternar entre suas trilhas de estudo ou criar um plano personalizado para qualquer concurso.</p>
+          <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 space-y-1.5 text-xs">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span><strong>PMPE / CFO PMBA:</strong> edital verticalizado pronto e zerado.</span></div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-500"></span><span><strong>Curso Presencial:</strong> lançamento rápido das 2 aulas diárias direto no Painel.</span></div>
+          </div>
+        `
+      },
+      {
+        icon: 'list-checks',
+        title: '2. Controle o Edital e o Ciclo',
+        subtitle: 'Saiba exatamente o que estudar sem perder tempo',
+        body: `
+          <p>Use a aba <strong>Edital</strong> para abrir cada disciplina, marcar tópicos concluídos, definir seu nível de dificuldade (🔴 🟡 🟢) e adicionar ou renomear assuntos.</p>
+          <p>Na aba <strong>Ciclo & Grade</strong>, o sistema distribui sua carga horária semanal automaticamente de acordo com o peso e a dificuldade de cada matéria — ou deixa você montar sua grade de segunda a domingo.</p>
+        `
+      },
+      {
+        icon: 'timer',
+        title: '3. Cronômetro em 2º Plano & Registro',
+        subtitle: 'Conte o tempo líquido mesmo saindo do app',
+        body: `
+          <p>Clique em <strong>Cronômetro</strong> no topo para abrir o Modo Foco (<strong>Livre</strong> ou <strong>Pomodoro</strong> com pausas automáticas e som ambiente).</p>
+          <p><strong>Funciona em 2º plano:</strong> se você bloquear a tela, abrir outro aplicativo ou fechar a aba, o tempo continua rodando certinho. Ao finalizar, o tempo já vai preenchido no formulário de <strong>Registrar Estudo</strong> junto com questões certas/erradas e anotações.</p>
+        `
+      },
+      {
+        icon: 'layers',
+        title: '4. Revisões, Videoaulas & Flashcards',
+        subtitle: 'Memorização ativa tudo no mesmo lugar',
+        body: `
+          <ul class="space-y-2 list-none">
+            <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-amber-400 font-bold">•</span><span><strong>Revisões:</strong> ao salvar um estudo, o app agenda revisões de 1d, 7d e 30d automaticamente.</span></li>
+            <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-amber-400 font-bold">•</span><span><strong>Aulas & Notas:</strong> cole links do YouTube para assistir aqui dentro com caderno de anotações ao lado.</span></li>
+            <li class="flex items-start gap-2"><span class="text-blue-600 dark:text-amber-400 font-bold">•</span><span><strong>Flashcards:</strong> crie baralhos Frente/Verso com repetição espaçada (algoritmo SM-2).</span></li>
+          </ul>
+        `
+      },
+      {
+        icon: 'cloud',
+        title: '5. Modo Offline ou Nuvem (Google)',
+        subtitle: 'Seus dados ficam seguros do jeito que você preferir',
+        body: `
+          <p><strong>Sem conta (Offline):</strong> tudo fica salvo automaticamente neste aparelho e este guia <strong>não aparecerá de novo</strong>. Você pode baixar cópias de segurança em JSON na aba <em>Ajustes</em>.</p>
+          <p><strong>Com conta Google:</strong> seus estudos, anotações, flashcards e até o cronômetro ficam sincronizados em tempo real entre celular, tablet e computador.</p>
+          <p class="text-[11px] text-slate-400 pt-1">Dica: sempre que quiser rever este guia, toque no ícone <strong>(?)</strong> no topo da tela.</p>
+        `
+      }
+    ];
+
+    function hasSeenGuideLocally() {
+      try {
+        return localStorage.getItem(GUIDE_SEEN_KEY) === 'true';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function markGuideAsSeen(syncToCloud = true) {
+      try {
+        localStorage.setItem(GUIDE_SEEN_KEY, 'true');
+      } catch (e) {}
+      if (state) {
+        state.guideSeen = true;
+        if (syncToCloud) saveState();
+      }
+    }
+
+    function renderOnboardingGuideStep() {
+      const total = GUIDE_STEPS.length;
+      const step = GUIDE_STEPS[guideCurrentStep] || GUIDE_STEPS[0];
+      const pct = Math.round(((guideCurrentStep + 1) / total) * 100);
+
+      document.getElementById('guide-step-pill').textContent = `Passo ${guideCurrentStep + 1} de ${total}`;
+      document.getElementById('guide-title').textContent = step.title;
+      document.getElementById('guide-subtitle').textContent = step.subtitle;
+      document.getElementById('guide-body').innerHTML = step.body;
+      document.getElementById('guide-progress-bar').style.width = `${pct}%`;
+      document.getElementById('guide-icon-box').innerHTML = `<i data-lucide="${step.icon}" class="w-6 h-6"></i>`;
+
+      const prevBtn = document.getElementById('guide-prev-btn');
+      const nextBtn = document.getElementById('guide-next-btn');
+      prevBtn.classList.toggle('hidden', guideCurrentStep === 0);
+
+      if (guideCurrentStep === total - 1) {
+        nextBtn.innerHTML = '<span>Começar a Estudar</span><i data-lucide="check" class="w-3.5 h-3.5"></i>';
+      } else {
+        nextBtn.innerHTML = '<span>Próximo</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>';
+      }
+
+      document.getElementById('guide-dots').innerHTML = GUIDE_STEPS.map((_, idx) => `
+        <button onclick="guideCurrentStep=${idx}; renderOnboardingGuideStep();" aria-label="Ir para passo ${idx + 1}" class="h-2 rounded-full transition-all ${idx === guideCurrentStep ? 'w-5 bg-blue-600' : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-blue-400'}"></button>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function openOnboardingGuide(manual = false) {
+      guideCurrentStep = 0;
+      renderOnboardingGuideStep();
+      openModal('guide-modal');
+      if (!manual) {
+        // Já marca localmente como exibido para nunca travar em loop caso o usuário feche o app
+        try { localStorage.setItem(GUIDE_SEEN_KEY, 'true'); } catch (e) {}
+      }
+    }
+
+    function stepOnboardingGuide(delta) {
+      const next = guideCurrentStep + delta;
+      if (next < 0) return;
+      if (next >= GUIDE_STEPS.length) {
+        closeOnboardingGuide();
+        showToast('Tudo pronto! Bons estudos.', 'success');
+        return;
+      }
+      guideCurrentStep = next;
+      renderOnboardingGuideStep();
+    }
+
+    function closeOnboardingGuide() {
+      markGuideAsSeen(true);
+      closeModal('guide-modal');
+    }
+
+    window.maybeOpenOnboardingGuide = function () {
+      if (hasSeenGuideLocally() || state?.guideSeen) return;
+      const hasAnyProgress = (state?.plans || []).some(p =>
+        (p.sessions && p.sessions.length > 0) ||
+        (p.simulados && p.simulados.length > 0) ||
+        (p.flashcards && p.flashcards.length > 0) ||
+        (p.videos && p.videos.length > 0)
+      );
+      if (!isBrandNewUser && hasAnyProgress) {
+        markGuideAsSeen(false);
+        return;
+      }
+      openOnboardingGuide(false);
+    };
 
     /* =====================================================================
      * 1. UTILITÁRIOS DE DATA, ID, ESCAPE E FORMATAÇÃO
@@ -975,7 +1188,7 @@
       }));
     }
 
-    function buildPMPEPlan(withDemoData = true) {
+    function buildPMPEPlan(withDemoData = false) {
       const subjects = [
         {
           id: 'pmpe_port', name: 'Língua Portuguesa', badge: 'Bloco I • 10q', color: '#3b82f6', weight: 5, difficulty: 3,
@@ -1107,6 +1320,8 @@
         sessions,
         reviews,
         simulados,
+        videos: [],
+        flashcards: [],
         cycleNumber: 1,
         cycleSessionMinutes: 90,
         cycleBlocks: generateCycleBlocks(subjects, 24, 90),
@@ -1122,7 +1337,7 @@
       };
     }
 
-    function buildCFOPMBAPlan(withDemoData = true) {
+    function buildCFOPMBAPlan(withDemoData = false) {
       const subjects = [
         {
           id: 'ba_port', name: 'Língua Portuguesa', badge: '20q • 25%', color: '#3b82f6', weight: 5, difficulty: 3,
@@ -1256,6 +1471,8 @@
         sessions,
         reviews,
         simulados,
+        videos: [],
+        flashcards: [],
         cycleNumber: 1,
         cycleSessionMinutes: 90,
         cycleBlocks: generateCycleBlocks(subjects, 28, 90),
@@ -1397,7 +1614,8 @@
       return {
         theme: 'light',
         activePlanId: 'plan_pmpe',
-        plans: [buildPMPEPlan(true), buildCFOPMBAPlan(true), buildPresencialPlan()]
+        guideSeen: false,
+        plans: [buildPMPEPlan(false), buildCFOPMBAPlan(false), buildPresencialPlan()]
       };
     }
 
@@ -1422,11 +1640,17 @@
               localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
               needsInitialCloudSync = true;
             }
+            if (parsed.guideSeen) {
+              try { localStorage.setItem(GUIDE_SEEN_KEY, 'true'); } catch (e) {}
+            }
             return parsed;
           }
         }
       } catch (e) {}
-      return createDefaultState();
+      isBrandNewUser = true;
+      const fresh = createDefaultState();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh)); } catch (e) {}
+      return fresh;
     }
 
     function saveState() {
@@ -4289,7 +4513,8 @@
               <h3 class="font-bold text-base">Transparência & Privacidade</h3>
               <p class="text-xs text-slate-500 mt-0.5">Consulte nossos Termos de Uso e Política de Privacidade (LGPD).</p>
             </div>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openOnboardingGuide(true)" class="px-3.5 py-2 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-bold hover:bg-blue-600 hover:text-white transition-colors">Rever Guia de Uso</button>
               <button onclick="openLegalModal('terms')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-blue-500">Termos de Uso</button>
               <button onclick="openLegalModal('privacy')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-blue-500">Privacidade</button>
             </div>
@@ -4297,7 +4522,7 @@
 
           <!-- Limpeza / Começar do Zero -->
           <div class="p-6 rounded-2xl bg-amber-500/5 border border-amber-500/20 space-y-3">
-            <h3 class="font-bold text-base text-amber-600 dark:text-amber-400">Zerar Dados de Exemplo (Começar do Zero)</h3>
+            <h3 class="font-bold text-base text-amber-600 dark:text-amber-400">Reiniciar Progresso do Plano</h3>
             <p class="text-xs text-slate-500">Apaga sessões, revisões, simulados e marcações de concluído deste plano, mas <strong>mantém todo o edital verticalizado intacto</strong> para você começar do zero.</p>
             <div class="flex flex-wrap gap-3">
               <button onclick="clearDemoData()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Zerar Registros deste Plano</button>
@@ -4347,9 +4572,11 @@
     }
 
     function restoreDefaults() {
-      openConfirm('Restaurar tudo?', 'Isso restaurará os planos padrão PMPE e CFO PMBA com dados de exemplo.', () => {
+      openConfirm('Restaurar tudo?', 'Isso restaurará os editais padrão (PMPE, CFO PMBA e Curso Presencial) zerados para começar do início.', () => {
         localStorage.removeItem(STORAGE_KEY);
         state = createDefaultState();
+        state.guideSeen = true;
+        try { localStorage.setItem(GUIDE_SEEN_KEY, 'true'); } catch (e) {}
         saveState(); renderPlanSelector(); applyTheme(); navigate('home');
       });
     }
@@ -4674,6 +4901,12 @@
                 if (parsed && Array.isArray(parsed.plans) && parsed.plans.length) {
                   const migrated = ensurePresencialPlan(parsed);
                   state = parsed;
+                  const cloudHasHistory = (state.plans || []).some(p => (p.sessions && p.sessions.length > 0) || (p.simulados && p.simulados.length > 0));
+                  if (state.guideSeen || cloudHasHistory) {
+                    state.guideSeen = true;
+                    try { localStorage.setItem(GUIDE_SEEN_KEY, 'true'); } catch (e) {}
+                    closeModal('guide-modal');
+                  }
                   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                   if (parsed.activeTimer && (parsed.activeTimer.updatedAt || 0) > (globalTimer.updatedAt || 0)) {
                     applyTimerSnapshot(parsed.activeTimer);
