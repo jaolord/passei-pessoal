@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>PASSEI.Pessoal — Plataforma de Estudos para Concursos</title>
+  <title>PASSEI.Pessoal — Central de Estudos</title>
   <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0f172a">
-<link rel="apple-touch-icon" href="/icon-192.png">
+  <meta name="theme-color" content="#090b10">
+  <link rel="apple-touch-icon" href="/icon-192.png">
 
-  <!-- Fonte Inter -->
+  <!-- Tipografia própria: Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,7 +20,10 @@
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
         }
       }
     };
@@ -33,14 +36,16 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
-    .fade-in { animation: fadeIn 0.18s ease-out forwards; }
+    .fade-in { animation: fadeIn 0.2s ease-out forwards; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -59,47 +64,47 @@
     }
   </style>
 </head>
-<body class="bg-[#f8fafc] text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-500/25">
+<body class="bg-[#f4f6fb] text-slate-900 dark:bg-[#090b10] dark:text-slate-100 antialiased selection:bg-blue-600/25">
 
   <!-- ===================================================================== -->
   <!-- TELA DE ENTRADA / LOGIN GOOGLE                                        -->
   <!-- ===================================================================== -->
-  <div id="entry-gate" class="fixed inset-0 z-[100] bg-[#070b14] text-white flex flex-col items-center justify-center p-6 overflow-hidden">
-    <!-- Efeitos de luz no fundo -->
-    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-teal-600/10 blur-3xl pointer-events-none"></div>
+  <div id="entry-gate" class="fixed inset-0 z-[100] bg-[#090b10] text-white flex flex-col items-center justify-center p-6 overflow-hidden">
+    <!-- Halo luminoso próprio (Azul Cobalto + Âmbar) -->
+    <div class="absolute -top-28 -left-24 w-96 h-96 rounded-full bg-blue-600/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-28 -right-24 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
 
     <div class="relative w-full max-w-md flex flex-col items-center text-center animate-entry">
-      <!-- Ícone -->
-      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-2xl shadow-emerald-500/25 mb-5">
-        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
+      <!-- Emblema Geométrico -->
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-900 border border-blue-400/30 flex items-center justify-center text-white shadow-2xl shadow-blue-600/30 mb-5">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8m-4-4h8"/>
         </svg>
       </div>
 
       <!-- Marca -->
       <h1 class="text-3xl font-extrabold tracking-tight text-white">
-        PASSEI<span class="text-emerald-400">.Pessoal</span>
+        <span data-brand-prefix>PASSEI</span><span data-brand-suffix class="text-amber-400">.Pessoal</span>
       </h1>
-      <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mt-1">
-        Disciplina • Guerra • Aprovação
+      <span data-brand-tagline class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 mt-1">
+        Disciplina • Constância • Aprovação
       </span>
 
       <!-- Card da Frase Motivacional -->
-      <div class="w-full mt-7 p-5 rounded-2xl bg-slate-900/80 border border-slate-800/90 backdrop-blur-md shadow-xl">
+      <div class="w-full mt-7 p-5 rounded-2xl bg-[#111522]/90 border border-blue-500/20 backdrop-blur-md shadow-xl">
         <p id="entry-quote-text" class="text-sm sm:text-base font-semibold text-slate-100 leading-relaxed italic">
           "Queimem os barcos!"
         </p>
-        <p id="entry-quote-author" class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mt-2.5">
+        <p id="entry-quote-author" class="text-[11px] font-bold uppercase tracking-wider text-amber-400 mt-2.5">
           — Hernán Cortés
         </p>
       </div>
 
       <!-- Estado: Verificando sessão -->
       <div id="entry-loading" class="mt-7 flex flex-col items-center gap-2.5">
-        <div class="w-6 h-6 border-2 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin"></div>
-        <span class="text-xs text-slate-400 font-medium">Preparando seu QG de estudos...</span>
+        <div class="w-6 h-6 border-2 border-blue-500/30 border-t-blue-400 rounded-full animate-spin"></div>
+        <span class="text-xs text-slate-400 font-medium">Carregando sua central de estudos...</span>
       </div>
 
       <!-- Estado: Botões de Entrada (aparecem se não estiver logado) -->
@@ -176,178 +181,240 @@
   </script>
 
   <!-- ===================================================================== -->
-  <!-- OVERLAY MOBILE                                                        -->
+  <!-- GAVETA MOBILE (APENAS TELAS PEQUENAS)                                 -->
   <!-- ===================================================================== -->
-  <div id="mobile-overlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+  <div id="mobile-overlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-40 hidden md:hidden"></div>
 
-  <!-- ===================================================================== -->
-  <!-- SIDEBAR ESTILO ESTUDEI (FUNDO ESCURO #0f172a + DESTAQUE ESMERALDA)    -->
-  <!-- ===================================================================== -->
-  <aside id="sidebar" class="fixed top-0 left-0 z-50 h-screen w-64 bg-[#0f172a] text-slate-200 border-r border-slate-800/80 flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0">
-    <!-- Marca -->
-    <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800/80 shrink-0">
+  <aside id="sidebar" class="fixed top-0 left-0 z-50 h-screen w-72 bg-white dark:bg-[#10131c] text-slate-800 dark:text-slate-100 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-200 -translate-x-full md:hidden shadow-2xl">
+    <div class="h-16 px-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 shrink-0">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-800 flex items-center justify-center text-white shadow-md shadow-blue-600/20">
+          <i data-lucide="compass" class="w-4 h-4"></i>
         </div>
-        <div>
-          <span class="font-extrabold text-base tracking-tight text-white block leading-none">PASSEI<span class="text-emerald-400">.Pessoal</span></span>
-          <span class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">Alto Rendimento</span>
-        </div>
+        <span class="font-extrabold text-sm tracking-tight"><span data-brand-prefix>PASSEI</span><span data-brand-suffix class="text-blue-600 dark:text-amber-400">.Pessoal</span></span>
       </div>
-      <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-800">
+      <button onclick="toggleSidebar(false)" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
 
-    <!-- SELETOR DE FOCO / PLANO ATIVO (IGUAL AO ESTUDEI) -->
-    <div class="p-3 border-b border-slate-800/80 relative shrink-0">
-      <button onclick="togglePlanDropdown()" class="w-full p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 flex items-center justify-between gap-2 text-left transition-colors">
-        <div class="min-w-0">
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-400 block">Foco Ativo</span>
-          <span id="sidebar-plan-name" class="text-xs font-bold text-white truncate block">PMPE — Soldado (2026)</span>
-        </div>
-        <i data-lucide="chevrons-up-down" class="w-4 h-4 text-slate-400 shrink-0"></i>
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <p class="px-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">Central</p>
+      <button onclick="navigate('home')" data-nav="home" class="drawer-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Painel</span>
+      </button>
+      <button onclick="navigate('planning')" data-nav="planning" class="drawer-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="calendar-range" class="w-4 h-4"></i><span>Ciclo & Grade</span>
+      </button>
+      <button onclick="navigate('subjects')" data-nav="subjects" class="drawer-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="list-checks" class="w-4 h-4"></i><span>Edital</span>
       </button>
 
-      <!-- Dropdown de Troca de Plano -->
-      <div id="plan-dropdown" class="hidden absolute left-3 right-3 top-[74px] z-50 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl p-1.5 space-y-1 fade-in">
-        <div id="plan-dropdown-list" class="max-h-56 overflow-y-auto space-y-1"></div>
-        <div class="pt-1 mt-1 border-t border-slate-800">
-          <button onclick="openNewPlanModal()" class="w-full px-2.5 py-2 rounded-lg text-xs font-semibold text-emerald-400 hover:bg-emerald-500/10 flex items-center gap-2 transition-colors">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            <span>Criar Novo Plano</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Navegação Principal -->
-    <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-1">
-      <button onclick="navigate('home')" data-nav="home" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
-        <i data-lucide="home" class="w-4 h-4"></i>
-        <span>Home</span>
+      <p class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">Prática Ativa</p>
+      <button onclick="navigate('reviews')" data-nav="reviews" class="drawer-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="repeat" class="w-4 h-4"></i><span>Revisões</span>
+        <span data-review-badge class="hidden ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500 text-white">0</span>
       </button>
-      <button onclick="navigate('planning')" data-nav="planning" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
-        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-        <span>Planejamento</span>
+      <button onclick="navigate('simulados')" data-nav="simulados" class="drawer-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="award" class="w-4 h-4"></i><span>Simulados</span>
       </button>
-      <button onclick="navigate('subjects')" data-nav="subjects" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
-        <i data-lucide="book-open-check" class="w-4 h-4"></i>
-        <span>Disciplinas & Edital</span>
+      <button onclick="navigate('videos')" data-nav="videos" class="drawer-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="clapperboard" class="w-4 h-4"></i><span>Aulas & Notas</span>
       </button>
-      <button onclick="navigate('reviews')" data-nav="reviews" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
-        <i data-lucide="calendar-clock" class="w-4 h-4"></i>
-        <span>Revisões</span>
-        <span id="nav-review-badge" class="hidden ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500 text-white">0</span>
-      </button>
-      <button onclick="navigate('simulados')" data-nav="simulados" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
-        <i data-lucide="file-check-2" class="w-4 h-4"></i>
-        <span>Simulados</span>
-      </button>
-      <button onclick="navigate('videos')" data-nav="videos" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
-        <i data-lucide="play-circle" class="w-4 h-4"></i>
-        <span>Videoaulas & Notas</span>
-      </button>
-      <button onclick="navigate('flashcards')" data-nav="flashcards" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
-        <i data-lucide="layers" class="w-4 h-4"></i>
-        <span>Flashcards (Anki)</span>
-        <span id="nav-fc-badge" class="hidden ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500 text-white">0</span>
-      </button>
-      <button onclick="navigate('history')" data-nav="history" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
-        <i data-lucide="history" class="w-4 h-4"></i>
-        <span>Histórico</span>
-      </button>
-      <button onclick="navigate('stats')" data-nav="stats" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
-        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-        <span>Estatísticas</span>
+      <button onclick="navigate('flashcards')" data-nav="flashcards" class="drawer-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="layers" class="w-4 h-4"></i><span>Flashcards</span>
+        <span data-fc-badge class="hidden ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white">0</span>
       </button>
 
-      <div class="pt-3 mt-3 border-t border-slate-800/80">
-        <button onclick="navigate('settings')" data-nav="settings" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
-          <i data-lucide="settings" class="w-4 h-4"></i>
-          <span>Configurações & Planos</span>
-        </button>
-      </div>
+      <p class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">Análise & Conta</p>
+      <button onclick="navigate('history')" data-nav="history" class="drawer-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="clock" class="w-4 h-4"></i><span>Diário</span>
+      </button>
+      <button onclick="navigate('stats')" data-nav="stats" class="drawer-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="pie-chart" class="w-4 h-4"></i><span>Métricas</span>
+      </button>
+      <button onclick="navigate('settings')" data-nav="settings" class="drawer-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i><span>Ajustes</span>
+      </button>
     </nav>
 
-    <!-- Rodapé Sidebar -->
-    <div class="p-3 border-t border-slate-800/80 shrink-0 space-y-2.5">
-      <!-- Card de Conta Google & Status de Sincronização (Firebase) -->
-      <div id="sidebar-auth-box" class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/70">
-        <!-- Preenchido dinamicamente via Firebase Auth -->
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-            Modo Offline / Local
-          </span>
-        </div>
-        <button onclick="window.firebaseBridge?.signInWithGoogle()" class="w-full py-2 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs flex items-center justify-center gap-2 transition-colors">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
-          <span>Entrar com Google</span>
-        </button>
-      </div>
-
-      <button onclick="openStudyModal()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
-        <i data-lucide="plus" class="w-4 h-4"></i>
-        <span>Adicionar Estudo</span>
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5 shrink-0">
+      <div id="sidebar-auth-box" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"></div>
+      <button onclick="toggleSidebar(false); openLegalModal();" class="w-full py-1.5 text-[11px] font-medium text-slate-500 hover:text-blue-600 transition-colors">
+        Termos de Uso & Privacidade
       </button>
     </div>
   </aside>
 
   <!-- ===================================================================== -->
-  <!-- WRAPPER PRINCIPAL                                                     -->
+  <!-- ESTRUTURA PRINCIPAL: BARRA DE COMANDO SUPERIOR + TRILHO DE ABAS       -->
   <!-- ===================================================================== -->
-  <div class="lg:ml-64 min-h-screen flex flex-col">
-    <!-- Topbar -->
-    <header class="sticky top-0 z-30 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 lg:px-8 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-        <div class="min-w-0">
-          <h1 id="page-title" class="text-base sm:text-lg font-bold tracking-tight truncate">Home</h1>
-          <p id="page-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate hidden sm:block">Painel de desempenho</p>
+  <div class="min-h-screen flex flex-col">
+    <!-- Barra Superior de Comando -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0e1118]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <!-- Esquerda: Marca + Seletor de Trilha -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleSidebar(true)" class="md:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" title="Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <button onclick="navigate('home')" class="flex items-center gap-2.5 shrink-0 text-left">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-900 flex items-center justify-center text-white shadow-md shadow-blue-600/25">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div class="hidden sm:block">
+              <span class="font-extrabold text-base tracking-tight block leading-none"><span data-brand-prefix>PASSEI</span><span data-brand-suffix class="text-blue-600 dark:text-amber-400">.Pessoal</span></span>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-widest">Central de Estudos</span>
+            </div>
+          </button>
+
+          <div class="h-6 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
+
+          <!-- Seletor de Trilha/Plano em Pílula no Topo -->
+          <div class="relative min-w-0">
+            <button onclick="togglePlanDropdown()" class="max-w-[180px] sm:max-w-[260px] px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/90 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-2 transition-colors">
+              <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+              <span id="sidebar-plan-name" class="text-xs font-bold truncate">PMPE — Soldado (2026)</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+            </button>
+
+            <div id="plan-dropdown" class="hidden absolute left-0 top-11 z-50 w-72 bg-white dark:bg-[#131722] border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-2 space-y-1 fade-in">
+              <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Suas Trilhas de Estudo</div>
+              <div id="plan-dropdown-list" class="max-h-60 overflow-y-auto space-y-1"></div>
+              <div class="pt-1.5 mt-1.5 border-t border-slate-100 dark:border-slate-800">
+                <button onclick="openNewPlanModal()" class="w-full px-2.5 py-2 rounded-xl text-xs font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10 flex items-center gap-2 transition-colors">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                  <span>Nova Trilha / Concurso</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direita: Cronômetro + Registrar + Tema + Conta -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openFocusOverlay()" id="header-timer-btn" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 hover:border-blue-500/50 text-xs font-bold flex items-center gap-2 transition-colors">
+            <i data-lucide="timer" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+            <span id="header-timer-label" class="font-mono">Cronômetro</span>
+          </button>
+
+          <button onclick="openStudyModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm shadow-blue-600/25 transition-all active:scale-95">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Registrar</span>
+          </button>
+
+          <button onclick="toggleTheme()" title="Alternar Tema Claro/Escuro" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Botão Conta & Nuvem (Desktop/Tablet) -->
+          <div class="relative hidden md:block">
+            <button onclick="toggleAccountMenu()" id="topbar-account-btn" class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-colors">
+              <span id="topbar-sync-badge" class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                <span>Local</span>
+              </span>
+            </button>
+            <div id="account-popover" class="hidden absolute right-0 top-12 z-50 w-72 bg-white dark:bg-[#131722] border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-3 fade-in">
+              <div id="header-auth-box"></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Ações do Header (Cronômetro + Adicionar Estudo + Tema) -->
-      <div class="flex items-center gap-2">
-        <!-- Indicador Compacto de Sincronização -->
-        <div id="topbar-sync-badge" class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-          <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-          <span>Offline / Local</span>
-        </div>
-
-        <button onclick="openFocusOverlay()" id="header-timer-btn" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors">
-          <i data-lucide="timer" class="w-4 h-4 text-emerald-500"></i>
-          <span id="header-timer-label" class="font-mono">Iniciar Estudo</span>
-        </button>
-
-        <button onclick="openStudyModal()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm shadow-emerald-500/20 transition-all active:scale-95">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Adicionar Estudo</span>
-        </button>
-
-        <button onclick="toggleTheme()" title="Alternar Tema Claro/Escuro" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
-          <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
-        </button>
+      <!-- Trilho Horizontal de Módulos (Desktop e Tablet — sem sidebar lateral escura) -->
+      <div class="hidden md:block border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#0c0f16]/90">
+        <nav class="max-w-7xl mx-auto px-4 lg:px-8 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="navigate('home')" data-nav="home" class="nav-btn shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i><span>Painel</span>
+          </button>
+          <button onclick="navigate('planning')" data-nav="planning" class="nav-btn shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            <i data-lucide="calendar-range" class="w-3.5 h-3.5"></i><span>Ciclo & Grade</span>
+          </button>
+          <button onclick="navigate('subjects')" data-nav="subjects" class="nav-btn shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            <i data-lucide="list-checks" class="w-3.5 h-3.5"></i><span>Edital</span>
+          </button>
+          <button onclick="navigate('reviews')" data-nav="reviews" class="nav-btn shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            <i data-lucide="repeat" class="w-3.5 h-3.5"></i><span>Revisões</span>
+            <span id="nav-review-badge" data-review-badge class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-rose-500 text-white">0</span>
+          </button>
+          <button onclick="navigate('simulados')" data-nav="simulados" class="nav-btn shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i><span>Simulados</span>
+          </button>
+          <button onclick="navigate('videos')" data-nav="videos" class="nav-btn shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i><span>Aulas & Notas</span>
+          </button>
+          <button onclick="navigate('flashcards')" data-nav="flashcards" class="nav-btn shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i><span>Flashcards</span>
+            <span id="nav-fc-badge" data-fc-badge class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-500 text-slate-950">0</span>
+          </button>
+          <button onclick="navigate('history')" data-nav="history" class="nav-btn shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            <i data-lucide="clock" class="w-3.5 h-3.5"></i><span>Diário</span>
+          </button>
+          <button onclick="navigate('stats')" data-nav="stats" class="nav-btn shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            <i data-lucide="pie-chart" class="w-3.5 h-3.5"></i><span>Métricas</span>
+          </button>
+          <button onclick="navigate('settings')" data-nav="settings" class="nav-btn shrink-0 ml-auto flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i><span>Ajustes</span>
+          </button>
+        </nav>
       </div>
     </header>
 
+    <!-- Cabeçalho Contextual da Seção -->
+    <div class="max-w-7xl w-full mx-auto px-4 lg:px-8 pt-6 pb-2 flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <h1 id="page-title" class="text-xl sm:text-2xl font-extrabold tracking-tight">Painel</h1>
+        <p id="page-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Visão consolidada da sua rotina e evolução</p>
+      </div>
+    </div>
+
     <!-- Conteúdo Dinâmico -->
-    <main id="app-content" class="flex-1 p-4 lg:p-7 max-w-7xl w-full mx-auto pb-24"></main>
+    <main id="app-content" class="flex-1 px-4 lg:px-8 pt-3 pb-28 md:pb-14 max-w-7xl w-full mx-auto"></main>
+
+    <!-- Rodapé Discreto com Termos & Privacidade Originais -->
+    <footer class="hidden md:block border-t border-slate-200/70 dark:border-slate-800/80 py-4 px-8 text-[11px] text-slate-400">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <span><strong class="text-slate-600 dark:text-slate-300"><span data-brand-prefix>PASSEI</span><span data-brand-suffix>.Pessoal</span></strong> — Plataforma independente de organização de estudos.</span>
+        <div class="flex items-center gap-4">
+          <button onclick="openLegalModal('terms')" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Termos de Uso</button>
+          <button onclick="openLegalModal('privacy')" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Política de Privacidade (LGPD)</button>
+        </div>
+      </div>
+    </footer>
   </div>
+
+  <!-- Barra Inferior Fixa no Celular -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-[#0e1118]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 grid grid-cols-5 gap-1">
+    <button onclick="navigate('home')" data-nav="home" class="mobile-dock-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold">
+      <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i><span>Painel</span>
+    </button>
+    <button onclick="navigate('subjects')" data-nav="subjects" class="mobile-dock-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold">
+      <i data-lucide="list-checks" class="w-4 h-4 mb-0.5"></i><span>Edital</span>
+    </button>
+    <button onclick="navigate('reviews')" data-nav="reviews" class="mobile-dock-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold">
+      <i data-lucide="repeat" class="w-4 h-4 mb-0.5"></i><span>Revisões</span>
+      <span data-review-badge class="hidden absolute top-0.5 right-3 text-[9px] font-extrabold px-1 rounded-full bg-rose-500 text-white">0</span>
+    </button>
+    <button onclick="navigate('flashcards')" data-nav="flashcards" class="mobile-dock-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold">
+      <i data-lucide="layers" class="w-4 h-4 mb-0.5"></i><span>Cards</span>
+      <span data-fc-badge class="hidden absolute top-0.5 right-3 text-[9px] font-extrabold px-1 rounded-full bg-amber-500 text-slate-950">0</span>
+    </button>
+    <button onclick="toggleSidebar(true)" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-slate-500 dark:text-slate-400">
+      <i data-lucide="grid" class="w-4 h-4 mb-0.5"></i><span>Mais</span>
+    </button>
+  </nav>
 
   <!-- ===================================================================== -->
   <!-- PILL FLUTUANTE DO CRONÔMETRO GLOBAL (QUANDO ATIVO)                    -->
   <!-- ===================================================================== -->
-  <div id="floating-timer" class="hidden fixed bottom-5 right-5 z-40 bg-slate-900 text-white border border-slate-700 rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3 fade-in">
+  <div id="floating-timer" class="hidden fixed bottom-20 md:bottom-5 right-4 z-40 bg-[#101420] text-white border border-slate-700 rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3 fade-in">
     <div class="flex items-center gap-2.5">
-      <span id="float-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span id="float-dot" class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
       <div>
         <div id="float-subject" class="text-[11px] font-semibold text-slate-300 max-w-[140px] truncate">Disciplina</div>
-        <div id="float-time" class="text-lg font-extrabold font-mono leading-none text-emerald-400">00:00</div>
+        <div id="float-time" class="text-lg font-extrabold font-mono leading-none text-blue-400">00:00</div>
       </div>
     </div>
     <div class="flex items-center gap-1.5 pl-2 border-l border-slate-700">
@@ -357,7 +424,7 @@
       <button onclick="openFocusOverlay()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300" title="Modo Foco Tela Cheia">
         <i data-lucide="maximize-2" class="w-4 h-4"></i>
       </button>
-      <button onclick="finishGlobalTimer()" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold">
+      <button onclick="finishGlobalTimer()" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
         Finalizar
       </button>
     </div>
@@ -366,7 +433,7 @@
   <!-- ===================================================================== -->
   <!-- OVERLAY TELA CHEIA: MODO FOCO & CRONÔMETRO                            -->
   <!-- ===================================================================== -->
-  <div id="focus-overlay" class="hidden fixed inset-0 z-50 bg-slate-950 text-white flex-col items-center justify-center p-6 overflow-y-auto">
+  <div id="focus-overlay" class="hidden fixed inset-0 z-50 bg-[#090b10] text-white flex-col items-center justify-center p-6 overflow-y-auto">
     <div class="w-full max-w-xl space-y-6 text-center fade-in">
       <div class="flex items-center justify-between">
         <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800">
@@ -392,36 +459,36 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
         <div>
           <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Disciplina</label>
-          <select id="focus-subject" onchange="onFocusSubjectChange()" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white outline-none focus:border-emerald-500"></select>
+          <select id="focus-subject" onchange="onFocusSubjectChange()" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white outline-none focus:border-blue-500"></select>
         </div>
         <div>
           <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Tópico do Edital</label>
-          <select id="focus-topic" onchange="globalTimer.topicId = this.value; persistTimerState();" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white outline-none focus:border-emerald-500"></select>
+          <select id="focus-topic" onchange="globalTimer.topicId = this.value; persistTimerState();" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white outline-none focus:border-blue-500"></select>
         </div>
       </div>
 
       <!-- Presets Pomodoro -->
       <div id="pomodoro-presets" class="hidden flex flex-wrap items-center justify-center gap-2">
-        <button onclick="setPomodoroPreset(25, 5)" data-pomo="25" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-emerald-500">25 / 5 min</button>
-        <button onclick="setPomodoroPreset(50, 10)" data-pomo="50" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-emerald-500">50 / 10 min</button>
-        <button onclick="setPomodoroPreset(60, 10)" data-pomo="60" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-emerald-500">60 / 10 min</button>
+        <button onclick="setPomodoroPreset(25, 5)" data-pomo="25" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-blue-500">25 / 5 min</button>
+        <button onclick="setPomodoroPreset(50, 10)" data-pomo="50" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-blue-500">50 / 10 min</button>
+        <button onclick="setPomodoroPreset(60, 10)" data-pomo="60" class="pomo-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-blue-500">60 / 10 min</button>
         <button id="btn-skip-phase" onclick="skipPomodoroPhase()" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30">Pular Pausa →</button>
       </div>
 
       <!-- Relógio Gigante -->
       <div class="py-5">
-        <div id="focus-phase-badge" class="hidden inline-block mb-2 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Fase: Foco</div>
-        <div id="focus-display" class="text-6xl sm:text-7xl md:text-8xl font-extrabold font-mono tracking-tight text-emerald-400">00:00</div>
+        <div id="focus-phase-badge" class="hidden inline-block mb-2 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-blue-400 border border-blue-500/30">Fase: Foco</div>
+        <div id="focus-display" class="text-6xl sm:text-7xl md:text-8xl font-extrabold font-mono tracking-tight text-blue-400">00:00</div>
         <p class="text-xs text-slate-400 mt-3">Tempo líquido de foco acumulado: <strong id="focus-elapsed" class="text-white">00:00</strong></p>
-        <p class="text-[11px] text-emerald-400/80 mt-1.5 flex items-center justify-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <p class="text-[11px] text-blue-400/80 mt-1.5 flex items-center justify-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
           <span>Continua contando em 2º plano mesmo se você sair ou fechar o app</span>
         </p>
       </div>
 
       <!-- Botões -->
       <div class="flex flex-wrap items-center justify-center gap-3">
-        <button onclick="toggleTimerPlayPause()" id="focus-play-btn" class="px-8 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/25">
+        <button onclick="toggleTimerPlayPause()" id="focus-play-btn" class="px-8 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-blue-600/30">
           <i data-lucide="play" class="w-4 h-4"></i>
           <span>Iniciar</span>
         </button>
@@ -437,13 +504,13 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: + ADICIONAR ESTUDO (DETALHADO IGUAL AO ESTUDEI)                -->
+  <!-- MODAL: REGISTRAR / EDITAR SESSÃO DE ESTUDO                -->
   <!-- ===================================================================== -->
   <div id="study-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden my-auto fade-in">
       <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center">
             <i data-lucide="book-plus" class="w-4 h-4"></i>
           </div>
           <h2 id="study-modal-title" class="font-bold text-base">Adicionar Registro de Estudo</h2>
@@ -457,11 +524,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Disciplina *</label>
-            <select id="st-subject" required onchange="populateTopics('st-subject', 'st-topic')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500"></select>
+            <select id="st-subject" required onchange="populateTopics('st-subject', 'st-topic')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-blue-600"></select>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Categoria *</label>
-            <select id="st-category" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="st-category" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-blue-600">
               <option value="Teoria">Teoria</option>
               <option value="Aula Presencial">Aula Presencial</option>
               <option value="Revisão">Revisão</option>
@@ -475,21 +542,21 @@
 
         <div>
           <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Tópico do Edital</label>
-          <select id="st-topic" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          <select id="st-topic" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-blue-600"></select>
         </div>
 
         <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Data *</label>
-            <input id="st-date" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="st-date" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Tempo (HH:MM) *</label>
-            <input id="st-time" type="time" value="01:00" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="st-time" type="time" value="01:00" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Págs / Aula</label>
-            <input id="st-pages" type="text" placeholder="Ex: 15 págs" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="st-pages" type="text" placeholder="Ex: 15 págs" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
           </div>
         </div>
 
@@ -501,8 +568,8 @@
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs text-emerald-600 dark:text-emerald-400 font-semibold mb-1">Questões Certas</label>
-              <input id="st-correct" type="number" min="0" value="0" oninput="updateStudyAccBadge()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+              <label class="block text-xs text-blue-600 dark:text-blue-400 font-semibold mb-1">Questões Certas</label>
+              <input id="st-correct" type="number" min="0" value="0" oninput="updateStudyAccBadge()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
             </div>
             <div>
               <label class="block text-xs text-rose-600 dark:text-rose-400 font-semibold mb-1">Questões Erradas</label>
@@ -514,23 +581,23 @@
         <!-- Checkboxes Inteligentes -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 cursor-pointer">
-            <input id="st-complete-topic" type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+            <input id="st-complete-topic" type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-blue-600" />
             <span class="text-xs font-medium">Marcar tópico como concluído</span>
           </label>
-          <label id="st-auto-rev-wrap" class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 cursor-pointer">
-            <input id="st-auto-rev" type="checkbox" checked class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
-            <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Programar revisões (1d, 7d, 30d)</span>
+          <label id="st-auto-rev-wrap" class="flex items-center gap-2.5 p-3 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 cursor-pointer">
+            <input id="st-auto-rev" type="checkbox" checked class="w-4 h-4 rounded text-emerald-600 focus:ring-blue-600" />
+            <span class="text-xs font-semibold text-blue-700 dark:text-blue-300">Programar revisões (1d, 7d, 30d)</span>
           </label>
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Anotações / Comentários</label>
-          <textarea id="st-notes" rows="2" placeholder="Pontos de atenção, artigos, erros para revisar..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500 resize-none"></textarea>
+          <textarea id="st-notes" rows="2" placeholder="Pontos de atenção, artigos, erros para revisar..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-blue-600 resize-none"></textarea>
         </div>
 
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('study-modal')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
-          <button type="submit" id="study-submit-btn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow-sm">Salvar Estudo</button>
+          <button type="submit" id="study-submit-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm">Salvar Estudo</button>
         </div>
       </form>
     </div>
@@ -570,7 +637,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('review-modal')" class="px-4 py-2 rounded-xl text-sm text-slate-500">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Agendar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">Agendar</button>
         </div>
       </form>
     </div>
@@ -601,7 +668,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('edit-subject-modal')" class="px-4 py-2 rounded-xl text-sm text-slate-500">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Salvar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">Salvar</button>
         </div>
       </form>
     </div>
@@ -623,7 +690,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('edit-topic-modal')" class="px-4 py-2 rounded-xl text-sm text-slate-500">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Salvar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">Salvar</button>
         </div>
       </form>
     </div>
@@ -660,7 +727,7 @@
       </div>
       <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
         <button onclick="closeModal('cycle-modal')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
-        <button onclick="applyGeneratedCycle()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Gerar Novo Ciclo</button>
+        <button onclick="applyGeneratedCycle()" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">Gerar Novo Ciclo</button>
       </div>
     </div>
   </div>
@@ -701,7 +768,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('new-plan-modal')" class="px-4 py-2 rounded-xl text-sm text-slate-500">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Criar Plano</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">Criar Plano</button>
         </div>
       </form>
     </div>
@@ -721,6 +788,38 @@
     </div>
   </div>
 
+  <!-- MODAL: TERMOS DE USO & POLÍTICA DE PRIVACIDADE (ORIGINAL / LGPD) -->
+  <div id="legal-modal" class="fixed inset-0 z-[65] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-[#121622] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-auto fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield" class="w-5 h-5 text-blue-600 dark:text-amber-400"></i>
+          <h2 id="legal-modal-title" class="font-bold text-base">Termos de Uso e Política de Privacidade</h2>
+        </div>
+        <button onclick="closeModal('legal-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-6 max-h-[70vh] overflow-y-auto space-y-5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        <section id="legal-terms-sec" class="space-y-2">
+          <h3 class="font-extrabold text-slate-900 dark:text-white text-sm uppercase tracking-wide">1. Termos de Uso</h3>
+          <p>Esta plataforma é um software independente de organização pessoal de rotina de estudos, planejamento de revisões, registro de simulados, anotações e flashcards.</p>
+          <p><strong>Sem vínculo institucional:</strong> não possuímos vínculo com bancas examinadoras, órgãos públicos, forças policiais ou cursos preparatórios. As listas de tópicos disponibilizadas servem apenas como organização inicial baseada em editais públicos e podem ser livremente editadas pelo estudante.</p>
+          <p><strong>Conteúdos externos:</strong> links de vídeos incorporados pelo próprio usuário são reproduzidos diretamente de seus provedores originais (como o YouTube), sob responsabilidade e termos das respectivas plataformas.</p>
+          <p><strong>Responsabilidade pelo backup:</strong> embora ofereçamos sincronização em nuvem e exportação em JSON, recomendamos manter cópias periódicas dos seus registros.</p>
+        </section>
+
+        <section id="legal-privacy-sec" class="space-y-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <h3 class="font-extrabold text-slate-900 dark:text-white text-sm uppercase tracking-wide">2. Política de Privacidade (LGPD — Lei nº 13.709/2018)</h3>
+          <p><strong>Dados coletados:</strong> no modo local, todas as informações ficam gravadas exclusivamente no armazenamento do seu navegador (<code>localStorage</code>). Caso você opte por entrar com sua conta Google, utilizamos apenas seu identificador de conta, nome, e-mail e foto de perfil via Google Firebase Authentication para autenticar seu acesso e sincronizar seus registros de estudo no Cloud Firestore.</p>
+          <p><strong>Finalidade e não compartilhamento:</strong> seus dados são utilizados unicamente para manter seu histórico, anotações, flashcards e metas sincronizados entre seus dispositivos. Não vendemos nem compartilhamos seus dados com terceiros para fins publicitários.</p>
+          <p><strong>Seus direitos (titular):</strong> você pode exportar todos os seus dados em formato JSON a qualquer momento na aba <em>Ajustes</em>, encerrar sua sessão ou limpar integralmente seus registros locais e na nuvem.</p>
+        </section>
+      </div>
+      <div class="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <button onclick="closeModal('legal-modal')" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Entendido</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOASTS -->
   <div id="toast-container" class="fixed top-20 right-5 z-[70] flex flex-col gap-2 max-w-sm"></div>
 
@@ -728,6 +827,42 @@
   <!-- JAVASCRIPT DA APLICAÇÃO                                               -->
   <!-- ===================================================================== -->
   <script>
+    const APP_BRAND = {
+      prefix: 'PASSEI',
+      suffix: '.Pessoal',
+      tagline: 'Disciplina • Constância • Aprovação'
+    };
+
+    function applyBrandLabels() {
+      document.querySelectorAll('[data-brand-prefix]').forEach(el => el.textContent = APP_BRAND.prefix);
+      document.querySelectorAll('[data-brand-suffix]').forEach(el => el.textContent = APP_BRAND.suffix);
+      document.querySelectorAll('[data-brand-tagline]').forEach(el => el.textContent = APP_BRAND.tagline);
+    }
+
+    function toggleAccountMenu() {
+      document.getElementById('plan-dropdown')?.classList.add('hidden');
+      document.getElementById('account-popover')?.classList.toggle('hidden');
+    }
+
+    function openLegalModal(section = 'terms') {
+      openModal('legal-modal');
+      setTimeout(() => {
+        const target = document.getElementById(section === 'privacy' ? 'legal-privacy-sec' : 'legal-terms-sec');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    document.addEventListener('click', (e) => {
+      const pd = document.getElementById('plan-dropdown');
+      const ap = document.getElementById('account-popover');
+      if (pd && !pd.classList.contains('hidden') && !e.target.closest('#plan-dropdown') && !e.target.closest('[onclick="togglePlanDropdown()"]')) {
+        pd.classList.add('hidden');
+      }
+      if (ap && !ap.classList.contains('hidden') && !e.target.closest('#account-popover') && !e.target.closest('#topbar-account-btn')) {
+        ap.classList.add('hidden');
+      }
+    });
+
     const STORAGE_KEY = 'passei_pessoal_v2';
     const TIMER_STORAGE_KEY = 'passei_pessoal_timer_v1';
 
@@ -786,7 +921,7 @@
     function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
       const cls = {
-        success: 'bg-emerald-600 text-white',
+        success: 'bg-blue-600 text-white',
         error: 'bg-rose-600 text-white',
         info: 'bg-slate-900 dark:bg-indigo-600 text-white'
       }[type] || 'bg-slate-900 text-white';
@@ -1349,10 +1484,10 @@
       document.getElementById('sidebar-plan-name').textContent = plan.name;
       const list = document.getElementById('plan-dropdown-list');
       list.innerHTML = state.plans.map(p => `
-        <button onclick="switchPlan('${p.id}')" class="w-full px-2.5 py-2 rounded-lg text-left text-xs flex items-center justify-between gap-2 transition-colors ${p.id === plan.id ? 'bg-emerald-500/15 text-emerald-400 font-bold' : 'text-slate-300 hover:bg-slate-800'}">
+        <button onclick="switchPlan('${p.id}')" class="w-full px-2.5 py-2 rounded-xl text-left text-xs flex items-center justify-between gap-2 transition-colors ${p.id === plan.id ? 'bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
           <div class="min-w-0">
             <div class="truncate">${escapeHTML(p.name)}</div>
-            <div class="text-[10px] text-slate-400 truncate">${escapeHTML(p.org || 'Concurso')}</div>
+            <div class="text-[10px] text-slate-400 truncate">${escapeHTML(p.org || 'Trilha')}</div>
           </div>
           ${p.id === plan.id ? '<i data-lucide="check" class="w-3.5 h-3.5 shrink-0"></i>' : ''}
         </button>
@@ -1414,7 +1549,7 @@
     /* =====================================================================
      * 5. CRONÔMETRO GLOBAL PERSISTENTE + SOM AMBIENTE (WEB AUDIO API)
      * ===================================================================== */
-    const DEFAULT_PAGE_TITLE = 'PASSEI.Pessoal — Plataforma de Estudos para Concursos';
+    const DEFAULT_PAGE_TITLE = `${APP_BRAND.prefix}${APP_BRAND.suffix} — Central de Estudos`;
     let globalTimer = {
       mode: 'stopwatch',
       phase: 'focus',
@@ -1868,13 +2003,13 @@
       const display = document.getElementById('focus-display');
       if (!sw || !pm) return;
 
-      sw.className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold ${globalTimer.mode === 'stopwatch' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}`;
-      pm.className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold ${globalTimer.mode === 'pomodoro' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}`;
+      sw.className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold ${globalTimer.mode === 'stopwatch' ? 'bg-blue-600 text-white' : 'text-slate-400'}`;
+      pm.className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold ${globalTimer.mode === 'pomodoro' ? 'bg-blue-600 text-white' : 'text-slate-400'}`;
       presets.classList.toggle('hidden', globalTimer.mode !== 'pomodoro');
 
       document.querySelectorAll('.pomo-btn').forEach(btn => {
         const active = Number(btn.getAttribute('data-pomo')) === globalTimer.pomoFocusMin;
-        btn.className = `pomo-btn px-3 py-1 rounded-full text-xs font-semibold border ${active ? 'border-emerald-500 bg-emerald-500/20 text-emerald-300' : 'border-slate-700 text-slate-300 hover:border-emerald-500'}`;
+        btn.className = `pomo-btn px-3 py-1 rounded-full text-xs font-semibold border ${active ? 'border-emerald-500 bg-emerald-500/20 text-emerald-300' : 'border-slate-700 text-slate-300 hover:border-blue-500'}`;
       });
 
       if (globalTimer.mode === 'pomodoro') {
@@ -1886,13 +2021,13 @@
           skipBtn.classList.remove('hidden');
         } else {
           badge.textContent = `Fase: Foco (${globalTimer.pomoFocusMin} min)`;
-          badge.className = 'inline-block mb-2 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
-          display.className = 'text-6xl sm:text-7xl md:text-8xl font-extrabold font-mono tracking-tight text-emerald-400';
+          badge.className = 'inline-block mb-2 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-blue-400 border border-blue-500/30';
+          display.className = 'text-6xl sm:text-7xl md:text-8xl font-extrabold font-mono tracking-tight text-blue-400';
           skipBtn.classList.add('hidden');
         }
       } else {
         badge.classList.add('hidden');
-        display.className = 'text-6xl sm:text-7xl md:text-8xl font-extrabold font-mono tracking-tight text-emerald-400';
+        display.className = 'text-6xl sm:text-7xl md:text-8xl font-extrabold font-mono tracking-tight text-blue-400';
         skipBtn.classList.add('hidden');
       }
 
@@ -1904,14 +2039,14 @@
 
       const sndBtn = document.getElementById('focus-sound-btn');
       sndBtn.innerHTML = ambientOn
-        ? '<i data-lucide="volume-2" class="w-4 h-4 text-emerald-400"></i><span class="text-emerald-400">Som Ativo</span>'
+        ? '<i data-lucide="volume-2" class="w-4 h-4 text-blue-400"></i><span class="text-blue-400">Som Ativo</span>'
         : '<i data-lucide="volume-x" class="w-4 h-4"></i><span>Som Foco</span>';
 
       const notifBtn = document.getElementById('focus-notif-btn');
       if (notifBtn) {
         const granted = ('Notification' in window) && Notification.permission === 'granted';
         notifBtn.innerHTML = granted
-          ? '<i data-lucide="bell-ring" class="w-4 h-4 text-emerald-400"></i><span class="hidden sm:inline text-emerald-400">Avisos Ativos</span>'
+          ? '<i data-lucide="bell-ring" class="w-4 h-4 text-blue-400"></i><span class="hidden sm:inline text-blue-400">Avisos Ativos</span>'
           : '<i data-lucide="bell" class="w-4 h-4"></i><span class="hidden sm:inline">Avisos 2º Plano</span>';
       }
       lucide.createIcons();
@@ -1929,7 +2064,7 @@
       if (fElap) fElap.textContent = fmtClock(totalFocus);
 
       const hLbl = document.getElementById('header-timer-label');
-      if (hLbl) hLbl.textContent = (globalTimer.running || totalFocus > 0) ? clockStr : 'Iniciar Estudo';
+      if (hLbl) hLbl.textContent = (globalTimer.running || totalFocus > 0) ? clockStr : 'Cronômetro';
 
       if (globalTimer.running) {
         document.title = `⏱ ${clockStr} • ${sub.name} | PASSEI.Pessoal`;
@@ -1945,7 +2080,7 @@
         pill.classList.remove('hidden');
         document.getElementById('float-subject').textContent = (globalTimer.mode === 'pomodoro' && globalTimer.phase === 'break') ? 'Pausa Pomodoro' : sub.name;
         document.getElementById('float-time').textContent = clockStr;
-        document.getElementById('float-dot').className = `w-2.5 h-2.5 rounded-full ${globalTimer.running ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`;
+        document.getElementById('float-dot').className = `w-2.5 h-2.5 rounded-full ${globalTimer.running ? 'bg-blue-500 animate-pulse' : 'bg-amber-400'}`;
         if (lastFloatRunningState !== globalTimer.running) {
           lastFloatRunningState = globalTimer.running;
           document.getElementById('float-play-btn').innerHTML = `<i data-lucide="${globalTimer.running ? 'pause' : 'play'}" class="w-4 h-4"></i>`;
@@ -2059,16 +2194,16 @@
      * 7. NAVEGAÇÃO E ROTEAMENTO DE VIEWS
      * ===================================================================== */
     const VIEW_INFO = {
-      home: ['Home', 'Painel geral de desempenho, metas e constância'],
-      planning: ['Planejamento', 'Ciclo de estudos automático e grade semanal'],
-      subjects: ['Disciplinas & Edital Verticalizado', 'Controle tópico a tópico do seu concurso'],
-      reviews: ['Revisões Programadas', 'Repetição espaçada (1d / 7d / 15d / 30d)'],
-      simulados: ['Simulados', 'Acompanhe sua evolução e nota de corte'],
-      history: ['Histórico de Estudos', 'Todos os registros detalhados do plano ativo'],
-      videos: ['Videoaulas & Anotações', 'Assista aulas do YouTube incorporadas com caderno de notas salvo na nuvem'],
-      flashcards: ['Flashcards (Estilo Anki)', 'Memorização ativa com repetição espaçada (algoritmo SM-2)'],
-      stats: ['Estatísticas', 'Análise profunda por disciplina, categoria e dia'],
-      settings: ['Configurações & Planos', 'Gerencie metas, planos, backup JSON e dados']
+      home: ['Painel Geral', 'Resumo da sua trilha ativa, metas da semana e próximos passos'],
+      planning: ['Ciclo & Grade Semanal', 'Distribuição inteligente de carga horária e rotina por dia'],
+      subjects: ['Edital & Disciplinas', 'Mapeamento completo por matéria, tópico e nível de domínio'],
+      reviews: ['Agenda de Revisões', 'Controle de retenção espaçada (1d, 7d, 15d e 30d)'],
+      simulados: ['Central de Simulados', 'Histórico de provas práticas, evolução e redação'],
+      history: ['Diário de Estudos', 'Linha do tempo editável com todas as suas sessões registradas'],
+      videos: ['Aulas & Caderno', 'Player de videoaulas integrado ao seu caderno pessoal em nuvem'],
+      flashcards: ['Flashcards SM-2', 'Baralhos de memorização ativa com agendamento automático'],
+      stats: ['Métricas de Rendimento', 'Diagnóstico detalhado por disciplina e formato de estudo'],
+      settings: ['Ajustes & Trilhas', 'Configuração da trilha ativa, nuvem, backup e documentos legais']
     };
 
     function destroyCharts() {
@@ -2084,12 +2219,32 @@
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.getAttribute('data-nav') === view;
-        btn.className = `nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+        const isRight = btn.getAttribute('data-nav') === 'settings' ? 'ml-auto ' : '';
+        btn.className = `nav-btn shrink-0 ${isRight}flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
           active
-            ? 'bg-emerald-500/15 text-emerald-400 font-semibold border border-emerald-500/20'
-            : 'text-slate-400 hover:text-white hover:bg-slate-800/70'
+            ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/25'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/80'
         }`;
       });
+
+      document.querySelectorAll('.drawer-nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === view;
+        btn.className = `drawer-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+          active
+            ? 'bg-blue-600 text-white shadow-sm'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+      });
+
+      document.querySelectorAll('.mobile-dock-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === view;
+        btn.className = `mobile-dock-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold transition-colors ${
+          active
+            ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10'
+            : 'text-slate-500 dark:text-slate-400'
+        }`;
+      });
+
       renderView();
     }
 
@@ -2098,27 +2253,27 @@
       const plan = getPlan();
       const m = computePlanMetrics(plan);
 
-      const badge = document.getElementById('nav-review-badge');
-      if (m.dueReviews.length > 0) {
-        badge.textContent = m.dueReviews.length;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
+      document.querySelectorAll('[data-review-badge]').forEach(b => {
+        if (m.dueReviews.length > 0) {
+          b.textContent = m.dueReviews.length;
+          b.classList.remove('hidden');
+        } else {
+          b.classList.add('hidden');
+        }
+      });
 
       if (!plan.videos) plan.videos = [];
       if (!plan.flashcards) plan.flashcards = [];
       const todayStr = getLocalDateStr(0);
       const dueFcCount = plan.flashcards.filter(fc => !fc.dueDate || fc.dueDate <= todayStr).length;
-      const fcBadge = document.getElementById('nav-fc-badge');
-      if (fcBadge) {
+      document.querySelectorAll('[data-fc-badge]').forEach(b => {
         if (dueFcCount > 0) {
-          fcBadge.textContent = dueFcCount;
-          fcBadge.classList.remove('hidden');
+          b.textContent = dueFcCount;
+          b.classList.remove('hidden');
         } else {
-          fcBadge.classList.add('hidden');
+          b.classList.add('hidden');
         }
-      }
+      });
 
       const el = document.getElementById('app-content');
       if (currentView === 'home') renderHome(el, plan, m);
@@ -2136,7 +2291,7 @@
     }
 
     /* =====================================================================
-     * VIEW 1: HOME (PAINEL ESTILO ESTUDEI)
+     * VIEW 1: PAINEL PRINCIPAL
      * ===================================================================== */
     function renderPresencialDailyCard(plan) {
       if (!plan.isPresencial && plan.id !== 'plan_presencial') return '';
@@ -2155,11 +2310,11 @@
       const subOptions = plan.subjects.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
 
       return `
-        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/60 text-white border border-emerald-500/30 shadow-lg space-y-4">
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950/70 text-white border border-blue-500/30 shadow-lg space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Curso Presencial CFO PMBA • Seg–Sex</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-blue-500/30">Curso Presencial CFO PMBA • Seg–Sex</span>
                 <span class="text-xs text-slate-300 font-semibold">${statusText}</span>
               </div>
               <h3 class="font-extrabold text-base sm:text-lg mt-1">Registrar Aulas Presenciais do Dia (2 × 1h30min)</h3>
@@ -2167,12 +2322,12 @@
             </div>
             <div class="flex items-center gap-2">
               <label class="text-[11px] font-semibold text-slate-300 uppercase">Data:</label>
-              <input id="pres-date" type="date" value="${getLocalDateStr(0)}" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white outline-none focus:border-emerald-500" />
+              <input id="pres-date" type="date" value="${getLocalDateStr(0)}" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white outline-none focus:border-blue-500" />
             </div>
           </div>
 
           <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-            <div class="h-full bg-emerald-400 transition-all" style="width:${coursePct}%"></div>
+            <div class="h-full bg-blue-500 transition-all" style="width:${coursePct}%"></div>
           </div>
 
           <form onsubmit="handleLogPresencialDay(event)" class="space-y-3">
@@ -2180,14 +2335,14 @@
               <!-- Aula 1 (1h30) -->
               <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700/80 space-y-2.5">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-extrabold text-emerald-400 uppercase">1ª Aula • 1h30min</span>
+                  <span class="text-xs font-extrabold text-blue-400 uppercase">1ª Aula • 1h30min</span>
                   <span class="text-[10px] text-slate-400 font-mono">01:30</span>
                 </div>
-                <select id="pres-sub-1" required class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-emerald-500">
+                <select id="pres-sub-1" required class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-blue-500">
                   ${subOptions}
                 </select>
-                <input id="pres-topic-1" type="text" required placeholder="Assunto da 1ª aula (ex: Crase, Estatuto PMBA, Conjuração Baiana...)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
-                <input id="pres-notes-1" type="text" placeholder="Observação rápida / bizu (opcional)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
+                <input id="pres-topic-1" type="text" required placeholder="Assunto da 1ª aula (ex: Crase, Estatuto PMBA, Conjuração Baiana...)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-blue-500" />
+                <input id="pres-notes-1" type="text" placeholder="Observação rápida / bizu (opcional)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-blue-500" />
               </div>
 
               <!-- Aula 2 (1h30) -->
@@ -2196,12 +2351,12 @@
                   <span class="text-xs font-extrabold text-teal-400 uppercase">2ª Aula • 1h30min</span>
                   <span class="text-[10px] text-slate-400 font-mono">01:30</span>
                 </div>
-                <select id="pres-sub-2" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-emerald-500">
+                <select id="pres-sub-2" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-blue-500">
                   <option value="">— Não registrar 2ª aula agora —</option>
                   ${subOptions}
                 </select>
-                <input id="pres-topic-2" type="text" placeholder="Assunto da 2ª aula (ex: Funções, Art. 144 CF, Direito Penal Militar...)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
-                <input id="pres-notes-2" type="text" placeholder="Observação rápida / bizu (opcional)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500" />
+                <input id="pres-topic-2" type="text" placeholder="Assunto da 2ª aula (ex: Funções, Art. 144 CF, Direito Penal Militar...)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-blue-500" />
+                <input id="pres-notes-2" type="text" placeholder="Observação rápida / bizu (opcional)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 outline-none focus:border-blue-500" />
               </div>
             </div>
 
@@ -2210,7 +2365,7 @@
                 <input id="pres-auto-rev" type="checkbox" checked class="w-4 h-4 rounded text-emerald-500" />
                 <span>Agendar revisões automáticas (1d, 7d, 30d) para as aulas de hoje</span>
               </label>
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/20">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-blue-600/25">
                 <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                 <span>Salvar Aulas do Dia</span>
               </button>
@@ -2310,71 +2465,84 @@
       el.innerHTML = `
         <div class="space-y-6 fade-in">
           ${renderPresencialDailyCard(plan)}
-          <!-- KPIs Superiores (5 cards responsivos) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <span class="text-[11px] font-semibold uppercase text-slate-400">Tempo Total</span>
-              <div class="text-2xl font-extrabold mt-1">${formatMinutes(m.totalMin)}</div>
-              <p class="text-xs text-slate-500 mt-1">Média: <strong>${formatMinutes(m.avgDailyMin)}/dia</strong></p>
-            </div>
+          <!-- Painel Hero Próprio: Trilha Ativa + Contagem + Metas Semanais Integradas -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 p-6 rounded-3xl bg-gradient-to-br from-[#0f172a] via-[#152242] to-[#1d356b] text-white border border-blue-500/20 shadow-xl flex flex-col justify-between gap-5">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/25">
+                    ${escapeHTML(plan.org || 'Trilha Ativa')}
+                  </span>
+                  <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-2">${escapeHTML(plan.name)}</h2>
+                  <p class="text-xs text-blue-100/75 mt-1">${escapeHTML(plan.examInfo || 'Acompanhamento de alto rendimento')}</p>
+                </div>
+                <div class="text-left sm:text-right bg-white/10 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-white/10">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">${plan.isPresencial ? 'Término da Turma' : 'Até a Prova'}</span>
+                  <span class="text-2xl font-extrabold font-mono">${daysLeft !== null && daysLeft >= 0 ? `${daysLeft}d` : '--'}</span>
+                  <span class="text-[10px] text-blue-100/75 block">${formatDateBR(plan.examDate)}</span>
+                </div>
+              </div>
 
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <span class="text-[11px] font-semibold uppercase text-slate-400">Desempenho</span>
-              <div class="flex items-baseline gap-2 mt-1">
-                <span class="text-2xl font-extrabold text-emerald-500">${m.accuracy}%</span>
-                <span class="text-xs text-slate-500">${m.totalCorrect}✓ / ${m.totalWrong}✗</span>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-rose-500/30 overflow-hidden mt-2">
-                <div class="h-full bg-emerald-500" style="width:${m.accuracy}%"></div>
-              </div>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <span class="text-[11px] font-semibold uppercase text-slate-400">Edital Verticalizado</span>
-              <div class="flex items-baseline gap-2 mt-1">
-                <span class="text-2xl font-extrabold">${m.syllabusPct}%</span>
-                <span class="text-xs text-slate-500">${m.doneTopics}/${m.totalTopics} tópicos</span>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2">
-                <div class="h-full bg-indigo-500" style="width:${m.syllabusPct}%"></div>
-              </div>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <span class="text-[11px] font-semibold uppercase text-slate-400">Constância</span>
-              <div class="text-2xl font-extrabold mt-1 flex items-center gap-1.5">
-                <i data-lucide="flame" class="w-5 h-5 text-amber-500"></i>
-                <span>${m.streak} ${m.streak === 1 ? 'dia' : 'dias'}</span>
-              </div>
-              <div class="flex items-center gap-1 mt-2 flex-wrap">${calDots}</div>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white border border-slate-700 shadow-sm">
-              <span class="text-[11px] font-semibold uppercase text-emerald-400">${plan.isPresencial ? 'Término da Turma' : 'Contagem Regressiva'}</span>
-              <div class="text-2xl font-extrabold mt-1">${daysLeft !== null && daysLeft >= 0 ? `${daysLeft} dias` : 'Definir'}</div>
-              <p class="text-[11px] text-slate-300 mt-1 truncate">${escapeHTML(plan.org)} • ${formatDateBR(plan.examDate)}</p>
-            </div>
-          </div>
-
-          <!-- Metas da Semana (Clicáveis para editar) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div onclick="navigate('settings')" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm cursor-pointer hover:border-emerald-500/50 transition-colors">
-              <div class="flex justify-between text-xs font-bold mb-2">
-                <span>Meta Semanal de Horas</span>
-                <span class="text-emerald-600 dark:text-emerald-400">${weekHoursDone}h / ${plan.weeklyGoalHours}h (${weekHoursPct}%)</span>
-              </div>
-              <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                <div class="h-full bg-emerald-500 rounded-full" style="width:${weekHoursPct}%"></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-white/10">
+                <div onclick="navigate('settings')" class="cursor-pointer group">
+                  <div class="flex justify-between text-xs font-bold mb-1.5">
+                    <span class="text-blue-100/80 group-hover:text-white">Horas na Semana</span>
+                    <span class="text-amber-300 font-mono">${weekHoursDone}h / ${plan.weeklyGoalHours}h</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+                    <div class="h-full bg-amber-400 rounded-full" style="width:${weekHoursPct}%"></div>
+                  </div>
+                </div>
+                <div onclick="navigate('settings')" class="cursor-pointer group">
+                  <div class="flex justify-between text-xs font-bold mb-1.5">
+                    <span class="text-blue-100/80 group-hover:text-white">Questões na Semana</span>
+                    <span class="text-sky-300 font-mono">${m.weekQuestions} / ${plan.weeklyGoalQuestions}</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+                    <div class="h-full bg-sky-400 rounded-full" style="width:${weekQPct}%"></div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div onclick="navigate('settings')" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm cursor-pointer hover:border-indigo-500/50 transition-colors">
-              <div class="flex justify-between text-xs font-bold mb-2">
-                <span>Meta Semanal de Questões</span>
-                <span class="text-indigo-600 dark:text-indigo-400">${m.weekQuestions} / ${plan.weeklyGoalQuestions} (${weekQPct}%)</span>
+            <!-- Grade 2x2 de Indicadores Táticos -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase text-slate-400">Carga Acumulada</span>
+                  <i data-lucide="clock-3" class="w-4 h-4 text-blue-600"></i>
+                </div>
+                <div class="text-2xl font-extrabold font-mono mt-2">${formatMinutes(m.totalMin)}</div>
+                <p class="text-[11px] text-slate-500 mt-1">Média ${formatMinutes(m.avgDailyMin)}/dia</p>
               </div>
-              <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                <div class="h-full bg-indigo-500 rounded-full" style="width:${weekQPct}%"></div>
+
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase text-slate-400">Precisão</span>
+                  <i data-lucide="target" class="w-4 h-4 text-emerald-500"></i>
+                </div>
+                <div class="text-2xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400 mt-2">${m.accuracy}%</div>
+                <p class="text-[11px] text-slate-500 mt-1">${m.totalCorrect} acertos • ${m.totalWrong} erros</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase text-slate-400">Edital</span>
+                  <i data-lucide="check-square" class="w-4 h-4 text-indigo-500"></i>
+                </div>
+                <div class="text-2xl font-extrabold font-mono mt-2">${m.syllabusPct}%</div>
+                <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-1.5">
+                  <div class="h-full bg-blue-600" style="width:${m.syllabusPct}%"></div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase text-slate-400">Sequência</span>
+                  <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+                </div>
+                <div class="text-2xl font-extrabold font-mono mt-2">${m.streak}d</div>
+                <div class="flex items-center gap-1 mt-1.5 flex-wrap">${calDots}</div>
               </div>
             </div>
           </div>
@@ -2418,7 +2586,7 @@
                           </div>
                           <p class="text-xs text-slate-600 dark:text-slate-300 truncate">${escapeHTML(t.name)}</p>
                         </div>
-                        <button onclick="completeReview('${r.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">Revisar ✓</button>
+                        <button onclick="completeReview('${r.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Revisar ✓</button>
                       </div>
                     `;
                   }).join('')}
@@ -2438,7 +2606,7 @@
                 ` : `<p class="text-xs text-slate-500 mt-3">Configure seu ciclo em Planejamento.</p>`}
               </div>
               ${nextSub ? `
-                <button onclick="startStudyFor('${nextSub.id}')" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-2">
+                <button onclick="startStudyFor('${nextSub.id}')" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2">
                   <i data-lucide="play" class="w-4 h-4"></i>
                   <span>Estudar Agora</span>
                 </button>
@@ -2468,7 +2636,7 @@
       if (c1) {
         charts.home14 = new Chart(c1, {
           type: 'bar',
-          data: { labels, datasets: [{ label: 'Horas', data, backgroundColor: '#10b981', borderRadius: 6 }] },
+          data: { labels, datasets: [{ label: 'Horas', data, backgroundColor: '#2563eb', borderRadius: 6 }] },
           options: {
             responsive: true, maintainAspectRatio: false,
             plugins: { legend: { display: false } },
@@ -2509,12 +2677,12 @@
         <div class="space-y-6 fade-in">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800">
-              <button onclick="planningTab='cycle'; renderView();" class="px-4 py-2 rounded-lg text-xs font-bold ${planningTab === 'cycle' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">Ciclo de Estudos</button>
-              <button onclick="planningTab='grid'; renderView();" class="px-4 py-2 rounded-lg text-xs font-bold ${planningTab === 'grid' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">Grade Semanal</button>
+              <button onclick="planningTab='cycle'; renderView();" class="px-4 py-2 rounded-lg text-xs font-bold ${planningTab === 'cycle' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">Ciclo de Estudos</button>
+              <button onclick="planningTab='grid'; renderView();" class="px-4 py-2 rounded-lg text-xs font-bold ${planningTab === 'grid' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">Grade Semanal</button>
             </div>
             ${planningTab === 'cycle' ? `
               <div class="flex flex-wrap gap-2">
-                <button onclick="openCycleModal()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5">
+                <button onclick="openCycleModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5">
                   <i data-lucide="sliders" class="w-4 h-4"></i><span>Gerar / Configurar Ciclo</span>
                 </button>
                 <button onclick="nextCycle()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">
@@ -2543,7 +2711,7 @@
                 ${plan.cycleBlocks.map((b, i) => {
                   const s = getSub(plan, b.subjectId);
                   return `
-                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border flex items-center justify-between gap-3 transition-all ${b.completed ? 'border-emerald-500/30 opacity-65' : 'border-slate-200 dark:border-slate-800 shadow-sm'}">
+                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border flex items-center justify-between gap-3 transition-all ${b.completed ? 'border-blue-500/30 opacity-65' : 'border-slate-200 dark:border-slate-800 shadow-sm'}">
                       <div class="flex items-center gap-3 min-w-0">
                         <input type="checkbox" ${b.completed ? 'checked' : ''} onchange="toggleCycleBlock('${b.id}')" class="w-5 h-5 rounded text-emerald-600 cursor-pointer" />
                         <span class="w-1.5 h-9 rounded-full shrink-0" style="background:${s.color}"></span>
@@ -2552,7 +2720,7 @@
                           <div class="font-bold text-sm truncate ${b.completed ? 'line-through' : ''}">${s.name}</div>
                         </div>
                       </div>
-                      <button onclick="startStudyFor('${s.id}')" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                      <button onclick="startStudyFor('${s.id}')" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
                         <i data-lucide="play" class="w-3.5 h-3.5"></i><span>Estudar</span>
                       </button>
                     </div>
@@ -2654,7 +2822,7 @@
           <div class="grid grid-cols-2 gap-4 text-xs">
             <label class="flex flex-col gap-1">
               <span>Peso: <strong id="lbl-w-${s.id}">${s.weight}</strong></span>
-              <input type="range" min="1" max="5" value="${s.weight}" oninput="document.getElementById('lbl-w-${s.id}').textContent=this.value" data-w-sub="${s.id}" class="accent-emerald-500" />
+              <input type="range" min="1" max="5" value="${s.weight}" oninput="document.getElementById('lbl-w-${s.id}').textContent=this.value" data-w-sub="${s.id}" class="accent-blue-600" />
             </label>
             <label class="flex flex-col gap-1">
               <span>Dificuldade: <strong id="lbl-d-${s.id}">${s.difficulty}</strong></span>
@@ -2694,7 +2862,7 @@
               <input id="ns-name" type="text" required placeholder="+ Nova Disciplina (ex: Legislação Institucional)" class="sm:col-span-5 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
               <input id="ns-badge" type="text" placeholder="Badge (ex: 10q)" class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
               <input id="ns-color" type="color" value="#10b981" class="sm:col-span-1 w-full h-10 rounded-xl cursor-pointer bg-transparent border-0" />
-              <button type="submit" class="sm:col-span-3 py-2 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">+ Nova Disciplina</button>
+              <button type="submit" class="sm:col-span-3 py-2 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">+ Nova Disciplina</button>
             </form>
           </div>
 
@@ -2727,7 +2895,7 @@
                         </div>
                       </div>
                       <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
-                        <button onclick="startStudyFor('${sub.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white text-xs font-bold transition-colors">Estudar</button>
+                        <button onclick="startStudyFor('${sub.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white text-xs font-bold transition-colors">Estudar</button>
                         <button onclick="openEditSubjectModal('${sub.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-800" title="Editar disciplina"><i data-lucide="pencil" class="w-4 h-4"></i></button>
                         <button onclick="deleteSubject('${sub.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10" title="Excluir disciplina"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                         <button onclick="openAccordions['${sub.id}']=!openAccordions['${sub.id}']; renderView();" class="p-1.5 text-slate-400">
@@ -2737,7 +2905,7 @@
                     </div>
 
                     ${isOpen ? `
-                      <div class="border-t border-slate-100 dark:border-slate-800 p-4 bg-slate-50/50 dark:bg-slate-950/30 space-y-2.5">
+                      <div class="border-t border-slate-100 dark:border-slate-800 p-4 bg-slate-50/50 dark:bg-[#090b10]/30 space-y-2.5">
                         ${sub.topics.map(t => {
                           const tSess = sess.filter(s => s.topicId === t.id);
                           const tQ = tSess.reduce((a, b) => a + (b.qCorrect || 0) + (b.qWrong || 0), 0);
@@ -2758,7 +2926,7 @@
                                   <option value="easy" ${t.mastery === 'easy' ? 'selected' : ''}>🟢 Dominado</option>
                                 </select>
                                 <button onclick="openStudyModal({subjectId:'${sub.id}',topicId:'${t.id}'})" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-500 hover:text-white text-slate-500" title="Registrar Estudo"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
-                                <button onclick="startStudyFor('${sub.id}','${t.id}')" class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500 hover:text-white" title="Cronometrar Tópico"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>
+                                <button onclick="startStudyFor('${sub.id}','${t.id}')" class="p-1.5 rounded-lg bg-blue-600/10 text-blue-600 hover:bg-blue-600 hover:text-white" title="Cronometrar Tópico"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>
                                 <button onclick="openEditTopicModal('${sub.id}','${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-500" title="Renomear tópico"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
                                 <button onclick="deleteTopic('${sub.id}','${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500" title="Excluir tópico"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                               </div>
@@ -2768,7 +2936,7 @@
 
                         <form onsubmit="handleAddTopic(event,'${sub.id}')" class="flex gap-2 pt-2">
                           <input id="nt-${sub.id}" type="text" required placeholder="Adicionar novo tópico ao edital..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
-                          <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-xs font-bold">+ Tópico</button>
+                          <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-blue-600 text-white dark:text-white text-xs font-bold">+ Tópico</button>
                         </form>
                       </div>
                     ` : ''}
@@ -2888,13 +3056,13 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap gap-2">
               ${tabs.map(([id, lbl, bCls]) => `
-                <button onclick="reviewTab='${id}'; renderView();" class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${reviewTab === id ? 'bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'}">
+                <button onclick="reviewTab='${id}'; renderView();" class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${reviewTab === id ? 'bg-slate-900 dark:bg-blue-600 text-white dark:text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'}">
                   <span>${lbl}</span>
                   <span class="px-1.5 py-0.5 rounded-full text-[10px] ${bCls}">${counts[id]}</span>
                 </button>
               `).join('')}
             </div>
-            <button onclick="scheduleManualReview()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">+ Agendar Revisão Manual</button>
+            <button onclick="scheduleManualReview()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">+ Agendar Revisão Manual</button>
           </div>
 
           ${list.length === 0 ? `
@@ -2917,7 +3085,7 @@
                     <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
                       ${!r.completed ? `
                         <div class="flex gap-2">
-                          <button onclick="completeReview('${r.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">Concluir Revisão</button>
+                          <button onclick="completeReview('${r.id}')" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Concluir Revisão</button>
                           <button onclick="postponeReview('${r.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Adiar +1d</button>
                         </div>
                       ` : `<span class="text-xs font-bold text-emerald-500">✓ Concluída</span>`}
@@ -3007,7 +3175,7 @@
               <input id="sim-correct" type="number" min="0" value="45" required placeholder="Acertos" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
               <input id="sim-essay" type="number" min="0" placeholder="Redação" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
               <input id="sim-notes" type="text" placeholder="Observações / Pontos a melhorar..." class="col-span-2 sm:col-span-4 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
-              <button type="submit" class="col-span-2 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">+ Salvar Simulado</button>
+              <button type="submit" class="col-span-2 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">+ Salvar Simulado</button>
             </form>
           </div>
 
@@ -3060,7 +3228,7 @@
           data: {
             labels: sims.map(s => formatDateBR(s.date)),
             datasets: [
-              { label: '% Acerto', data: sims.map(s => Math.round((s.correct / Math.max(1, s.totalQ)) * 100)), borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.15)', fill: true, tension: 0.3 },
+              { label: '% Acerto', data: sims.map(s => Math.round((s.correct / Math.max(1, s.totalQ)) * 100)), borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.15)', fill: true, tension: 0.3 },
               { label: 'Meta (75%)', data: sims.map(() => 75), borderColor: '#f59e0b', borderDash: [5, 5], pointRadius: 0 }
             ]
           },
@@ -3147,15 +3315,15 @@
               </h3>
             </div>
             <form onsubmit="handleAddVideo(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-              <input id="vid-url" type="url" required placeholder="Cole o link do YouTube (watch, youtu.be, live...)" class="sm:col-span-5 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-emerald-500" />
-              <input id="vid-title" type="text" required placeholder="Título da Aula (ex: Art. 5º - Remédios Constitucionais)" class="sm:col-span-7 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="vid-url" type="url" required placeholder="Cole o link do YouTube (watch, youtu.be, live...)" class="sm:col-span-5 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-blue-600" />
+              <input id="vid-title" type="text" required placeholder="Título da Aula (ex: Art. 5º - Remédios Constitucionais)" class="sm:col-span-7 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-blue-600" />
               <select id="vid-sub" onchange="populateTopics('vid-sub','vid-topic')" class="sm:col-span-4 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none">
                 ${plan.subjects.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('')}
               </select>
               <select id="vid-topic" class="sm:col-span-5 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none">
                 ${firstSub && firstSub.topics.length ? firstSub.topics.map(t => `<option value="${t.id}">${escapeHTML(t.name)}</option>`).join('') : '<option value="">Geral / Sem tópico</option>'}
               </select>
-              <button type="submit" class="sm:col-span-3 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+              <button type="submit" class="sm:col-span-3 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
                 <i data-lucide="plus" class="w-4 h-4"></i>
                 <span>Adicionar Aula</span>
               </button>
@@ -3194,7 +3362,7 @@
                 const isSelected = v.id === activeVideoId;
                 const hasNotes = (v.notes || '').trim().length > 0;
                 return `
-                  <div class="rounded-2xl bg-white dark:bg-slate-900 border overflow-hidden shadow-sm flex flex-col transition-all ${isSelected ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'}">
+                  <div class="rounded-2xl bg-white dark:bg-slate-900 border overflow-hidden shadow-sm flex flex-col transition-all ${isSelected ? 'border-emerald-500 ring-2 ring-blue-500/20' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'}">
                     <div onclick="openVideoWorkspace('${v.id}')" class="relative aspect-video bg-slate-900 cursor-pointer group overflow-hidden">
                       <img src="https://img.youtube.com/vi/${v.ytId}/mqdefault.jpg" alt="${escapeHTML(v.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90" />
                       <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 flex items-center justify-center transition-colors">
@@ -3212,7 +3380,7 @@
                         ${hasNotes ? `<p class="text-xs text-slate-400 mt-2 line-clamp-2 italic bg-slate-50 dark:bg-slate-800/60 p-2 rounded-lg border border-slate-100 dark:border-slate-800">"${escapeHTML(v.notes)}"</p>` : ''}
                       </div>
                       <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800">
-                        <button onclick="openVideoWorkspace('${v.id}')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                        <button onclick="openVideoWorkspace('${v.id}')" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
                           <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
                           <span>${hasNotes ? 'Abrir Aula & Notas' : 'Assistir & Anotar'}</span>
                         </button>
@@ -3266,7 +3434,7 @@
             const isSelected = v.id === activeVideoId;
             const hasNotes = (v.notes || '').trim().length > 0;
             return `
-              <div class="rounded-2xl bg-white dark:bg-slate-900 border overflow-hidden shadow-sm flex flex-col transition-all ${isSelected ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'}">
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border overflow-hidden shadow-sm flex flex-col transition-all ${isSelected ? 'border-emerald-500 ring-2 ring-blue-500/20' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'}">
                 <div onclick="openVideoWorkspace('${v.id}')" class="relative aspect-video bg-slate-900 cursor-pointer group overflow-hidden">
                   <img src="https://img.youtube.com/vi/${v.ytId}/mqdefault.jpg" alt="${escapeHTML(v.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90" />
                   <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 flex items-center justify-center transition-colors">
@@ -3284,7 +3452,7 @@
                     ${hasNotes ? `<p class="text-xs text-slate-400 mt-2 line-clamp-2 italic bg-slate-50 dark:bg-slate-800/60 p-2 rounded-lg border border-slate-100 dark:border-slate-800">"${escapeHTML(v.notes)}"</p>` : ''}
                   </div>
                   <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800">
-                    <button onclick="openVideoWorkspace('${v.id}')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                    <button onclick="openVideoWorkspace('${v.id}')" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
                       <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
                       <span>${hasNotes ? 'Abrir Aula & Notas' : 'Assistir & Anotar'}</span>
                     </button>
@@ -3306,7 +3474,7 @@
       const sub = getSub(plan, v.subjectId);
       const top = getTop(plan, v.subjectId, v.topicId);
       return `
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500/40 shadow-lg overflow-hidden">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-blue-500/40 shadow-lg overflow-hidden">
           <div class="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
             <div class="min-w-0 flex items-center gap-2.5">
               <span class="w-3 h-3 rounded-full shrink-0" style="background:${sub.color}"></span>
@@ -3316,7 +3484,7 @@
               </div>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="toggleVideoWatched('${v.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 ${v.watched ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'}">
+              <button onclick="toggleVideoWatched('${v.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 ${v.watched ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'}">
                 <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
                 <span>${v.watched ? 'Assistida' : 'Marcar Assistida'}</span>
               </button>
@@ -3347,12 +3515,12 @@
                 </span>
                 <span id="vid-note-status" class="text-[11px] font-semibold text-emerald-500">Salvo automaticamente</span>
               </div>
-              <textarea id="vid-notes-area" oninput="handleVideoNoteInput('${v.id}', this.value)" rows="11" placeholder="Anote artigos de lei, bizus, pontos cobrados pela banca, minutagens importantes (ex: 14:30 - exceção)..." class="flex-1 w-full p-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm leading-relaxed outline-none focus:ring-2 focus:ring-emerald-500 resize-none">${escapeHTML(v.notes || '')}</textarea>
+              <textarea id="vid-notes-area" oninput="handleVideoNoteInput('${v.id}', this.value)" rows="11" placeholder="Anote artigos de lei, bizus, pontos cobrados pela banca, minutagens importantes (ex: 14:30 - exceção)..." class="flex-1 w-full p-3 rounded-xl bg-white dark:bg-[#090b10] border border-slate-200 dark:border-slate-700 text-xs sm:text-sm leading-relaxed outline-none focus:ring-2 focus:ring-blue-600 resize-none">${escapeHTML(v.notes || '')}</textarea>
               <div class="flex items-center justify-between mt-3 gap-2">
-                <button onclick="openStudyModal({subjectId:'${v.subjectId}', topicId:'${v.topicId}'})" class="px-3 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white text-xs font-bold transition-colors">
+                <button onclick="openStudyModal({subjectId:'${v.subjectId}', topicId:'${v.topicId}'})" class="px-3 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-bold transition-colors">
                   + Registrar Tempo no Histórico
                 </button>
-                <button onclick="saveVideoNoteNow('${v.id}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">
+                <button onclick="saveVideoNoteNow('${v.id}')" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
                   Salvar Notas
                 </button>
               </div>
@@ -3544,7 +3712,7 @@
                       <h4 class="font-bold text-xs sm:text-sm truncate">${escapeHTML(s.name)}</h4>
                       <p class="text-[11px] text-slate-500">${subCards.length} ${subCards.length === 1 ? 'cartão' : 'cartões'}</p>
                     </div>
-                    <button onclick="startFlashcardStudy('${s.id}')" ${subCards.length === 0 ? 'disabled' : ''} class="w-full py-2 rounded-xl text-xs font-bold transition-colors ${subDue > 0 ? 'bg-emerald-500 hover:bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40'}">
+                    <button onclick="startFlashcardStudy('${s.id}')" ${subCards.length === 0 ? 'disabled' : ''} class="w-full py-2 rounded-xl text-xs font-bold transition-colors ${subDue > 0 ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40'}">
                       ${subDue > 0 ? 'Revisar Pendentes' : (subCards.length > 0 ? 'Praticar Baralho' : 'Sem cartões')}
                     </button>
                   </div>
@@ -3574,15 +3742,15 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Frente (Pergunta / Conceito) *</label>
-                  <textarea id="fc-front" required rows="3" placeholder="Ex: Quais são os 5 princípios expressos no Art. 37 da CF/88?" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-emerald-500 resize-none">${editingCard ? escapeHTML(editingCard.front) : ''}</textarea>
+                  <textarea id="fc-front" required rows="3" placeholder="Ex: Quais são os 5 princípios expressos no Art. 37 da CF/88?" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-blue-600 resize-none">${editingCard ? escapeHTML(editingCard.front) : ''}</textarea>
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Verso (Resposta / Bizu) *</label>
-                  <textarea id="fc-back" required rows="3" placeholder="Ex: LIMPE — Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-emerald-500 resize-none">${editingCard ? escapeHTML(editingCard.back) : ''}</textarea>
+                  <textarea id="fc-back" required rows="3" placeholder="Ex: LIMPE — Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-blue-600 resize-none">${editingCard ? escapeHTML(editingCard.back) : ''}</textarea>
                 </div>
               </div>
               <div class="flex justify-end">
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
                   ${editingCard ? 'Salvar Alterações' : '+ Adicionar Flashcard'}
                 </button>
               </div>
@@ -3734,7 +3902,7 @@
               ` : ''}
             </div>
 
-            <div class="p-5 bg-slate-50 dark:bg-slate-950/50 border-t border-slate-100 dark:border-slate-800">
+            <div class="p-5 bg-slate-50 dark:bg-[#090b10]/50 border-t border-slate-100 dark:border-slate-800">
               ${!fcShowBack ? `
                 <button onclick="fcShowBack=true; renderView();" class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all active:scale-[0.99]">
                   Mostrar Resposta
@@ -3749,7 +3917,7 @@
                     <span class="text-xs font-extrabold">Difícil</span>
                     <span class="text-[10px] opacity-90 mt-0.5">${p2.label}</span>
                   </button>
-                  <button onclick="rateFlashcard(3)" class="py-3 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white flex flex-col items-center">
+                  <button onclick="rateFlashcard(3)" class="py-3 px-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex flex-col items-center">
                     <span class="text-xs font-extrabold">Bom</span>
                     <span class="text-[10px] opacity-90 mt-0.5">${p3.label}</span>
                   </button>
@@ -3890,7 +4058,7 @@
               <div class="flex flex-wrap items-center gap-2 mb-1">
                 <span class="w-2.5 h-2.5 rounded-full" style="background:${sub.color}"></span>
                 <span class="font-bold text-sm">${escapeHTML(sub.name)}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">${escapeHTML(s.category)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-blue-600 dark:text-blue-400">${escapeHTML(s.category)}</span>
                 <span class="text-xs text-slate-400">• ${formatDateBR(s.date)}</span>
               </div>
               <div class="text-xs font-medium text-slate-600 dark:text-slate-300">${escapeHTML(top.name)}</div>
@@ -3898,7 +4066,7 @@
             </div>
             <div class="flex items-center gap-3 shrink-0">
               <div class="text-right">
-                <div class="font-extrabold text-sm text-emerald-600 dark:text-emerald-400">${formatMinutes(s.minutes)}</div>
+                <div class="font-extrabold text-sm text-blue-600 dark:text-blue-400">${formatMinutes(s.minutes)}</div>
                 <div class="text-[11px] text-slate-500">${acc !== null ? `${s.qCorrect}✓ ${s.qWrong}✗ (${acc}%)` : 'Sem questões'}</div>
               </div>
               <button onclick="openEditSessionModal('${s.id}')" class="p-1.5 text-slate-400 hover:text-indigo-500" title="Editar registro"><i data-lucide="pencil" class="w-4 h-4"></i></button>
@@ -4041,7 +4209,7 @@
                 </h3>
                 <p class="text-xs text-slate-500 mt-0.5">Sincronize automaticamente seus estudos entre PC e celular usando sua conta Google.</p>
               </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${fbStatus.user ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${fbStatus.user ? 'bg-emerald-500/15 text-blue-600 dark:text-blue-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">
                 ${fbStatus.user ? 'Conectado' : (fbStatus.configured ? 'Desconectado' : 'Modo Local')}
               </span>
             </div>
@@ -4049,14 +4217,14 @@
             ${fbStatus.user ? `
               <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                  <img src="${fbStatus.user.photoURL || 'https://placehold.co/40x40/10b981/ffffff?text=U'}" onerror="this.src='https://placehold.co/40x40/10b981/ffffff?text=U'" class="w-10 h-10 rounded-full object-cover border border-emerald-500/40" />
+                  <img src="${fbStatus.user.photoURL || 'https://placehold.co/40x40/10b981/ffffff?text=U'}" onerror="this.src='https://placehold.co/40x40/10b981/ffffff?text=U'" class="w-10 h-10 rounded-full object-cover border border-blue-500/40" />
                   <div class="min-w-0">
                     <div class="font-bold text-sm truncate">${fbStatus.user.displayName || 'Estudante'}</div>
                     <div class="text-xs text-slate-500 truncate">${fbStatus.user.email || ''}</div>
                   </div>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button onclick="window.firebaseBridge?.forceSyncNow()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">Sincronizar Agora</button>
+                  <button onclick="window.firebaseBridge?.forceSyncNow()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Sincronizar Agora</button>
                   <button onclick="window.firebaseBridge?.signOutUser()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-rose-500/10 hover:text-rose-500 text-xs font-bold">Sair</button>
                 </div>
               </div>
@@ -4097,7 +4265,7 @@
                 </div>
               </div>
               <div class="sm:col-span-2 flex justify-end">
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Salvar Alterações</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">Salvar Alterações</button>
               </div>
             </form>
           </div>
@@ -4107,8 +4275,20 @@
             <h3 class="font-bold text-base">Backup & Restauração (JSON)</h3>
             <p class="text-xs text-slate-500">Salve uma cópia de segurança de todos os seus planos e histórico.</p>
             <div class="flex flex-wrap gap-3">
-              <button onclick="exportJSON()" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-xs font-bold flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i>Exportar Backup</button>
+              <button onclick="exportJSON()" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-blue-600 text-white dark:text-white text-xs font-bold flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i>Exportar Backup</button>
               <label class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold flex items-center gap-2 cursor-pointer"><i data-lucide="upload" class="w-4 h-4"></i>Importar JSON<input type="file" accept=".json" onchange="importJSON(event)" class="hidden" /></label>
+            </div>
+          </div>
+
+          <!-- Documentos Legais (Termos & Privacidade) -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-base">Transparência & Privacidade</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Consulte nossos Termos de Uso e Política de Privacidade (LGPD).</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="openLegalModal('terms')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-blue-500">Termos de Uso</button>
+              <button onclick="openLegalModal('privacy')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-blue-500">Privacidade</button>
             </div>
           </div>
 
@@ -4317,6 +4497,7 @@
      * 9. INICIALIZAÇÃO
      * ===================================================================== */
     window.addEventListener('DOMContentLoaded', () => {
+      applyBrandLabels();
       applyTheme();
       renderPlanSelector();
       loadPersistedTimerState();
@@ -4382,56 +4563,59 @@
 
     function updateSyncUI() {
       const topBadge = document.getElementById('topbar-sync-badge');
-      const sideBox = document.getElementById('sidebar-auth-box');
+      const authBoxes = [document.getElementById('header-auth-box'), document.getElementById('sidebar-auth-box')].filter(Boolean);
 
       const statusMap = {
-        synced: { dot: 'bg-emerald-500', text: 'Sincronizado na nuvem' },
-        saving: { dot: 'bg-amber-400 animate-pulse', text: 'Salvando...' },
-        error: { dot: 'bg-rose-500', text: 'Erro ao sincronizar' },
-        disconnected: { dot: 'bg-slate-400', text: 'Modo Offline / Local' },
-        local: { dot: 'bg-slate-400', text: 'Modo Offline / Local' }
+        synced: { dot: 'bg-emerald-500', short: 'Nuvem', text: 'Sincronizado na nuvem' },
+        saving: { dot: 'bg-amber-400 animate-pulse', short: 'Salvando...', text: 'Salvando...' },
+        error: { dot: 'bg-rose-500', short: 'Erro', text: 'Erro ao sincronizar' },
+        disconnected: { dot: 'bg-slate-400', short: 'Entrar', text: 'Modo Offline / Local' },
+        local: { dot: 'bg-slate-400', short: 'Local', text: 'Modo Offline / Local' }
       };
       const st = statusMap[syncState] || statusMap.local;
 
       if (topBadge) {
-        topBadge.innerHTML = `<span class="w-2 h-2 rounded-full ${st.dot}"></span><span>${st.text}</span>`;
+        if (currentUser) {
+          const avatar = currentUser.photoURL || 'https://placehold.co/28x28/2563eb/ffffff?text=U';
+          topBadge.innerHTML = `<img src="${avatar}" onerror="this.src='https://placehold.co/28x28/2563eb/ffffff?text=U'" class="w-5 h-5 rounded-full object-cover" /><span class="w-2 h-2 rounded-full ${st.dot}"></span><span class="hidden lg:inline">${st.short}</span>`;
+        } else {
+          topBadge.innerHTML = `<span class="w-2 h-2 rounded-full ${st.dot}"></span><span>${st.short}</span>`;
+        }
       }
 
-      if (sideBox) {
-        if (currentUser) {
-          const avatar = currentUser.photoURL || 'https://placehold.co/36x36/10b981/ffffff?text=U';
-          sideBox.innerHTML = `
-            <div class="flex items-center gap-2.5 mb-2">
-              <img src="${avatar}" onerror="this.src='https://placehold.co/36x36/10b981/ffffff?text=U'" class="w-8 h-8 rounded-full object-cover border border-emerald-500/40 shrink-0" />
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-bold text-white truncate">${currentUser.displayName || 'Estudante'}</div>
-                <div class="text-[10px] text-slate-400 truncate">${currentUser.email || ''}</div>
-              </div>
-              <button onclick="window.firebaseBridge.signOutUser()" title="Sair" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-700/60 transition-colors">
-                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-            <div class="flex items-center gap-1.5 text-[10px] font-semibold text-slate-300 pt-1.5 border-t border-slate-700/60">
-              <span class="w-2 h-2 rounded-full ${st.dot}"></span>
-              <span>${st.text}</span>
-            </div>
-          `;
-        } else {
-          sideBox.innerHTML = `
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full ${st.dot}"></span>
-                ${st.text}
-              </span>
-            </div>
-            <button onclick="window.firebaseBridge.signInWithGoogle()" class="w-full py-2 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs flex items-center justify-center gap-2 transition-colors">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
-              <span>Entrar com Google</span>
-            </button>
-          `;
-        }
-        if (window.lucide) window.lucide.createIcons();
-      }
+      const boxHTML = currentUser ? `
+        <div class="flex items-center gap-2.5 mb-2.5">
+          <img src="${currentUser.photoURL || 'https://placehold.co/36x36/2563eb/ffffff?text=U'}" onerror="this.src='https://placehold.co/36x36/2563eb/ffffff?text=U'" class="w-9 h-9 rounded-full object-cover border border-blue-500/40 shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHTML(currentUser.displayName || 'Estudante')}</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHTML(currentUser.email || '')}</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <span class="flex items-center gap-1.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+            <span class="w-2 h-2 rounded-full ${st.dot}"></span>
+            <span>${st.text}</span>
+          </span>
+          <div class="flex items-center gap-1">
+            <button onclick="window.firebaseBridge.forceSyncNow()" title="Sincronizar agora" class="p-1.5 rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i></button>
+            <button onclick="window.firebaseBridge.signOutUser()" title="Sair" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10"><i data-lucide="log-out" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </div>
+      ` : `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full ${st.dot}"></span>
+            ${st.text}
+          </span>
+        </div>
+        <button onclick="window.firebaseBridge.signInWithGoogle()" class="w-full py-2 px-3 rounded-xl bg-slate-900 dark:bg-white hover:opacity-90 text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+          <span>Entrar com Google</span>
+        </button>
+      `;
+
+      authBoxes.forEach(box => { box.innerHTML = boxHTML; });
+      if (window.lucide) window.lucide.createIcons();
     }
 
     async function pushToCloud(dataObj) {
